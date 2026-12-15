@@ -50,7 +50,7 @@ The first command after installation looks up the item's historical constructor,
 
 [Geometry replay coverage](isolated_geometry_coverage.json) lists the verification source for each item. [PNG replay results](png_replay_full.json) record the image checks. Historical source snapshots, native recipes and parent inputs are included. The baseline generator alone does not reproduce the final selection in a single random run.
 
-## Generate candidates and use the tools
+## Generate candidates
 
 The baseline collection and selection entry point is `generator/generate_full_dataset_Dec12.py`. Inspect its plan in a writable checkout:
 
@@ -61,11 +61,25 @@ python generator/generate_full_dataset_Dec12.py --plan-only
 
 The baseline planning output uses the initial exclusions. [plan.json](plan.json) preserves the design, and [availability_proofs.json](availability_proofs.json) documents all 374 final exclusions from 8,550 planned slots. `generator_revisions/` preserves the versioned sources used during collection. The family-specific replay directories preserve later task-directed constructors.
 
-[tools/tools_human.py](tools/tools_human.py) implements the seven participant-facing operations: find, neighbors, draw, intersect, merge, measure and sort. [tools/check_neighbors.py](tools/check_neighbors.py) demonstrates loading a graph, initializing the tool state and recomputing the edge-neighbor answer. To run this check:
+## Tools for the v35 question types
+
+For tool-assisted Qwen or OpenAI runs, use [tools/tools_human.py](tools/tools_human.py) **with the sibling modules in this release’s `tools/` directory**. Initialize each diagram with `tools_human.setup(diagram)`. The seven public operations are `find`, `neighbors`, `draw`, `intersect`, `merge`, `measure` and `sort`. Their modes cover tasks such as finding area centroids, counting incident edges, checking convexity, measuring vertex-to-edge distance, determining cycle orientation and ordering vertices from left to right.
+
+**Parallel measurement is disabled in v35.** A call to `measure(..., what="parallel")` raises `ValueError`. Leave that mode out of the operations offered to the model. The public wrapper defines the available operations, including when the underlying geometry helper implements additional functions.
+
+| Repository path | Intended use |
+| --- | --- |
+| `datasets/diagram-question-v35/tools/` | Tool interface for this release and its 80 question types |
+| `data/tools_human.py` | Earlier repository entry point. Its parallel measurement mode is enabled. |
+| `data/vertex_pilot_reasoning_v2/tools/` | Earlier vertex pilot. Its drawing and measurement interfaces have different signatures. |
+
+From this dataset directory, run the [edge-neighbor example](tools/check_neighbors.py):
 
 ```sh
 python tools/check_neighbors.py
 ```
+
+The script imports the release-local tools, loads each C-012 graph, initializes the diagram and recomputes the answer. A successful run prints `Verified 92 C-012 edge-neighbor answers.`
 
 ## Quality checks
 
