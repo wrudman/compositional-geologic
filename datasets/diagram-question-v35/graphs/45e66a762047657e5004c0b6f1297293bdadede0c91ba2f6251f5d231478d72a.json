@@ -1,0 +1,436 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 1,
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": 3,
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": 4,
+      "x": 0,
+      "y": 0.4
+    },
+    {
+      "id": 5,
+      "x": 1,
+      "y": 0.4
+    },
+    {
+      "id": 6,
+      "x": 0.1,
+      "y": 0
+    },
+    {
+      "id": 7,
+      "x": 0.1,
+      "y": 0.4
+    },
+    {
+      "id": 8,
+      "x": 0.18,
+      "y": 0
+    },
+    {
+      "id": 9,
+      "x": 0.18,
+      "y": 0.4
+    },
+    {
+      "id": 10,
+      "x": 0.26,
+      "y": 0
+    },
+    {
+      "id": 11,
+      "x": 0.26,
+      "y": 0.4
+    },
+    {
+      "id": 12,
+      "x": 0.35,
+      "y": 0
+    },
+    {
+      "id": 13,
+      "x": 0.35,
+      "y": 0.4
+    },
+    {
+      "id": 14,
+      "x": 0.44999999999999996,
+      "y": 0
+    },
+    {
+      "id": 15,
+      "x": 0.44999999999999996,
+      "y": 0.4
+    },
+    {
+      "id": 16,
+      "x": 0.6,
+      "y": 0
+    },
+    {
+      "id": 17,
+      "x": 0.6,
+      "y": 0.4
+    },
+    {
+      "id": 18,
+      "x": 0.76,
+      "y": 0
+    },
+    {
+      "id": 19,
+      "x": 0.76,
+      "y": 0.4
+    },
+    {
+      "id": 20,
+      "x": 0.8151107393212779,
+      "y": 0.4
+    },
+    {
+      "id": 21,
+      "x": 0.1117975094395253,
+      "y": 1.0
+    },
+    {
+      "id": 22,
+      "x": 1.0,
+      "y": 0.5100645057864124
+    },
+    {
+      "id": 23,
+      "x": 0.6272987360247048,
+      "y": 1.0
+    },
+    {
+      "id": 24,
+      "x": 0.5323867669957748,
+      "y": 0.4
+    },
+    {
+      "id": 25,
+      "x": 0.0,
+      "y": 0.8814871431991176
+    },
+    {
+      "id": 26,
+      "x": 0.23032118515321798,
+      "y": 1.0
+    },
+    {
+      "id": 27,
+      "x": 0.8407182010714068,
+      "y": 0.7194488423055458
+    },
+    {
+      "id": 28,
+      "x": 0.3908298083339087,
+      "y": 0.9262269000683956
+    },
+    {
+      "id": 29,
+      "x": 0.9407781959305228,
+      "y": 0.4
+    }
+  ],
+  "regions": [
+    {
+      "label": "J",
+      "vertex_ids": [
+        4,
+        0,
+        6,
+        7
+      ],
+      "corner_vertex_ids": [
+        4,
+        0,
+        6,
+        7
+      ]
+    },
+    {
+      "label": "I",
+      "vertex_ids": [
+        7,
+        6,
+        8,
+        9
+      ],
+      "corner_vertex_ids": [
+        7,
+        6,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        9,
+        8,
+        10,
+        11
+      ],
+      "corner_vertex_ids": [
+        9,
+        8,
+        10,
+        11
+      ]
+    },
+    {
+      "label": "K",
+      "vertex_ids": [
+        11,
+        10,
+        12,
+        13
+      ],
+      "corner_vertex_ids": [
+        11,
+        10,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        13,
+        12,
+        14,
+        15
+      ],
+      "corner_vertex_ids": [
+        13,
+        12,
+        14,
+        15
+      ]
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        15,
+        14,
+        16,
+        17,
+        24
+      ],
+      "corner_vertex_ids": [
+        15,
+        14,
+        16,
+        17
+      ]
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        1,
+        5,
+        29,
+        20,
+        19,
+        18
+      ],
+      "corner_vertex_ids": [
+        1,
+        5,
+        19,
+        18
+      ]
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        17,
+        16,
+        18,
+        19
+      ],
+      "corner_vertex_ids": [
+        17,
+        16,
+        18,
+        19
+      ]
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        2,
+        23,
+        27,
+        22
+      ],
+      "corner_vertex_ids": [
+        2,
+        23,
+        22
+      ]
+    },
+    {
+      "label": "N",
+      "vertex_ids": [
+        17,
+        19,
+        20,
+        21,
+        3,
+        25,
+        24
+      ],
+      "corner_vertex_ids": [
+        20,
+        21,
+        3,
+        25,
+        24
+      ]
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        4,
+        7,
+        9,
+        11,
+        13,
+        15,
+        24,
+        25
+      ],
+      "corner_vertex_ids": [
+        4,
+        24,
+        25
+      ]
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        23,
+        26,
+        28,
+        27
+      ],
+      "corner_vertex_ids": [
+        23,
+        26,
+        27
+      ]
+    },
+    {
+      "label": "L",
+      "vertex_ids": [
+        26,
+        21,
+        20,
+        29,
+        28
+      ],
+      "corner_vertex_ids": [
+        26,
+        21,
+        20,
+        29,
+        28
+      ]
+    },
+    {
+      "label": "M",
+      "vertex_ids": [
+        5,
+        22,
+        27,
+        28,
+        29
+      ],
+      "corner_vertex_ids": [
+        5,
+        22,
+        27,
+        28,
+        29
+      ]
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded native feasibility bands; layout warning retained"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded native feasibility bands; layout warning retained"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded native feasibility bands; layout warning retained"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded native feasibility bands; layout warning retained"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded native feasibility bands; layout warning retained"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded native feasibility bands; layout warning retained"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded native feasibility bands; layout warning retained"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded native feasibility bands; layout warning retained"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded native feasibility bands; layout warning retained"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded native feasibility bands; layout warning retained"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded native feasibility bands; layout warning retained"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded native feasibility bands; layout warning retained"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded native feasibility bands; layout warning retained"
+    }
+  ]
+}

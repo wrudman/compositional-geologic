@@ -1,0 +1,283 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 1,
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": 3,
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": 4,
+      "x": 0,
+      "y": 0.82
+    },
+    {
+      "id": 5,
+      "x": 1,
+      "y": 0.82
+    },
+    {
+      "id": 6,
+      "x": 0.5,
+      "y": 0
+    },
+    {
+      "id": 7,
+      "x": 0.5988185205548482,
+      "y": 0.205
+    },
+    {
+      "id": 8,
+      "x": 0.4014785721501089,
+      "y": 0.41
+    },
+    {
+      "id": 9,
+      "x": 0.6044308676301139,
+      "y": 0.615
+    },
+    {
+      "id": 10,
+      "x": 0.5,
+      "y": 0.82
+    },
+    {
+      "id": 11,
+      "x": 0.5401406873437874,
+      "y": 0.82
+    },
+    {
+      "id": 12,
+      "x": 0.5696375936019922,
+      "y": 1.0
+    },
+    {
+      "id": 13,
+      "x": 0.273522478967162,
+      "y": 0.82
+    },
+    {
+      "id": 14,
+      "x": 0.30863433638179283,
+      "y": 1.0
+    },
+    {
+      "id": 15,
+      "x": 0.7232812854857089,
+      "y": 0.82
+    },
+    {
+      "id": 16,
+      "x": 0.7308806285280072,
+      "y": 1.0
+    },
+    {
+      "id": 17,
+      "x": 0.13638418506359282,
+      "y": 0.82
+    },
+    {
+      "id": 18,
+      "x": 0.1128875323004652,
+      "y": 1.0
+    },
+    {
+      "id": 19,
+      "x": 0.8762729526378119,
+      "y": 0.82
+    },
+    {
+      "id": 20,
+      "x": 0.8773068660441572,
+      "y": 1.0
+    }
+  ],
+  "regions": [
+    {
+      "label": "C",
+      "vertex_ids": [
+        4,
+        0,
+        6,
+        7,
+        8,
+        9,
+        10,
+        13,
+        17
+      ],
+      "corner_vertex_ids": [
+        4,
+        0,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        1,
+        5,
+        19,
+        15,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6
+      ],
+      "corner_vertex_ids": [
+        1,
+        5,
+        10,
+        9,
+        8,
+        7,
+        6
+      ]
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        10,
+        11,
+        12,
+        14,
+        13
+      ],
+      "corner_vertex_ids": [
+        11,
+        12,
+        14,
+        13
+      ]
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        12,
+        11,
+        15,
+        16
+      ],
+      "corner_vertex_ids": [
+        12,
+        11,
+        15,
+        16
+      ]
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        13,
+        14,
+        18,
+        17
+      ],
+      "corner_vertex_ids": [
+        13,
+        14,
+        18,
+        17
+      ]
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        3,
+        4,
+        17,
+        18
+      ],
+      "corner_vertex_ids": [
+        3,
+        4,
+        17,
+        18
+      ]
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        5,
+        2,
+        20,
+        19
+      ],
+      "corner_vertex_ids": [
+        5,
+        2,
+        20,
+        19
+      ]
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        16,
+        15,
+        19,
+        20
+      ],
+      "corner_vertex_ids": [
+        16,
+        15,
+        19,
+        20
+      ]
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    }
+  ]
+}

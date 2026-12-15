@@ -1,0 +1,218 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.925243198777076,
+      "y": 0.0
+    },
+    {
+      "id": 5,
+      "x": 0.40982334106910734,
+      "y": 0.20268666973884597
+    },
+    {
+      "id": 6,
+      "x": 0.0,
+      "y": 0.5752243791381506
+    },
+    {
+      "id": 7,
+      "x": 0.12362900153059231,
+      "y": 0.46284311523702104
+    },
+    {
+      "id": 8,
+      "x": 1.0,
+      "y": 0.6384359246778508
+    },
+    {
+      "id": 9,
+      "x": 0.766620800571125,
+      "y": 0.5916752384338521
+    },
+    {
+      "id": 10,
+      "x": 0.41537274847658456,
+      "y": 0.7232978398473414
+    },
+    {
+      "id": 11,
+      "x": 0.16212263915791958,
+      "y": 1.0
+    },
+    {
+      "id": 12,
+      "x": 0.8257297310517508,
+      "y": 0.039133248488145006
+    },
+    {
+      "id": 13,
+      "x": 0.5994314229898343,
+      "y": 0.55817658025206
+    }
+  ],
+  "regions": [
+    {
+      "label": "E",
+      "vertex_ids": [
+        0,
+        4,
+        12,
+        5,
+        7,
+        6
+      ],
+      "corner_vertex_ids": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        3,
+        6,
+        7,
+        13,
+        9,
+        10,
+        11
+      ],
+      "corner_vertex_ids": [
+        3,
+        6,
+        7,
+        9,
+        10,
+        11
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        8,
+        2,
+        11,
+        10,
+        9
+      ],
+      "corner_vertex_ids": [
+        8,
+        2,
+        11,
+        10,
+        9
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        4,
+        1,
+        8,
+        9,
+        13,
+        12
+      ],
+      "corner_vertex_ids": [
+        4,
+        1,
+        8,
+        13,
+        12
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        7,
+        5,
+        12,
+        13
+      ],
+      "corner_vertex_ids": [
+        7,
+        5,
+        12,
+        13
+      ],
+      "color_index": 4
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "native adaptive vertex budget; frame or distributed junction proposals",
+      "proposed_bends": 1,
+      "internal_vertices_before": 0,
+      "internal_vertices_after": 1.0,
+      "requested_vertex_goal": 5
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native adaptive vertex budget; frame or distributed junction proposals",
+      "proposed_bends": 0,
+      "internal_vertices_before": 1.0,
+      "internal_vertices_after": 2.0,
+      "requested_vertex_goal": 5
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "native adaptive vertex budget; frame or distributed junction proposals",
+      "proposed_bends": 1,
+      "internal_vertices_before": 2.0,
+      "internal_vertices_after": 4.0,
+      "requested_vertex_goal": 5
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native adaptive vertex budget; frame or distributed junction proposals",
+      "proposed_bends": 0,
+      "internal_vertices_before": 4.0,
+      "internal_vertices_after": 6.0,
+      "requested_vertex_goal": 5
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3554696514,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check"
+  }
+}

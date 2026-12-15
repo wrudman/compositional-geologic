@@ -1,0 +1,244 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.6972547454413605,
+      "y": 0.0
+    },
+    {
+      "id": 5,
+      "x": 0.4923114670603217,
+      "y": 1.0
+    },
+    {
+      "id": 6,
+      "x": 0.0,
+      "y": 0.42224431540199336
+    },
+    {
+      "id": 7,
+      "x": 0.5803749799360383,
+      "y": 0.5703029951927218
+    },
+    {
+      "id": 8,
+      "x": 0.6468472094179203,
+      "y": 0.24595847407944982
+    },
+    {
+      "id": 9,
+      "x": 1.0,
+      "y": 0.4754470086290837
+    },
+    {
+      "id": 10,
+      "x": 0.08583053232090442,
+      "y": 0.0
+    },
+    {
+      "id": 11,
+      "x": 0.5239198011066841,
+      "y": 0.5559007905254136
+    },
+    {
+      "id": 12,
+      "x": 0.6049723319374866,
+      "y": 0.4502827037454663
+    },
+    {
+      "id": 13,
+      "x": 1.0,
+      "y": 0.8505462357891143
+    },
+    {
+      "id": 14,
+      "x": 0.0,
+      "y": 0.5049456748235649
+    },
+    {
+      "id": 15,
+      "x": 0.5173903947003088,
+      "y": 0.8776299089284629
+    }
+  ],
+  "regions": [
+    {
+      "label": "C",
+      "vertex_ids": [
+        4,
+        1,
+        9,
+        8
+      ],
+      "corner_vertex_ids": [
+        4,
+        1,
+        9,
+        8
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        4,
+        8,
+        12,
+        7,
+        11,
+        10
+      ],
+      "corner_vertex_ids": [
+        4,
+        7,
+        11,
+        10
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        6,
+        0,
+        10,
+        11
+      ],
+      "corner_vertex_ids": [
+        6,
+        0,
+        10,
+        11
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        8,
+        9,
+        13,
+        12
+      ],
+      "corner_vertex_ids": [
+        8,
+        9,
+        13,
+        12
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        2,
+        5,
+        15,
+        7,
+        12,
+        13
+      ],
+      "corner_vertex_ids": [
+        2,
+        5,
+        12,
+        13
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        6,
+        11,
+        7,
+        15,
+        14
+      ],
+      "corner_vertex_ids": [
+        6,
+        7,
+        15,
+        14
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        5,
+        3,
+        14,
+        15
+      ],
+      "corner_vertex_ids": [
+        5,
+        3,
+        14,
+        15
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "independent oblique native cuts; in-place transaction rollback"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "independent oblique native cuts; in-place transaction rollback"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "independent oblique native cuts; in-place transaction rollback"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "independent oblique native cuts; in-place transaction rollback"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "independent oblique native cuts; in-place transaction rollback"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "independent oblique native cuts; in-place transaction rollback"
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 213530839,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32
+  }
+}

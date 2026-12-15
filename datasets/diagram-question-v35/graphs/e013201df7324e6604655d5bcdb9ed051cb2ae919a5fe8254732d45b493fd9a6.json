@@ -1,0 +1,276 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 1.0,
+      "y": 0.5824097508934458
+    },
+    {
+      "id": 5,
+      "x": 0.515624940799295,
+      "y": 0.492926497413746
+    },
+    {
+      "id": 6,
+      "x": 0.0,
+      "y": 0.8711259347675961
+    },
+    {
+      "id": 7,
+      "x": 0.36838568391067805,
+      "y": 5.551115123125783e-17
+    },
+    {
+      "id": 8,
+      "x": 0.8025896401314854,
+      "y": -5.551115123125783e-17
+    },
+    {
+      "id": 9,
+      "x": 0.4343455384247983,
+      "y": 1.0
+    },
+    {
+      "id": 10,
+      "x": 0.0,
+      "y": 0.20243082694326764
+    },
+    {
+      "id": 11,
+      "x": 0.8846114053639085,
+      "y": 1.0
+    },
+    {
+      "id": 12,
+      "x": 1.0,
+      "y": 0.36491078794915105
+    },
+    {
+      "id": 13,
+      "x": 0.8303002580772025,
+      "y": 0.5510594888734
+    },
+    {
+      "id": 14,
+      "x": 0.8371355446441724,
+      "y": 0.6954874305062412
+    },
+    {
+      "id": 15,
+      "x": 0.7039085407427714,
+      "y": 0.7516720983277034
+    }
+  ],
+  "regions": [
+    {
+      "label": "F",
+      "vertex_ids": [
+        5,
+        7,
+        8
+      ],
+      "corner_vertex_ids": [
+        5,
+        7,
+        8
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        3,
+        6,
+        5,
+        9
+      ],
+      "corner_vertex_ids": [
+        3,
+        6,
+        5,
+        9
+      ],
+      "color_index": 4
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        0,
+        7,
+        5,
+        10
+      ],
+      "corner_vertex_ids": [
+        0,
+        7,
+        5,
+        10
+      ],
+      "color_index": 6
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        5,
+        6,
+        10
+      ],
+      "corner_vertex_ids": [
+        5,
+        6,
+        10
+      ],
+      "color_index": 5
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        9,
+        5,
+        15,
+        11
+      ],
+      "corner_vertex_ids": [
+        9,
+        5,
+        11
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        5,
+        8,
+        1,
+        12
+      ],
+      "corner_vertex_ids": [
+        5,
+        8,
+        1,
+        12
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        5,
+        13,
+        14,
+        15
+      ],
+      "corner_vertex_ids": [
+        5,
+        13,
+        14,
+        15
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        13,
+        5,
+        12,
+        4,
+        2,
+        11,
+        15,
+        14
+      ],
+      "corner_vertex_ids": [
+        13,
+        5,
+        12,
+        2,
+        11,
+        15,
+        14
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "C098 shared-point angular fan"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C098 shared-point angular fan"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C098 shared-point angular fan"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C098 shared-point angular fan"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C098 shared-point angular fan"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C098 shared-point angular fan"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C098 shared-point angular fan"
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "C098 shared-point angular fan"
+    },
+    {
+      "split_type": "source_native_graph",
+      "source_graph": "/Users/xiaohui/Desktop/Research/compositional-geologic-main/data/outputs/full_dataset_Dec12/graphs/2073b37dbcb515c8430097ff.json",
+      "source_item": "candidate_2468722123_0"
+    },
+    {
+      "split_type": "native_background_union",
+      "sampling_policy": "adjacent-N coarsening with protected task core",
+      "target_N": 8
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3648770811,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check"
+  }
+}

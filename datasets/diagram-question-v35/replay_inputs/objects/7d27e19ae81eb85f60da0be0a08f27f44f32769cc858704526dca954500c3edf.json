@@ -1,0 +1,297 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.12,
+      "y": 0.0
+    },
+    {
+      "id": 5,
+      "x": 0.16,
+      "y": 0.2
+    },
+    {
+      "id": 6,
+      "x": 0.4,
+      "y": 0.2795674395633803
+    },
+    {
+      "id": 7,
+      "x": 0.46,
+      "y": 0.3595674395633803
+    },
+    {
+      "id": 8,
+      "x": 0.3,
+      "y": 0.5
+    },
+    {
+      "id": 9,
+      "x": 0.3,
+      "y": 1.0
+    },
+    {
+      "id": 10,
+      "x": 1.0,
+      "y": 0.08
+    },
+    {
+      "id": 11,
+      "x": 0.6392197035872997,
+      "y": 0.2
+    },
+    {
+      "id": 12,
+      "x": 0.3,
+      "y": 0.7
+    },
+    {
+      "id": 13,
+      "x": 1.0,
+      "y": 0.7
+    },
+    {
+      "id": 14,
+      "x": 0.55,
+      "y": 0.22967557967253524
+    },
+    {
+      "id": 15,
+      "x": 0.55,
+      "y": 0.7
+    },
+    {
+      "id": 16,
+      "x": 0.85,
+      "y": 0.7
+    },
+    {
+      "id": 17,
+      "x": 0.85,
+      "y": 1.0
+    },
+    {
+      "id": 18,
+      "x": 0.8552261347969363,
+      "y": 0.12815358265711563
+    },
+    {
+      "id": 19,
+      "x": 1.0,
+      "y": 0.3211854029278672
+    }
+  ],
+  "regions": [
+    {
+      "label": "E",
+      "vertex_ids": [
+        3,
+        0,
+        4,
+        5,
+        6,
+        7,
+        8,
+        12,
+        9
+      ],
+      "corner_vertex_ids": [
+        3,
+        0,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        6,
+        5,
+        11,
+        14
+      ],
+      "corner_vertex_ids": [
+        6,
+        5,
+        11
+      ],
+      "color_index": 4
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        5,
+        4,
+        1,
+        10,
+        18,
+        11
+      ],
+      "corner_vertex_ids": [
+        5,
+        4,
+        1,
+        10,
+        11
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        12,
+        8,
+        7,
+        6,
+        14,
+        15
+      ],
+      "corner_vertex_ids": [
+        12,
+        8,
+        7,
+        6,
+        14,
+        15
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        13,
+        2,
+        17,
+        16
+      ],
+      "corner_vertex_ids": [
+        13,
+        2,
+        17,
+        16
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        9,
+        12,
+        15,
+        16,
+        17
+      ],
+      "corner_vertex_ids": [
+        9,
+        12,
+        16,
+        17
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        10,
+        19,
+        18
+      ],
+      "corner_vertex_ids": [
+        10,
+        19,
+        18
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        13,
+        16,
+        15,
+        14,
+        11,
+        18,
+        19
+      ],
+      "corner_vertex_ids": [
+        13,
+        15,
+        14,
+        18,
+        19
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "native source bump with controlled edge-neighbor crossing"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "native source bump with controlled edge-neighbor crossing"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "native source bump with controlled edge-neighbor crossing"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native source bump with controlled edge-neighbor crossing"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native source bump with controlled edge-neighbor crossing"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native source bump with controlled edge-neighbor crossing"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native padding with exact task preservation"
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 2508140416,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32
+  }
+}

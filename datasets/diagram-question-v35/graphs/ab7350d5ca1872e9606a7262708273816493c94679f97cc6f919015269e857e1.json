@@ -1,0 +1,290 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.4034025954325277,
+      "y": 1.0
+    },
+    {
+      "id": 5,
+      "x": 0.47025802563439256,
+      "y": 0.8452745982396646
+    },
+    {
+      "id": 6,
+      "x": 0.29450009428135304,
+      "y": 0.7790500349011864
+    },
+    {
+      "id": 7,
+      "x": 0.2479530975322592,
+      "y": 0.7378476238795404
+    },
+    {
+      "id": 8,
+      "x": 0.718703519127746,
+      "y": 0.23117309667768404
+    },
+    {
+      "id": 9,
+      "x": 0.8095858749743751,
+      "y": 0.0
+    },
+    {
+      "id": 10,
+      "x": 0.81064087179585,
+      "y": 0.6536274129139734
+    },
+    {
+      "id": 11,
+      "x": 0.7467110690582072,
+      "y": 0.7433778577292576
+    },
+    {
+      "id": 12,
+      "x": 0.0,
+      "y": 0.9114115165582075
+    },
+    {
+      "id": 13,
+      "x": 0.0,
+      "y": 0.797973628292242
+    },
+    {
+      "id": 14,
+      "x": 1.0,
+      "y": 0.6453818476701145
+    },
+    {
+      "id": 15,
+      "x": 1.0,
+      "y": 0.8432726791965877
+    },
+    {
+      "id": 16,
+      "x": 0.7460758019726017,
+      "y": 0.161547531523307
+    },
+    {
+      "id": 17,
+      "x": 0.08151910769581178,
+      "y": 0.7782061066205267
+    }
+  ],
+  "regions": [
+    {
+      "label": "G",
+      "vertex_ids": [
+        5,
+        6,
+        7,
+        8,
+        10,
+        11
+      ],
+      "corner_vertex_ids": [
+        5,
+        6,
+        7,
+        8,
+        10,
+        11
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        6,
+        5,
+        4,
+        3,
+        12
+      ],
+      "corner_vertex_ids": [
+        6,
+        5,
+        4,
+        3,
+        12
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        7,
+        6,
+        12,
+        13,
+        17
+      ],
+      "corner_vertex_ids": [
+        7,
+        6,
+        12,
+        13
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        10,
+        8,
+        16,
+        9,
+        1,
+        14
+      ],
+      "corner_vertex_ids": [
+        10,
+        8,
+        9,
+        1,
+        14
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        2,
+        4,
+        5,
+        11,
+        15
+      ],
+      "corner_vertex_ids": [
+        2,
+        4,
+        5,
+        11,
+        15
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        11,
+        10,
+        14,
+        15
+      ],
+      "corner_vertex_ids": [
+        11,
+        10,
+        14,
+        15
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        8,
+        7,
+        17,
+        16
+      ],
+      "corner_vertex_ids": [
+        8,
+        7,
+        17,
+        16
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        13,
+        0,
+        9,
+        16,
+        17
+      ],
+      "corner_vertex_ids": [
+        13,
+        0,
+        9,
+        16,
+        17
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "straight ranked target edges; separate native outer interface paths",
+      "ring_step": 0
+    },
+    {
+      "split_type": "VVPath",
+      "sampling_policy": "straight ranked target edges; separate native outer interface paths",
+      "ring_step": 1
+    },
+    {
+      "split_type": "VEPath",
+      "sampling_policy": "straight ranked target edges; separate native outer interface paths",
+      "ring_step": 2
+    },
+    {
+      "split_type": "VEPath",
+      "sampling_policy": "straight ranked target edges; separate native outer interface paths",
+      "ring_step": 3
+    },
+    {
+      "split_type": "VEPath",
+      "sampling_policy": "straight ranked target edges; separate native outer interface paths",
+      "ring_step": 4
+    },
+    {
+      "split_type": "VEPath",
+      "sampling_policy": "straight ranked target edges; separate native outer interface paths",
+      "ring_step": 5
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native front-loaded vertex budget with exact task preservation"
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3613770551,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check"
+  }
+}

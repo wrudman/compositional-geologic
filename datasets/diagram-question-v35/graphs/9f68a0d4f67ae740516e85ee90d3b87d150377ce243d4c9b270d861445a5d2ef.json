@@ -1,0 +1,623 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.25,
+      "y": 0.0
+    },
+    {
+      "id": 5,
+      "x": 0.25,
+      "y": 1.0
+    },
+    {
+      "id": 6,
+      "x": 0.75,
+      "y": 0.0
+    },
+    {
+      "id": 7,
+      "x": 0.75,
+      "y": 1.0
+    },
+    {
+      "id": 8,
+      "x": 0.25,
+      "y": 0.5
+    },
+    {
+      "id": 9,
+      "x": 0.75,
+      "y": 0.5
+    },
+    {
+      "id": 10,
+      "x": 0.4,
+      "y": 0.0
+    },
+    {
+      "id": 11,
+      "x": 0.4,
+      "y": 0.5
+    },
+    {
+      "id": 12,
+      "x": 0.6,
+      "y": 0.0
+    },
+    {
+      "id": 13,
+      "x": 0.6,
+      "y": 0.5
+    },
+    {
+      "id": 14,
+      "x": 0.4,
+      "y": 0.2
+    },
+    {
+      "id": 15,
+      "x": 0.6,
+      "y": 0.2
+    },
+    {
+      "id": 16,
+      "x": 0.08333333333333333,
+      "y": 0.0
+    },
+    {
+      "id": 17,
+      "x": 0.08333333333333333,
+      "y": 1.0
+    },
+    {
+      "id": 18,
+      "x": 0.16666666666666666,
+      "y": 0.0
+    },
+    {
+      "id": 19,
+      "x": 0.16666666666666666,
+      "y": 1.0
+    },
+    {
+      "id": 20,
+      "x": 0.8125,
+      "y": 0.0
+    },
+    {
+      "id": 21,
+      "x": 0.8125,
+      "y": 1.0
+    },
+    {
+      "id": 22,
+      "x": 0.875,
+      "y": 0.0
+    },
+    {
+      "id": 23,
+      "x": 0.875,
+      "y": 1.0
+    },
+    {
+      "id": 24,
+      "x": 0.9375,
+      "y": 0.0
+    },
+    {
+      "id": 25,
+      "x": 0.9375,
+      "y": 1.0
+    },
+    {
+      "id": 26,
+      "x": 0.16666666666666666,
+      "y": 0.2307434728066383
+    },
+    {
+      "id": 27,
+      "x": 0.08333333333333333,
+      "y": 0.23074347280663832
+    },
+    {
+      "id": 28,
+      "x": 0.875,
+      "y": 0.8281540560680378
+    },
+    {
+      "id": 29,
+      "x": 0.8125,
+      "y": 0.8281540560680378
+    },
+    {
+      "id": 30,
+      "x": 0.75,
+      "y": 0.6749795196404244
+    },
+    {
+      "id": 31,
+      "x": 0.25,
+      "y": 0.6749795196404244
+    },
+    {
+      "id": 32,
+      "x": 0.75,
+      "y": 0.7784259563305614
+    },
+    {
+      "id": 33,
+      "x": 0.25,
+      "y": 0.7784259563305614
+    },
+    {
+      "id": 34,
+      "x": 0.0,
+      "y": 0.40716670565102575
+    },
+    {
+      "id": 35,
+      "x": 0.08333333333333333,
+      "y": 0.40716670565102575
+    },
+    {
+      "id": 36,
+      "x": 0.42877668673424874,
+      "y": 0.7784259563305614
+    },
+    {
+      "id": 37,
+      "x": 0.5132513975052092,
+      "y": 1.0
+    },
+    {
+      "id": 38,
+      "x": 0.3342430552332443,
+      "y": 0.5
+    },
+    {
+      "id": 39,
+      "x": 0.4569828466319438,
+      "y": 0.6749795196404244
+    }
+  ],
+  "regions": [
+    {
+      "label": "Q",
+      "vertex_ids": [
+        8,
+        4,
+        10,
+        14,
+        11,
+        38
+      ],
+      "corner_vertex_ids": [
+        8,
+        4,
+        10,
+        11
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "M",
+      "vertex_ids": [
+        6,
+        9,
+        13,
+        15,
+        12
+      ],
+      "corner_vertex_ids": [
+        6,
+        9,
+        13,
+        12
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        10,
+        12,
+        15,
+        14
+      ],
+      "corner_vertex_ids": [
+        10,
+        12,
+        15,
+        14
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "O",
+      "vertex_ids": [
+        13,
+        11,
+        14,
+        15
+      ],
+      "corner_vertex_ids": [
+        13,
+        11,
+        14,
+        15
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "K",
+      "vertex_ids": [
+        4,
+        8,
+        31,
+        33,
+        5,
+        19,
+        26,
+        18
+      ],
+      "corner_vertex_ids": [
+        4,
+        5,
+        19,
+        18
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "P",
+      "vertex_ids": [
+        7,
+        32,
+        30,
+        9,
+        6,
+        20,
+        29,
+        21
+      ],
+      "corner_vertex_ids": [
+        7,
+        6,
+        20,
+        21
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        1,
+        2,
+        25,
+        24
+      ],
+      "corner_vertex_ids": [
+        1,
+        2,
+        25,
+        24
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "J",
+      "vertex_ids": [
+        23,
+        28,
+        22,
+        24,
+        25
+      ],
+      "corner_vertex_ids": [
+        23,
+        22,
+        24,
+        25
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        19,
+        17,
+        35,
+        27,
+        26
+      ],
+      "corner_vertex_ids": [
+        19,
+        17,
+        27,
+        26
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        16,
+        18,
+        26,
+        27
+      ],
+      "corner_vertex_ids": [
+        16,
+        18,
+        26,
+        27
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        23,
+        21,
+        29,
+        28
+      ],
+      "corner_vertex_ids": [
+        23,
+        21,
+        29,
+        28
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "N",
+      "vertex_ids": [
+        20,
+        22,
+        28,
+        29
+      ],
+      "corner_vertex_ids": [
+        20,
+        22,
+        28,
+        29
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "S",
+      "vertex_ids": [
+        31,
+        39,
+        30,
+        32,
+        36,
+        33
+      ],
+      "corner_vertex_ids": [
+        31,
+        30,
+        32,
+        33
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        0,
+        16,
+        27,
+        35,
+        34
+      ],
+      "corner_vertex_ids": [
+        0,
+        16,
+        35,
+        34
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        17,
+        3,
+        34,
+        35
+      ],
+      "corner_vertex_ids": [
+        17,
+        3,
+        34,
+        35
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        32,
+        7,
+        37,
+        36
+      ],
+      "corner_vertex_ids": [
+        32,
+        7,
+        37,
+        36
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "R",
+      "vertex_ids": [
+        5,
+        33,
+        36,
+        37
+      ],
+      "corner_vertex_ids": [
+        5,
+        33,
+        36,
+        37
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "L",
+      "vertex_ids": [
+        11,
+        13,
+        9,
+        30,
+        39,
+        38
+      ],
+      "corner_vertex_ids": [
+        9,
+        30,
+        39,
+        38
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "I",
+      "vertex_ids": [
+        31,
+        8,
+        38,
+        39
+      ],
+      "corner_vertex_ids": [
+        31,
+        8,
+        38,
+        39
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "native boundary bridge feasibility; extra overlap is explicit"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native boundary bridge feasibility; extra overlap is explicit"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native boundary bridge feasibility; extra overlap is explicit"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native boundary bridge feasibility; extra overlap is explicit"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native boundary bridge feasibility; extra overlap is explicit"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native boundary bridge feasibility; extra overlap is explicit"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native boundary bridge feasibility; extra overlap is explicit"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native boundary bridge feasibility; extra overlap is explicit"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native boundary bridge feasibility; extra overlap is explicit"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native boundary bridge feasibility; extra overlap is explicit"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native boundary bridge feasibility; extra overlap is explicit"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native padding with exact task preservation"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native padding with exact task preservation"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native padding with exact task preservation"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native padding with exact task preservation"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native padding with exact task preservation"
+    },
+    {
+      "split_type": "source_native_graph",
+      "source_graph": "/Users/xiaohui/Desktop/Research/compositional-geologic-main/data/outputs/full_dataset_Dec12/graphs/d692443e91dea60f580486f8.json",
+      "source_item": "candidate_821122133_0"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native front-loaded vertex budget with exact task preservation"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native front-loaded vertex budget with exact task preservation"
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3655470631,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check"
+  }
+}

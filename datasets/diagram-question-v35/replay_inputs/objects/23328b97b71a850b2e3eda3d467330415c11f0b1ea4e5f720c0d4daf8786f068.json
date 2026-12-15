@@ -1,0 +1,333 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.6329274603329321,
+      "y": 0.0
+    },
+    {
+      "id": 5,
+      "x": 0.41419267205033844,
+      "y": 0.11110020412381558
+    },
+    {
+      "id": 6,
+      "x": 0.3769666533658267,
+      "y": 0.3930908225375228
+    },
+    {
+      "id": 7,
+      "x": 0.09772894188387246,
+      "y": 0.44722755523137453
+    },
+    {
+      "id": 8,
+      "x": 0.0,
+      "y": 0.6722547022151178
+    },
+    {
+      "id": 9,
+      "x": 1.0,
+      "y": 0.3082558267394062
+    },
+    {
+      "id": 10,
+      "x": 0.7065042111420203,
+      "y": 0.40076199954870073
+    },
+    {
+      "id": 11,
+      "x": 0.5912759834770525,
+      "y": 0.734557783875557
+    },
+    {
+      "id": 12,
+      "x": 0.23835767422140236,
+      "y": 0.7466340861789976
+    },
+    {
+      "id": 13,
+      "x": 0.06370692615876383,
+      "y": 1.0
+    },
+    {
+      "id": 14,
+      "x": 0.4003529929557605,
+      "y": 0.2159370844682352
+    },
+    {
+      "id": 15,
+      "x": 0.7631828915683138,
+      "y": 0.38289759397573153
+    },
+    {
+      "id": 16,
+      "x": 0.6479316156923524,
+      "y": 0.5704364433406159
+    },
+    {
+      "id": 17,
+      "x": 0.6782265150287472,
+      "y": 0.7026513555023282
+    },
+    {
+      "id": 18,
+      "x": 0.8245035746631756,
+      "y": 0.7603941986734418
+    },
+    {
+      "id": 19,
+      "x": 0.8161377539002259,
+      "y": 0.9174331338320201
+    },
+    {
+      "id": 20,
+      "x": 0.9237540934353098,
+      "y": 1.0
+    },
+    {
+      "id": 21,
+      "x": 0.0,
+      "y": 0.7135241863351964
+    },
+    {
+      "id": 22,
+      "x": 0.07048224205107366,
+      "y": 0.7510952497818498
+    },
+    {
+      "id": 23,
+      "x": 0.15496214936006453,
+      "y": 0.7277963275474957
+    },
+    {
+      "id": 24,
+      "x": 0.2254443914111382,
+      "y": 0.7653673909941491
+    }
+  ],
+  "regions": [
+    {
+      "label": "F",
+      "vertex_ids": [
+        0,
+        4,
+        5,
+        14,
+        6,
+        7,
+        8
+      ],
+      "corner_vertex_ids": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        5,
+        4,
+        1,
+        9,
+        15,
+        14
+      ],
+      "corner_vertex_ids": [
+        5,
+        4,
+        1,
+        9,
+        15,
+        14
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        13,
+        24,
+        12,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "corner_vertex_ids": [
+        13,
+        12,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        10,
+        15,
+        9,
+        2,
+        20,
+        19,
+        18,
+        17,
+        16
+      ],
+      "corner_vertex_ids": [
+        10,
+        9,
+        2,
+        20,
+        19,
+        18,
+        17,
+        16
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        13,
+        3,
+        21,
+        22,
+        23,
+        24
+      ],
+      "corner_vertex_ids": [
+        13,
+        3,
+        21,
+        22,
+        23,
+        24
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        8,
+        7,
+        6,
+        14,
+        15,
+        10,
+        16,
+        11,
+        12,
+        24,
+        23,
+        22,
+        21
+      ],
+      "corner_vertex_ids": [
+        8,
+        7,
+        6,
+        14,
+        15,
+        10,
+        11,
+        12,
+        24,
+        23,
+        22,
+        21
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "native adaptive vertex budget; independent cut angles and junction proposals",
+      "proposed_bends": 3,
+      "internal_vertices_before": 0,
+      "internal_vertices_after": 3.0,
+      "requested_vertex_goal": 15
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "native adaptive vertex budget; independent cut angles and junction proposals",
+      "proposed_bends": 3,
+      "internal_vertices_before": 3.0,
+      "internal_vertices_after": 6.0,
+      "requested_vertex_goal": 15
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native adaptive vertex budget; independent cut angles and junction proposals",
+      "proposed_bends": 0,
+      "internal_vertices_before": 6.0,
+      "internal_vertices_after": 8.0,
+      "requested_vertex_goal": 15
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "native adaptive vertex budget; independent cut angles and junction proposals",
+      "proposed_bends": 3,
+      "internal_vertices_before": 8.0,
+      "internal_vertices_after": 12.0,
+      "requested_vertex_goal": 15
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "native adaptive vertex budget; independent cut angles and junction proposals",
+      "proposed_bends": 2.0,
+      "internal_vertices_before": 12.0,
+      "internal_vertices_after": 15.0,
+      "requested_vertex_goal": 15
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3553690934,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check"
+  }
+}

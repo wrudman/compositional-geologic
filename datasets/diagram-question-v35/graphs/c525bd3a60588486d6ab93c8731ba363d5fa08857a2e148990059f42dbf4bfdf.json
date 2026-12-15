@@ -1,0 +1,348 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 1.0,
+      "y": 0.6914099159449383
+    },
+    {
+      "id": 5,
+      "x": 0.7462237448414077,
+      "y": 0.6118995136076947
+    },
+    {
+      "id": 6,
+      "x": 0.5037762551585923,
+      "y": 0.8023891112704511
+    },
+    {
+      "id": 8,
+      "x": 0.0,
+      "y": 0.733368306595964
+    },
+    {
+      "id": 9,
+      "x": 0.734335914165654,
+      "y": 0.43481947192161036
+    },
+    {
+      "id": 10,
+      "x": 0.5572352148158227,
+      "y": 0.33005492008800796
+    },
+    {
+      "id": 11,
+      "x": 0.6004183403647615,
+      "y": 0.12886971511776305
+    },
+    {
+      "id": 12,
+      "x": 0.47838859723962274,
+      "y": 0.0
+    },
+    {
+      "id": 13,
+      "x": 0.3025150796260348,
+      "y": 0.0
+    },
+    {
+      "id": 17,
+      "x": 0.4506091502086129,
+      "y": 0.7673967233489418
+    },
+    {
+      "id": 19,
+      "x": 0.8993479049113131,
+      "y": 0.7348153867023616
+    },
+    {
+      "id": 20,
+      "x": 0.9103199037197427,
+      "y": 0.8533729806603783
+    },
+    {
+      "id": 21,
+      "x": 1.0,
+      "y": 0.903410985725575
+    },
+    {
+      "id": 22,
+      "x": 0.8495981128472061,
+      "y": 0.7231422750448313
+    },
+    {
+      "id": 23,
+      "x": 0.6506824441120286,
+      "y": 0.5845643587191115
+    },
+    {
+      "id": 24,
+      "x": 0.561890869342204,
+      "y": 0.6579839072728182
+    },
+    {
+      "id": 25,
+      "x": 0.46409965995964,
+      "y": 0.597063851236805
+    },
+    {
+      "id": 26,
+      "x": 0.37305817653663054,
+      "y": 0.6368984986430818
+    }
+  ],
+  "regions": [
+    {
+      "label": "A",
+      "vertex_ids": [
+        1,
+        4,
+        5,
+        9,
+        10,
+        11,
+        12
+      ],
+      "corner_vertex_ids": [
+        1,
+        4,
+        5,
+        9,
+        10,
+        11,
+        12
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        5,
+        6,
+        17,
+        26,
+        25,
+        24,
+        23
+      ],
+      "corner_vertex_ids": [
+        5,
+        6,
+        17,
+        26,
+        25,
+        24,
+        23
+      ],
+      "color_index": 5
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        22,
+        6,
+        5
+      ],
+      "corner_vertex_ids": [
+        22,
+        6,
+        5
+      ],
+      "color_index": 4
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        5,
+        4,
+        21,
+        20,
+        19,
+        22
+      ],
+      "corner_vertex_ids": [
+        5,
+        4,
+        21,
+        20,
+        19,
+        22
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        8,
+        0,
+        13,
+        12,
+        11,
+        10,
+        9,
+        5,
+        23,
+        24,
+        25,
+        26,
+        17,
+        6,
+        22,
+        19,
+        20,
+        21,
+        2,
+        3
+      ],
+      "corner_vertex_ids": [
+        0,
+        12,
+        11,
+        10,
+        9,
+        5,
+        23,
+        24,
+        25,
+        26,
+        17,
+        6,
+        22,
+        19,
+        20,
+        21,
+        2,
+        3
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "native adaptive vertex budget; frame or distributed junction proposals",
+      "proposed_bends": 3,
+      "internal_vertices_before": 0,
+      "internal_vertices_after": 3.0,
+      "requested_vertex_goal": 18
+    },
+    {
+      "split_type": "VEPath",
+      "sampling_policy": "native adaptive vertex budget; frame or distributed junction proposals",
+      "proposed_bends": 3,
+      "internal_vertices_before": 3.0,
+      "internal_vertices_after": 6.0,
+      "requested_vertex_goal": 18
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "native adaptive vertex budget; frame or distributed junction proposals",
+      "proposed_bends": 3,
+      "internal_vertices_before": 6.0,
+      "internal_vertices_after": 10.0,
+      "requested_vertex_goal": 18
+    },
+    {
+      "split_type": "VEPath",
+      "sampling_policy": "native adaptive vertex budget; frame or distributed junction proposals",
+      "proposed_bends": 3,
+      "internal_vertices_before": 10.0,
+      "internal_vertices_after": 13.0,
+      "requested_vertex_goal": 18
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "native adaptive vertex budget; frame or distributed junction proposals",
+      "proposed_bends": 0,
+      "internal_vertices_before": 13.0,
+      "internal_vertices_after": 14.0,
+      "requested_vertex_goal": 18
+    },
+    {
+      "split_type": "VEPath",
+      "sampling_policy": "native adaptive vertex budget; frame or distributed junction proposals",
+      "proposed_bends": 3.0,
+      "internal_vertices_before": 14.0,
+      "internal_vertices_after": 18.0,
+      "requested_vertex_goal": 18
+    },
+    {
+      "split_type": "source_native_graph",
+      "source_graph": "/Users/xiaohui/Desktop/Research/compositional-geologic-main/data/outputs/full_dataset_Dec12/graphs/d60dc73cf9f592928373e4e7.json",
+      "source_item": "adaptive_v6_a0c30fd275691609db5c80d03506"
+    },
+    {
+      "split_type": "native_union_then_resplit",
+      "sampling_policy": "fixed-N native local retessellation",
+      "old_IV": 18,
+      "new_IV": 17,
+      "new_path_bends": 0,
+      "source_endpoints": [
+        [
+          0.8495981128472061,
+          0.7231422750448313
+        ],
+        [
+          0.7462237448414077,
+          0.6118995136076947
+        ]
+      ],
+      "new_endpoints": [
+        [
+          0.8495981128472061,
+          0.7231422750448313
+        ],
+        [
+          0.7462237448414077,
+          0.6118995136076947
+        ]
+      ]
+    },
+    {
+      "split_type": "source_native_graph",
+      "source_graph": "/Users/xiaohui/Desktop/Research/compositional-geologic-main/data/outputs/full_dataset_Dec12/graphs/375a1358fd35155391649342.json",
+      "source_item": "adaptive_v6_eb51969388b44c584463418e68ac"
+    },
+    {
+      "split_type": "native_background_unions",
+      "sampling_policy": "multi-N coarsening with protected task core",
+      "target_N": 5
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3655310636,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check"
+  }
+}

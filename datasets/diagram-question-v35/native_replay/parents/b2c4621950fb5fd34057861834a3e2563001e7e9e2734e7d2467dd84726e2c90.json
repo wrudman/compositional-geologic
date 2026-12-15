@@ -1,0 +1,298 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.0,
+      "y": 0.736148901867357
+    },
+    {
+      "id": 5,
+      "x": 0.1773745572505749,
+      "y": 0.3186341861712751
+    },
+    {
+      "id": 6,
+      "x": 0.0,
+      "y": 0.2027452155071262
+    },
+    {
+      "id": 7,
+      "x": 1.0,
+      "y": 0.041622957618819734
+    },
+    {
+      "id": 8,
+      "x": 1.0,
+      "y": 0.515481069378889
+    },
+    {
+      "id": 9,
+      "x": 1.0,
+      "y": 0.8892886397956619
+    },
+    {
+      "id": 10,
+      "x": 0.4034108848310446,
+      "y": 1.0
+    },
+    {
+      "id": 11,
+      "x": 0.16297552981747834,
+      "y": 1.0
+    },
+    {
+      "id": 12,
+      "x": 0.36189151568661415,
+      "y": 0.0
+    }
+  ],
+  "regions": [
+    {
+      "label": "D",
+      "vertex_ids": [
+        6,
+        5,
+        4
+      ],
+      "corner_vertex_ids": [
+        6,
+        5,
+        4
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        4,
+        7,
+        8
+      ],
+      "corner_vertex_ids": [
+        4,
+        7,
+        8
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        4,
+        8,
+        9
+      ],
+      "corner_vertex_ids": [
+        4,
+        8,
+        9
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        4,
+        9,
+        2,
+        10
+      ],
+      "corner_vertex_ids": [
+        4,
+        9,
+        2,
+        10
+      ],
+      "color_index": 4
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        3,
+        4,
+        11
+      ],
+      "corner_vertex_ids": [
+        3,
+        4,
+        11
+      ],
+      "color_index": 6
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        4,
+        10,
+        11
+      ],
+      "corner_vertex_ids": [
+        4,
+        10,
+        11
+      ],
+      "color_index": 5
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        1,
+        7,
+        4,
+        5,
+        6,
+        12
+      ],
+      "corner_vertex_ids": [
+        1,
+        7,
+        4,
+        5,
+        6,
+        12
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        6,
+        0,
+        12
+      ],
+      "corner_vertex_ids": [
+        6,
+        0,
+        12
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "same",
+      "start": [
+        0.0,
+        0.736148901867357
+      ],
+      "end": [
+        0.0,
+        0.2027452155071262
+      ],
+      "path": [
+        [
+          0.1773745572505749,
+          0.3186341861712751
+        ]
+      ]
+    },
+    {
+      "split_type": "fan",
+      "start": [
+        0.0,
+        0.736148901867357
+      ],
+      "end": [
+        1.0,
+        0.041622957618819734
+      ],
+      "path": []
+    },
+    {
+      "split_type": "fan",
+      "start": [
+        0.0,
+        0.736148901867357
+      ],
+      "end": [
+        1.0,
+        0.515481069378889
+      ],
+      "path": []
+    },
+    {
+      "split_type": "fan",
+      "start": [
+        0.0,
+        0.736148901867357
+      ],
+      "end": [
+        1.0,
+        0.8892886397956619
+      ],
+      "path": []
+    },
+    {
+      "split_type": "fan",
+      "start": [
+        0.0,
+        0.736148901867357
+      ],
+      "end": [
+        0.4034108848310446,
+        1.0
+      ],
+      "path": []
+    },
+    {
+      "split_type": "fan",
+      "start": [
+        0.0,
+        0.736148901867357
+      ],
+      "end": [
+        0.16297552981747834,
+        1.0
+      ],
+      "path": []
+    },
+    {
+      "split_type": "fan",
+      "start": [
+        0.0,
+        0.2027452155071262
+      ],
+      "end": [
+        0.36189151568661415,
+        0.0
+      ],
+      "path": []
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3675720496,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph proposals; original seeded fallback and unchanged checks"
+  }
+}

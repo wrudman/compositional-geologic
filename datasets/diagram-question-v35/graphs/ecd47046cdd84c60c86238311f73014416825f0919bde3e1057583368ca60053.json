@@ -1,0 +1,250 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 1,
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": 3,
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": 4,
+      "x": 0.10137096563390725,
+      "y": 0
+    },
+    {
+      "id": 5,
+      "x": 0.10137096563390725,
+      "y": 1
+    },
+    {
+      "id": 6,
+      "x": 0.18113133615255364,
+      "y": 0
+    },
+    {
+      "id": 7,
+      "x": 0.18113133615255364,
+      "y": 1
+    },
+    {
+      "id": 8,
+      "x": 0.25810997059421104,
+      "y": 0
+    },
+    {
+      "id": 9,
+      "x": 0.25810997059421104,
+      "y": 1
+    },
+    {
+      "id": 10,
+      "x": 0.35028367396388244,
+      "y": 0
+    },
+    {
+      "id": 11,
+      "x": 0.35028367396388244,
+      "y": 1
+    },
+    {
+      "id": 12,
+      "x": 0.4500336021866051,
+      "y": 0
+    },
+    {
+      "id": 13,
+      "x": 0.4500336021866051,
+      "y": 1
+    },
+    {
+      "id": 14,
+      "x": 0.5989457447122065,
+      "y": 0
+    },
+    {
+      "id": 15,
+      "x": 0.5989457447122065,
+      "y": 1
+    },
+    {
+      "id": 16,
+      "x": 0.76,
+      "y": 0
+    },
+    {
+      "id": 17,
+      "x": 0.76,
+      "y": 1
+    }
+  ],
+  "regions": [
+    {
+      "label": "D",
+      "vertex_ids": [
+        3,
+        0,
+        4,
+        5
+      ],
+      "corner_vertex_ids": [
+        3,
+        0,
+        4,
+        5
+      ]
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        5,
+        4,
+        6,
+        7
+      ],
+      "corner_vertex_ids": [
+        5,
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        7,
+        6,
+        8,
+        9
+      ],
+      "corner_vertex_ids": [
+        7,
+        6,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        9,
+        8,
+        10,
+        11
+      ],
+      "corner_vertex_ids": [
+        9,
+        8,
+        10,
+        11
+      ]
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        11,
+        10,
+        12,
+        13
+      ],
+      "corner_vertex_ids": [
+        11,
+        10,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        13,
+        12,
+        14,
+        15
+      ],
+      "corner_vertex_ids": [
+        13,
+        12,
+        14,
+        15
+      ]
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        1,
+        2,
+        17,
+        16
+      ],
+      "corner_vertex_ids": [
+        1,
+        2,
+        17,
+        16
+      ]
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        15,
+        14,
+        16,
+        17
+      ],
+      "corner_vertex_ids": [
+        15,
+        14,
+        16,
+        17
+      ]
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded full-height native centroid strips"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded full-height native centroid strips"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded full-height native centroid strips"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded full-height native centroid strips"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded full-height native centroid strips"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded full-height native centroid strips"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded full-height native centroid strips"
+    }
+  ]
+}

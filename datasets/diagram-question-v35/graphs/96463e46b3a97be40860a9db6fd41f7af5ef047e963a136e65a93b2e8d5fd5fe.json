@@ -1,0 +1,256 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 1,
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": 3,
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": 4,
+      "x": 0,
+      "y": 0.6
+    },
+    {
+      "id": 5,
+      "x": 1,
+      "y": 0.6
+    },
+    {
+      "id": 6,
+      "x": 0.14287478203509923,
+      "y": 0.6
+    },
+    {
+      "id": 7,
+      "x": 0.14287478203509923,
+      "y": 1
+    },
+    {
+      "id": 8,
+      "x": 0.3427893637391404,
+      "y": 0.6
+    },
+    {
+      "id": 9,
+      "x": 0.3427893637391404,
+      "y": 1
+    },
+    {
+      "id": 10,
+      "x": 0.6047022775374149,
+      "y": 0.6
+    },
+    {
+      "id": 11,
+      "x": 0.6047022775374149,
+      "y": 1
+    },
+    {
+      "id": 12,
+      "x": 0.6047022775374149,
+      "y": 0.8792298486066338
+    },
+    {
+      "id": 13,
+      "x": 1.0,
+      "y": 0.7892036470044872
+    },
+    {
+      "id": 14,
+      "x": 0.0,
+      "y": 0.785919903496893
+    },
+    {
+      "id": 15,
+      "x": 0.14287478203509923,
+      "y": 0.7713650472781532
+    },
+    {
+      "id": 16,
+      "x": 0.0,
+      "y": 0.8717461596348792
+    },
+    {
+      "id": 17,
+      "x": 0.14287478203509923,
+      "y": 0.8937874016887191
+    }
+  ],
+  "regions": [
+    {
+      "label": "G",
+      "vertex_ids": [
+        0,
+        1,
+        5,
+        10,
+        8,
+        6,
+        4
+      ],
+      "corner_vertex_ids": [
+        0,
+        1,
+        5,
+        4
+      ]
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        7,
+        17,
+        15,
+        6,
+        8,
+        9
+      ],
+      "corner_vertex_ids": [
+        7,
+        6,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        9,
+        8,
+        10,
+        12,
+        11
+      ],
+      "corner_vertex_ids": [
+        9,
+        8,
+        10,
+        11
+      ]
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        10,
+        5,
+        13,
+        12
+      ],
+      "corner_vertex_ids": [
+        10,
+        5,
+        13,
+        12
+      ]
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        2,
+        11,
+        12,
+        13
+      ],
+      "corner_vertex_ids": [
+        2,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        4,
+        6,
+        15,
+        14
+      ],
+      "corner_vertex_ids": [
+        4,
+        6,
+        15,
+        14
+      ]
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        14,
+        15,
+        17,
+        16
+      ],
+      "corner_vertex_ids": [
+        14,
+        15,
+        17,
+        16
+      ]
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        7,
+        3,
+        16,
+        17
+      ],
+      "corner_vertex_ids": [
+        7,
+        3,
+        16,
+        17
+      ]
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "convex target with three external parallel source lines"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "convex target with three external parallel source lines"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "convex target with three external parallel source lines"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "convex target with three external parallel source lines"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "convex target with three external parallel source lines"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "convex target with three external parallel source lines"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "convex target with three external parallel source lines"
+    }
+  ]
+}

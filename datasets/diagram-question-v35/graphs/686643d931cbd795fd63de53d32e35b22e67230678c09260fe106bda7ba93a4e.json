@@ -1,0 +1,395 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.25,
+      "y": 0.0
+    },
+    {
+      "id": 5,
+      "x": 0.25,
+      "y": 1.0
+    },
+    {
+      "id": 6,
+      "x": 1.0,
+      "y": 0.5
+    },
+    {
+      "id": 7,
+      "x": 0.8125,
+      "y": 0.5901046070463117
+    },
+    {
+      "id": 8,
+      "x": 0.625,
+      "y": 0.40424769300882074
+    },
+    {
+      "id": 9,
+      "x": 0.4375,
+      "y": 0.5424253433917283
+    },
+    {
+      "id": 10,
+      "x": 0.25,
+      "y": 0.5
+    },
+    {
+      "id": 11,
+      "x": 0.0,
+      "y": 0.4878102382129753
+    },
+    {
+      "id": 12,
+      "x": 0.25,
+      "y": 0.5611331282309542
+    },
+    {
+      "id": 13,
+      "x": 0.0,
+      "y": 0.30535071855534013
+    },
+    {
+      "id": 14,
+      "x": 0.25,
+      "y": 0.26335896318006413
+    },
+    {
+      "id": 15,
+      "x": 0.0,
+      "y": 0.7435132861075638
+    },
+    {
+      "id": 16,
+      "x": 0.25,
+      "y": 0.7693860832096127
+    },
+    {
+      "id": 17,
+      "x": 0.0,
+      "y": 0.1478790963843333
+    },
+    {
+      "id": 18,
+      "x": 0.25,
+      "y": 0.21204770558454836
+    },
+    {
+      "id": 19,
+      "x": 0.0,
+      "y": 0.9149346961442412
+    },
+    {
+      "id": 20,
+      "x": 0.25,
+      "y": 0.8437131897079374
+    },
+    {
+      "id": 21,
+      "x": 0.0,
+      "y": 0.4084109302863229
+    },
+    {
+      "id": 22,
+      "x": 0.25,
+      "y": 0.4404441331359192
+    },
+    {
+      "id": 23,
+      "x": 0.0,
+      "y": 0.594123399769588
+    },
+    {
+      "id": 24,
+      "x": 0.25,
+      "y": 0.6328400773032724
+    },
+    {
+      "id": 25,
+      "x": 0.15934646083082873,
+      "y": 0.0
+    },
+    {
+      "id": 26,
+      "x": 0.1261301407721313,
+      "y": 0.1802534792306333
+    }
+  ],
+  "regions": [
+    {
+      "label": "A",
+      "vertex_ids": [
+        4,
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        22,
+        14,
+        18
+      ],
+      "corner_vertex_ids": [
+        4,
+        1,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        2,
+        5,
+        20,
+        16,
+        24,
+        12,
+        10,
+        9,
+        8,
+        7,
+        6
+      ],
+      "corner_vertex_ids": [
+        2,
+        5,
+        10,
+        9,
+        8,
+        7,
+        6
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "K",
+      "vertex_ids": [
+        14,
+        13,
+        17,
+        26,
+        18
+      ],
+      "corner_vertex_ids": [
+        14,
+        13,
+        17,
+        18
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        15,
+        16,
+        20,
+        19
+      ],
+      "corner_vertex_ids": [
+        15,
+        16,
+        20,
+        19
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "J",
+      "vertex_ids": [
+        5,
+        3,
+        19,
+        20
+      ],
+      "corner_vertex_ids": [
+        5,
+        3,
+        19,
+        20
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "I",
+      "vertex_ids": [
+        13,
+        14,
+        22,
+        21
+      ],
+      "corner_vertex_ids": [
+        13,
+        14,
+        22,
+        21
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        10,
+        12,
+        11,
+        21,
+        22
+      ],
+      "corner_vertex_ids": [
+        12,
+        11,
+        21,
+        22
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        11,
+        12,
+        24,
+        23
+      ],
+      "corner_vertex_ids": [
+        11,
+        12,
+        24,
+        23
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        16,
+        15,
+        23,
+        24
+      ],
+      "corner_vertex_ids": [
+        16,
+        15,
+        23,
+        24
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        4,
+        18,
+        26,
+        25
+      ],
+      "corner_vertex_ids": [
+        4,
+        18,
+        26,
+        25
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        17,
+        0,
+        25,
+        26
+      ],
+      "corner_vertex_ids": [
+        17,
+        0,
+        25,
+        26
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 219530566,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.6225920776399437,
+      "y": 0.0
+    },
+    {
+      "id": 5,
+      "x": 0.22275033960313162,
+      "y": 1.0
+    },
+    {
+      "id": 6,
+      "x": 1.0,
+      "y": 0.21537678803344235
+    },
+    {
+      "id": 7,
+      "x": 0.32893509649417424,
+      "y": 0.7344330348992567
+    },
+    {
+      "id": 8,
+      "x": 0.22627325564684003,
+      "y": 0.0
+    },
+    {
+      "id": 9,
+      "x": 0.2415138385856404,
+      "y": 0.9530726855214368
+    },
+    {
+      "id": 10,
+      "x": 0.6381146937882664,
+      "y": 0.495288355240768
+    },
+    {
+      "id": 11,
+      "x": 1.0,
+      "y": 0.706260904891727
+    },
+    {
+      "id": 12,
+      "x": 0.45084345163133355,
+      "y": 0.6401391850070914
+    },
+    {
+      "id": 13,
+      "x": 0.8442535301599945,
+      "y": 1.0
+    },
+    {
+      "id": 14,
+      "x": 0.23498699982143703,
+      "y": 0.5449156108252929
+    },
+    {
+      "id": 15,
+      "x": 0.0,
+      "y": 0.5781239722024589
+    },
+    {
+      "id": 16,
+      "x": 0.5249167406527585,
+      "y": 0.24428499502518808
+    },
+    {
+      "id": 17,
+      "x": 0.9259780601079448,
+      "y": 0.2726313845789813
+    }
+  ],
+  "regions": [
+    {
+      "label": "C",
+      "vertex_ids": [
+        4,
+        16,
+        7,
+        9,
+        14,
+        8
+      ],
+      "corner_vertex_ids": [
+        4,
+        9,
+        8
+      ],
+      "color_index": 4
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        6,
+        11,
+        10,
+        17
+      ],
+      "corner_vertex_ids": [
+        6,
+        11,
+        10
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        10,
+        11,
+        2,
+        13,
+        12
+      ],
+      "corner_vertex_ids": [
+        10,
+        11,
+        2,
+        13,
+        12
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        5,
+        9,
+        7,
+        12,
+        13
+      ],
+      "corner_vertex_ids": [
+        5,
+        7,
+        12,
+        13
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        9,
+        5,
+        3,
+        15,
+        14
+      ],
+      "corner_vertex_ids": [
+        9,
+        5,
+        3,
+        15,
+        14
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        0,
+        8,
+        14,
+        15
+      ],
+      "corner_vertex_ids": [
+        0,
+        8,
+        14,
+        15
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        4,
+        1,
+        6,
+        17,
+        16
+      ],
+      "corner_vertex_ids": [
+        4,
+        1,
+        6,
+        17,
+        16
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        10,
+        12,
+        7,
+        16,
+        17
+      ],
+      "corner_vertex_ids": [
+        7,
+        16,
+        17
+      ],
+      "color_index": 3
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "independent oblique native cuts; in-place transaction rollback"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "independent oblique native cuts; in-place transaction rollback"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "independent oblique native cuts; in-place transaction rollback"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "independent oblique native cuts; in-place transaction rollback"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "independent oblique native cuts; in-place transaction rollback"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "independent oblique native cuts; in-place transaction rollback"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "independent oblique native cuts; in-place transaction rollback"
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 203531049,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32
+  }
+}

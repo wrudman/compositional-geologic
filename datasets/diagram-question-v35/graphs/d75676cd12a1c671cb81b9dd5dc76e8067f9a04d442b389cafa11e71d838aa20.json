@@ -1,0 +1,235 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 1,
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": 3,
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": 4,
+      "x": 1.0,
+      "y": 0.45824709061035135
+    },
+    {
+      "id": 5,
+      "x": 0.35760000405524506,
+      "y": 0.47187372517877674
+    },
+    {
+      "id": 6,
+      "x": 0.1693450642210199,
+      "y": 0.5857160618906181
+    },
+    {
+      "id": 7,
+      "x": 0.0,
+      "y": 0.7845142818958512
+    },
+    {
+      "id": 8,
+      "x": 0.3167413118382081,
+      "y": 0.25570118466931835
+    },
+    {
+      "id": 9,
+      "x": 0.3518084136091217,
+      "y": 0.0
+    },
+    {
+      "id": 10,
+      "x": 0.672108356299832,
+      "y": 1.0
+    },
+    {
+      "id": 11,
+      "x": 1.0,
+      "y": 0.7620977355426475
+    },
+    {
+      "id": 12,
+      "x": 0.3032079244418533,
+      "y": 1.0
+    },
+    {
+      "id": 13,
+      "x": 0.0,
+      "y": 0.4465108063553043
+    },
+    {
+      "id": 14,
+      "x": 0.8820034970304346,
+      "y": 5.551115123125783e-17
+    }
+  ],
+  "regions": [
+    {
+      "label": "B",
+      "vertex_ids": [
+        2,
+        10,
+        5,
+        11
+      ],
+      "corner_vertex_ids": [
+        2,
+        10,
+        5,
+        11
+      ]
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        5,
+        4,
+        11
+      ],
+      "corner_vertex_ids": [
+        5,
+        4,
+        11
+      ]
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        3,
+        7,
+        6,
+        5,
+        12
+      ],
+      "corner_vertex_ids": [
+        3,
+        7,
+        6,
+        5,
+        12
+      ]
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        5,
+        10,
+        12
+      ],
+      "corner_vertex_ids": [
+        5,
+        10,
+        12
+      ]
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        0,
+        9,
+        8,
+        5,
+        13
+      ],
+      "corner_vertex_ids": [
+        0,
+        9,
+        8,
+        5,
+        13
+      ]
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        5,
+        6,
+        7,
+        13
+      ],
+      "corner_vertex_ids": [
+        5,
+        6,
+        7,
+        13
+      ]
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        1,
+        4,
+        5,
+        14
+      ],
+      "corner_vertex_ids": [
+        1,
+        4,
+        5,
+        14
+      ]
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        5,
+        8,
+        9,
+        14
+      ],
+      "corner_vertex_ids": [
+        5,
+        8,
+        9,
+        14
+      ]
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "C008 asymmetric junction with bent arms"
+    },
+    {
+      "split_type": "VEPath",
+      "sampling_policy": "C008 asymmetric junction with bent arms"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C008 asymmetric junction with bent arms"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C008 asymmetric junction with bent arms"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C008 asymmetric junction with bent arms"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C008 asymmetric junction with bent arms"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C008 asymmetric junction with bent arms"
+    }
+  ]
+}

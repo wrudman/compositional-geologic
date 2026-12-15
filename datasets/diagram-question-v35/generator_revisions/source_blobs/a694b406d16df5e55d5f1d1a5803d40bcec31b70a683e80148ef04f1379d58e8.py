@@ -1,0 +1,45 @@
+"""Use opposing frame-attached triangles so both owners of the source edge are crossed."""
+from unittest.mock import patch
+import numpy as np
+import Graph,Split,BuildRandomMap as B
+from constructive_HK_contact_examples_Nov27 import face_at,edge_at,vertex_at
+from trial_native_transactions_Dec11 import transactions
+
+def make_map(seed,n,tier,request,variant=0):
+    rng=np.random.default_rng(seed)
+    top=(0.,rng.uniform(.45,.49));bottom=(0.,rng.uniform(.045,.075))
+    apex=(rng.uniform(.45,.53),rng.uniform(.64,.70))
+    def flip(p):return (1-p[0],1-p[1])
+    y=.5
+    p=(apex[0]*(y-bottom[1])/(apex[1]-bottom[1]),y)
+    q=flip(p)
+    t=float(rng.uniform(.58,.72))
+    m=(apex[0]*t,top[1]+t*(apex[1]-top[1]))
+    reach=apex[0]*(y-top[1])/(apex[1]-top[1])
+    node=((reach+p[0])/2,y-rng.uniform(.053,.078))
+    steps=[('same',top,bottom,[apex],(.5,.5)),('same',flip(top),flip(bottom),[flip(apex)],(.5,.5)),('ee',p,q,[],(.5,.5))]
+    for side in (0,1):
+        transform=flip if side else lambda z:z
+        if request['condition_id']=='C-120':
+            # Select two opposite sides of the source line in the triangular neighbor.
+            u=rng.uniform(.64,.86)
+            end=(u*apex[0],top[1]+u*(apex[1]-top[1]))
+            start=(0.,rng.uniform(bottom[1]+.06,top[1]-.07))
+            path=[];mode='ee'
+        else:
+            start=p;end=m
+            elbow=((reach+p[0])/2+rng.uniform(-.045,.045),y-rng.uniform(.065,.115))
+            path=[elbow];mode='ve'
+        steps.append((mode,transform(start),transform(end),[transform(z) for z in path],transform(((top[0]+bottom[0]+apex[0])/3,(top[1]+bottom[1]+apex[1])/3))))
+    it=iter(steps)
+    def divide(*args):
+        mode,a,b,path,sample=next(it);face=face_at(*sample)
+        va,vb=Graph.Vector(*a),Graph.Vector(*b);eb=edge_at(face,b)
+        nodes=[Graph.Vector(*z) for z in path]
+        if mode=='same':ok=Split.SplitFaceSameEdgePath(face,eb,va,vb,nodes)
+        elif mode=='ee':ok=Split.SplitFaceEE(face,edge_at(face,a),va,eb,vb)
+        elif nodes:ok=Split.SplitFaceVEPath(face,vertex_at(a),eb,vb,nodes)
+        else:ok=Split.SplitFaceVE(face,vertex_at(a),eb,vb)
+        if not ok:raise ValueError(f'opposed_apices_{len(B.generation_trace)}')
+        B.generation_trace.append(dict(split_type=mode,start=a,end=b,path=path))
+    with transactions(),patch.object(B,'AddRandomFace',divide):return B.BuildRandomMap(n,1,1,seed)

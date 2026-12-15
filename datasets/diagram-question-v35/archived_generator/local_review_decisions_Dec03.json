@@ -1,0 +1,775 @@
+{
+  "C-003": {
+    "F": "Which regions touch region H, including regions that touch it only at a single point? Enter “None” if there are none.",
+    "G": "Which regions touch region H, including regions that touch it only at a single point? Enter “None” if there are none.",
+    "H": "Fixed: one target region",
+    "I": "—",
+    "J": "Touching regions to enumerate",
+    "K": "2–6",
+    "L": "Enumerate all neighboring regions including point contacts. This is direct enumeration, not a filtered count of a fixed candidate set.",
+    "_original_HK": {
+      "H": "Fixed: one target region",
+      "I": "—",
+      "J": "Touching regions to enumerate",
+      "K": "2–4"
+    },
+    "_review_override": "User Dec 3: touching-neighbor local levels 2/4/6. Upper 6 accommodates a target, six neighbors and a non-neighbor within the simple global limit of eight regions.",
+    "_review_bounds_rationale": "Upper 6 was selected because the simple global limit is eight regions: one target, six neighbors, and one non-neighbor. Prefer a non-neighbor distractor in upper examples."
+  },
+  "C-005": {
+    "F": "How many interior angles does region G have?",
+    "G": "How many interior angles does region G have?",
+    "H": "Interior angles of G to count",
+    "I": "3–12",
+    "J": "—",
+    "K": "—",
+    "L": "Count and property workload are the same variable.",
+    "_original_HK": {
+      "H": "Interior angles of G to count",
+      "I": "3–5",
+      "J": "—",
+      "K": "—"
+    },
+    "_review_middle_property": 7,
+    "_review_override": "User Dec 3: interior-angle count local levels 3/7/12, matching C-011. Count genuine corners; exclude straight 180-degree points."
+  },
+  "C-008": {
+    "F": "Let v₁ be {vertex_description}. How many diagram edges, including the frame, are incident to v₁? Count each edge leaving the point once.",
+    "G": "Let v₁ be {vertex_description}. How many diagram edges, including the frame, are incident to v₁? Count each edge leaving the point once.",
+    "H": "Fixed: one uniquely identified vertex; vary target location",
+    "I": "—",
+    "J": "Incident edges to enumerate",
+    "K": "2–8",
+    "L": "Vary target locations; prefer interior bends or junctions. Frame corners with only two frame edges must make up no more than 25% of C-008 examples in a generated batch. Frame corners with additional incident edges are allowed. Count each outgoing edge once, including frame edges.",
+    "_original_HK": {
+      "H": "Fixed: one uniquely identified vertex; vary target location",
+      "I": "—",
+      "J": "Incident edges to enumerate",
+      "K": "2–4"
+    },
+    "_review_override": "User Dec 3: local lower/midpoint/upper = 2/5/8. Prefer off-center, unequal-angle junctions and bent branches; retain geometry filters and target-location policy."
+  },
+  "C-011": {
+    "F": "How many edges does region G have?",
+    "G": "How many edges does region G have?",
+    "H": "Edges of G to count",
+    "I": "3–12",
+    "J": "—",
+    "K": "—",
+    "L": "Count and property workload are the same variable.",
+    "_original_HK": {
+      "H": "Edges of G to count",
+      "I": "3–5",
+      "J": "—",
+      "K": "—"
+    },
+    "_review_override": "User Dec 3: edge-count local lower/midpoint/upper = 3/7/12. Retain native split geometry and readability filters.",
+    "_review_middle_property": 7
+  },
+  "C-027": {
+    "F": "Let v₁ be the rightmost vertex of D. Let v₂ be the vertex at the bottom right of the overall diagram. Let v₃ be the topmost vertex of A. Let v₄ be the vertex at the top right of the overall diagram. Order v₂, v₃, and v₄ from closest to farthest from v₁.",
+    "G": "Let v₀ be {reference vertex locator}. Let {v₁, …, vₙ} be the vertices identified by {vertex locators}. Order v₁ through vₙ from closest to farthest from v₀.",
+    "H": "Candidate vertices whose distances are ranked",
+    "I": "3–7",
+    "J": "N/A",
+    "K": "N/A",
+    "L": "One reference vertex; distinct distances. Select uniquely identified vertices from all eligible locations; do not fix a frame side or an extremal direction unless required by another constraint.",
+    "_original_HK": {
+      "H": "Candidate vertices whose distances are ranked",
+      "I": "3–5",
+      "J": "N/A",
+      "K": "N/A"
+    },
+    "_review_middle_property": 5,
+    "_review_override": "User Dec 3: distance-order candidate levels 3/5/7, excluding the reference point. Retain adjacent ratios >=1.2, minimum reference distance, locator/reference sampling and unique diagrams.",
+    "O": "Order",
+    "_review_secondary_operation_note": "Dec 4: distance ranking also uses Order, consistent with C-013 and C-034. Metadata only; prompts, examples, filters and bounds unchanged."
+  },
+  "C-030": {
+    "F": "Let v₁ be the topmost vertex of F. Let v₂ be the vertex at the bottom right of the overall diagram. Let v₃ be the leftmost vertex of A. Order v₁, v₂, and v₃ by their overall position on the diagram from left to right.",
+    "G": "Let {v₁, …, vₙ} be the vertices identified by {vertex locators}. Order v₁ through vₙ by their overall position on the diagram from left to right.",
+    "H": "Vertices ordered horizontally",
+    "I": "3–8",
+    "J": "N/A",
+    "K": "N/A",
+    "L": "Distinct horizontal positions.",
+    "_original_HK": {
+      "H": "Vertices ordered horizontally",
+      "I": "3–5",
+      "J": "N/A",
+      "K": "N/A"
+    },
+    "_review_middle_property": 5,
+    "_review_override": "User Dec 3: horizontal vertex-order local levels 3/5/8. Retain spacing, unique locators, location preferences and unique diagrams. Ten-vertex trials remain optional previews."
+  },
+  "C-044": {
+    "F": "Order regions A, B, and C from smallest to largest by area.",
+    "G": "Order regions {R₁, …, Rₙ} from smallest to largest by area.",
+    "H": "Regions ordered by area",
+    "I": "3–7",
+    "J": "—",
+    "K": "—",
+    "L": "Distinct areas; no size-gap level.",
+    "_original_HK": {
+      "H": "Regions ordered by area",
+      "I": "3–5",
+      "J": "—",
+      "K": "—"
+    },
+    "_review_middle_property": 5,
+    "_review_override": "User Dec 3: area-ordering levels 3/5/7. Retain all adjacent area ratios >=1.2, preference >=1.4, geometry filters and unique diagrams."
+  },
+  "C-045": {
+    "F": "Let U be the union of regions H and C. Order regions U, G, and J from smallest to largest by area.",
+    "G": "Let U be the union of regions H and C. Order U and regions {R₁, …, Rₙ₋₁} from smallest to largest by area.",
+    "H": "Objects ordered by area (union plus individual regions)",
+    "I": "3–6",
+    "J": "—",
+    "K": "—",
+    "L": "Two constituent regions in U; n-1 other regions; distinct areas.",
+    "_original_HK": {
+      "H": "Objects ordered by area (union plus individual regions)",
+      "I": "3–5",
+      "J": "—",
+      "K": "—"
+    },
+    "_review_middle_property": 5,
+    "_review_bounds_rationale": "Upper 6 is one below C-044 (7): estimating the two-region union adds a step. Six objects need seven original regions, leaving room for an unranked region in an eight-region simple diagram.",
+    "_review_override": "User Dec 3: union-area ranking levels 3/5/6. Retain area ratios >=1.2, prefer >=1.4, U rank-position balance, disjoint other regions and unique diagrams."
+  },
+  "C-046": {
+    "F": "Which region has the larger area, region D or region C?",
+    "G": "Which of regions {R₁, …, Rₙ} has the largest area?",
+    "H": "Regions compared by area",
+    "I": "2–7",
+    "J": "—",
+    "K": "—",
+    "L": "Unique largest; no size-gap level.",
+    "_original_HK": {
+      "H": "Regions compared by area",
+      "I": "2–4",
+      "J": "—",
+      "K": "—"
+    },
+    "_review_middle_property": 4,
+    "_review_override": "User Dec 3: largest-area comparison levels 2/4/7. Preserve largest/runner-up ratio >=1.2, prefer >=1.4, avoid excessive gaps, balance answer position and retain unique diagrams."
+  },
+  "C-048": {
+    "F": "Let v₁ be the rightmost vertex of D and v₂ the topmost vertex of A. Let the center of a region be the point at the middle of its area. Of regions B, C, E, and G, how many have their center closer to v₁ than to v₂?",
+    "G": "Let v₁ and v₂ be the vertices identified by {vertex locators}. Let the center of a region be the point at the middle of its area. Of regions {R₁, …, Rₙ}, how many have their center closer to v₁ than to v₂?",
+    "H": "Candidate regions evaluated",
+    "I": "3–7",
+    "J": "—",
+    "K": "—",
+    "L": "Two fixed reference vertices; two distances per candidate. Do not prescribe qualifying count. Select uniquely identified vertices from all eligible locations; do not fix a frame side or an extremal direction unless required by another constraint.",
+    "_original_HK": {
+      "H": "Candidate regions evaluated",
+      "I": "3–5",
+      "J": "—",
+      "K": "—"
+    },
+    "_review_middle_property": 5,
+    "_review_override": "User Dec 3: centroid-distance count levels 3/5/7 candidate regions. Retain farther/nearer ratio >=1.2, nonzero/non-total answers, answer-count balance, reference-location sampling and unique diagrams."
+  },
+  "C-056": {
+    "F": "Let v₁ be the vertex on the left edge of the frame where regions B and F meet. Starting at v₁, trace the boundary of region B counterclockwise until you return to v₁. List, in order, every region that B touches along the way, including regions that touch B at only a single point. Treat the area outside the frame as a region labeled “Outside”. If you leave a region and encounter it again later, list it again.",
+    "G": "Let v₁ be {start vertex locator}. Starting at v₁, trace the boundary of region {target_region} {direction} until you return to v₁. List, in order, every region touched, including point contacts, starting with region {starting_region}. Treat outside the frame as “Outside”. List a region again if encountered again later.",
+    "H": "Neighbor contacts encountered in boundary order",
+    "I": "3–7",
+    "J": "—",
+    "K": "—",
+    "L": "Count encounters including repeats; distinct neighbor count not independently manipulated. Distinct regions may recur in the sequence. Select uniquely identified vertices from all eligible locations; do not fix a frame side or an extremal direction unless required by another constraint.",
+    "_review_wording_override": "User Dec 3: start with the neighbor across the first traversed edge; include remaining point-only contacts at v1 upon return, without restarting the first edge. Name the first encounter explicitly; user Dec 3 local levels 3/5/7.",
+    "_original_HK": {
+      "H": "Neighbor contacts encountered in boundary order",
+      "I": "3–5",
+      "J": "—",
+      "K": "—"
+    },
+    "_review_middle_property": 5
+  },
+  "C-058": {
+    "F": "Let the center of a region be its area centroid. Order the regions that touch region F, including at a single point, from top to bottom by their centers.",
+    "G": "Let the center of a region be its area centroid. Order the regions that touch region {target_region}, including at a single point, from top to bottom by their centers.",
+    "H": "Touching neighbors ordered by centroid height",
+    "I": "2–6",
+    "J": "—",
+    "K": "—",
+    "L": "Local complexity counts neighbors ordered; include point contacts, exclude target and Outside, and require a non-neighbor. Centroid-height gap >=5%, prefer >=8%. No union and no separate union-edge dimension.",
+    "_original_HK": {
+      "H": "Regions combined into U",
+      "I": "2–4",
+      "J": "Boundary edges of U examined for neighbor contacts",
+      "K": "4–8"
+    },
+    "_review_override": "User Dec 2: C058 orders touching neighbors by centroid height. User Dec 3 levels 2/4/6; retire obsolete union-edge feature dimension; source workbook unchanged.",
+    "_review_middle_property": 4
+  },
+  "C-065": {
+    "F": "Region F has 4 interior angles, labeled as follows: (1) a₁ is the angle at the vertex at the bottom right of the overall diagram; (2) a₂ is the angle at the vertex on the right edge of the frame where regions F and B meet; (3) a₃ is the angle at the topmost vertex of F; and (4) a₄ is the angle at the leftmost vertex of F. Order angles a₁, a₂, a₃, and a₄ from smallest to largest.",
+    "G": "Label {n} interior angles of region F as {a₁, …, aₙ}, using {angle locators}. Order angles a₁ through aₙ from smallest to largest.",
+    "H": "Angles ranked by size",
+    "I": "3–8",
+    "J": "—",
+    "K": "—",
+    "L": "Distinct angle sizes; no angle-gap level.",
+    "_original_HK": {
+      "H": "Angles ranked by size",
+      "I": "3–5",
+      "J": "—",
+      "K": "—"
+    },
+    "_review_middle_property": 5,
+    "_review_override": "User Dec 3: levels 3/5/8; selected angles are consecutive genuine corners numbered clockwise without skipping; retain all angle-gap and location filters."
+  },
+  "C-090": {
+    "F": "Let v₁ be the rightmost vertex of D and v₂ the topmost vertex of A. How many vertices of region C are closer to v₁ than to v₂?",
+    "G": "Let v₁ and v₂ be the vertices identified by {vertex locators}. How many vertices of region C are closer to v₁ than to v₂?",
+    "H": "Candidate vertices of C evaluated",
+    "I": "3–8",
+    "J": "—",
+    "K": "—",
+    "L": "Two fixed reference vertices; do not prescribe qualifying count. Select uniquely identified vertices from all eligible locations; do not fix a frame side or an extremal direction unless required by another constraint.",
+    "_original_HK": {
+      "H": "Candidate vertices of C evaluated",
+      "I": "3–5",
+      "J": "—",
+      "K": "—"
+    },
+    "_review_middle_property": 5,
+    "_review_override": "User Dec 3: candidate-vertex distance-count levels 3/5/8. Preserve farther/nearer ratio >=1.2, nonzero/non-total answers, feasible answer-count balance, reference sampling and unique diagrams."
+  },
+  "C-107": {
+    "H": "Edges ranked by length",
+    "I": "3–7",
+    "J": "—",
+    "K": "—",
+    "_review_wording_override": "User Dec 3: select consecutive geometric edges of one region, number them clockwise without skipping; preserve unique locators, adjacent length ratio >=1.2, span preference, unique diagrams and unchanged 3–5 bounds. Require unique direct shared-region or frame-side descriptions; no endpoint/auxiliary vertex definitions.",
+    "_review_middle_property": 5,
+    "_review_override": "User Dec 3: edge-ranking levels 3/5/7. Preserve consecutive geometric sides, clockwise labels, unique direct shared-region/frame-side locators, adjacent ratio >=1.2 and geometry uniqueness."
+  },
+  "C-039": {
+    "_review_wording_override": "User Dec 3: use unique direct shared-region or frame-side edge locators; reject auxiliary vertex and endpoint definitions, regenerate maps rather than relaxing uniqueness. Preserve all original numeric bounds and filters.",
+    "I": "3–7",
+    "_review_middle_property": 5,
+    "_review_bounds_override": "User Dec 4: adopt 3/5/7. Preserve all existing task definitions, geometric filters, unique locators, answer balance and global bounds. No new examples generated in this bounds step."
+  },
+  "C-043": {
+    "_review_wording_override": "User Dec 3: use unique direct shared-region or frame-side edge locators; reject auxiliary vertex and endpoint definitions, regenerate maps rather than relaxing uniqueness. Preserve all original numeric bounds and filters.",
+    "I": "2–4",
+    "_review_middle_property": 3,
+    "_review_bounds_override": "User Dec 4: adopt 2/3/4. Preserve existing geometry filters, unique locators, task wording and answer balance. No new examples generated in this bounds step.",
+    "H": "Resulting pieces whose areas are compared",
+    "L": "Local complexity is the number of resulting pieces: 2/3/4. Use respectively 1/2/3 extended edges; each added line must split exactly one existing piece. Preserve convex targets, area conservation, minimum piece area, unique largest piece and area ratio, uniquely identifying boundary-line sets, and existing answer rules.",
+    "_review_bounds_rationale": "User Dec 4: retain 2/3/4 resulting pieces, corresponding to 1/2/3 extended lines. Count pieces, not lines, as the local variable throughout."
+  },
+  "C-057": {
+    "I": "2–7",
+    "K": "2–7",
+    "_review_middle_property": 4,
+    "_review_middle_feature": 4,
+    "_review_cross_local_levels": [
+      2,
+      4,
+      7
+    ],
+    "_review_override": "User Dec 4: both local variables use 2/4/7, crossed as nine combinations. Retain all existing filters; mark finite-search gaps explicitly.",
+    "_review_bounds_rationale": "Keep crossed 2 / 4 / 7 on both axes. All nine conditions now meet the small feasibility-preview quotas where set sizes permit. Current filters allow boundary-bridge None cases; no new overlap prohibition is introduced.",
+    "_review_generation_fallback": {
+      "trigger": "Full-dataset pilot cannot provide adequate coverage or sufficient valid samples at upper 7 with all existing filters.",
+      "action": "Test upper 6 for the affected variable(s), using 2 / 4 / 6 there, and recheck crossed combinations before adopting.",
+      "preserve": "Do not relax geometry, crossing-area, identification, label-readability or answer-balance requirements. Update generator, dataset configuration, HTML and notes consistently if fallback is adopted.",
+      "status": "Approved fallback to test; current formal levels remain 2 / 4 / 7 for both variables."
+    },
+    "_review_trial_preview": "outputs/C057_balance_review_Dec04/review.html"
+  },
+  "C-113": {
+    "_review_wording_override": "User Dec 3: use unique direct shared-region or frame-side edge locators; reject auxiliary vertex and endpoint definitions, regenerate maps rather than relaxing uniqueness. Preserve all original numeric bounds and filters.",
+    "I": "12–20",
+    "_review_middle_property": 16,
+    "_review_bounds_override": "User Dec 4: upper20 accepted after three validated trial examples. Adopt 12 / 16 / 20. Preserve all geometry/clarity filters and applicable answer balance.",
+    "_review_bounds_rationale": "Twenty total edges across three crossed regions is demonstrated with counts 6/6/8 and winners at each geometric crossing position. Middle16 evenly spaces lower12 and upper20."
+  },
+  "C-098": {
+    "H": "Vertex-only neighbors placed in boundary encounter order",
+    "I": "2–6",
+    "J": "—",
+    "K": "—",
+    "_review_middle_property": 4,
+    "_review_bounds_rationale": "Upper 6 fits the eight-region simple limit using two frame-edge contact groups. Complex examples prefer interior targets and contacts distributed around the boundary.",
+    "_review_override": "User Dec 3: ordered vertex-only neighbor levels 2/4/6. Preserve unique contact per neighbor, non-contact start, same-point angular order, direction sampling and unique diagrams. Prefer multiple separated contact points and, in complex conditions, an interior target. Omit the long same-point ordering sentence while retaining angular order internally.",
+    "L": "One complete boundary walk. Local complexity counts 2/4/6 vertex-only neighbors to order. Each neighbor has exactly one contact point; retain existing contact-order, start-location and layout sampling rules. Exclude Outside and all edge-neighbors."
+  },
+  "C-017": {
+    "F": "Let U be the union of regions A and B. Is U convex?",
+    "G": "Let U be the union of regions {R₁, …, Rₙ}. Is U convex?",
+    "_review_wording_override": "User Dec 3: follow Molly/Jacob guidance; move definition of convexity out of question into shared Definitions section. Bounds and geometry filters unchanged.",
+    "I": "2–6",
+    "_review_middle_property": 4,
+    "_review_bounds_rationale": "Upper 6 increases the number of regions combined while leaving two unmerged regions within the eight-region simple limit. Prefer unions with a nontrivial outer boundary; preserve readable convexity judgments and Yes/No balance.",
+    "_review_override": "User Dec 3: union-constituent levels 2/4/6. Convexity definition remains in Definitions. Preserve simple connected unions without holes/pinches, corners at least 5 degrees away from 180 degrees, nontrivial layout preference and Yes/No balance."
+  },
+  "C-042": {
+    "F": "Let c₁ be the center of region E. Starting at c₁, travel straight right until you reach the right edge of the frame. Among the regions whose interiors you pass through (including E), which has the largest area?",
+    "G": "Let c₁ be the center of region E. Starting at c₁, travel straight right until you reach the right edge of the frame. Among the regions whose interiors you pass through (including E), which has the largest area?",
+    "_review_wording_override": "User Dec 3: remove explicit boundary-only sentence following Molly/Jacob notes; interior-only geometry rule, answers, filters and bounds unchanged.",
+    "I": "2–7",
+    "_review_middle_property": 4,
+    "_review_bounds_override": "User Dec 4: adopt 2/4/7 actual traversed regions. Preserve all existing task definitions, geometric filters, unique locators, answer balance and global bounds. No new examples generated in this bounds step."
+  },
+  "C-049": {
+    "F": "Let v₁ be the bottommost vertex of A. Starting at v₁, travel straight left until you reach region H. How many distinct regions’ interiors do you pass through, not counting H? Count each region once.",
+    "G": "Let v₁ be the bottommost vertex of A. Starting at v₁, travel straight left until you reach region H. How many distinct regions’ interiors do you pass through, not counting H? Count each region once.",
+    "_review_wording_override": "User Dec 3: remove explicit boundary-only sentence following Molly/Jacob notes; interior-only geometry rule, answers, filters and bounds unchanged.",
+    "I": "2–7",
+    "_review_middle_property": 4,
+    "_review_bounds_override": "User Dec 4: adopt 2/4/7 actual traversed regions. Preserve all existing task definitions, geometric filters, unique locators, answer balance and global bounds. No new examples generated in this bounds step."
+  },
+  "C-109": {
+    "I": "2–7",
+    "_review_middle_property": 4,
+    "_review_override": "User Dec 3: adopt 2 / 4 / 7 edges compared; select one longest, not a full ranking. Preserve largest/runner-up ratio >=1.2, prefer >=1.4, direct edge locators and answer-position balance.",
+    "_review_bounds_rationale": "Upper 7 matches other largest-object comparisons; fewer length comparisons are required than for full ordering."
+  },
+  "C-002": {
+    "I": "5–20",
+    "_review_middle_property": 12,
+    "L": "Count all labeled regions. Region count is the local variable; global structure is varied through straight/simple versus jagged native splits at the same count. This is an exception to the usual global region-count ranges.",
+    "_review_override": "User Dec 3: adopt 5 / 12 / 20, each with a simple and a more jagged structure.",
+    "_review_bounds_rationale": "Counting all regions couples local workload to region count. At each level keep the total fixed and vary boundary structure; do not impose the usual 5–8 versus 17–20 global region-count ranges."
+  },
+  "C-059": {
+    "I": "2–6",
+    "K": "2–6",
+    "_review_middle_property": 4,
+    "_review_middle_feature": 4,
+    "_review_cross_property_levels": [
+      2,
+      4,
+      6
+    ],
+    "_review_cross_feature_levels": [
+      2,
+      4,
+      6
+    ],
+    "_review_override": "User Dec 4: union constituent counts 2/4/6 crossed with resulting union edge counts 4/8/12. Retain all filters; explicitly mark finite-search gaps.",
+    "_review_bounds_rationale": "Cross union constituent count with the distinct touching neighbors actually identified; boundary edges remain structural metadata.",
+    "H": "Regions combined into U",
+    "J": "Touching neighbors of U to identify",
+    "_review_cross_local_levels": [
+      2,
+      4,
+      6
+    ],
+    "_review_workload_override": "User Dec 4: constituents 2 / 4 / 6 crossed with touching neighbors 2 / 4 / 6, including point contacts; exclude constituents and Outside.",
+    "L": "Cross 2 / 4 / 6 union constituents with 2 / 4 / 6 distinct touching neighbors. Include point-only contacts; exclude constituents and Outside. Preserve geometry filters."
+  },
+  "C-060": {
+    "I": "2–6",
+    "K": "2–6",
+    "_review_middle_property": 4,
+    "_review_middle_feature": 4,
+    "_review_cross_property_levels": [
+      2,
+      4,
+      6
+    ],
+    "_review_cross_feature_levels": [
+      2,
+      4,
+      6
+    ],
+    "_review_override": "User Dec 4: target counts 2/4/6 crossed with mean touching-neighbor counts 2/4/6. Retain unique maximum, answer-position balance and all other filters; mark finite-search gaps.",
+    "_review_bounds_rationale": "Target count and exact mean neighbor count are independent factors. A shared neighbor counts once for each target it touches. The winner must be unique, and not every numerical combination is guaranteed geometrically feasible."
+  },
+  "C-097": {
+    "I": "2–6",
+    "K": "—",
+    "_review_middle_property": 4,
+    "_review_middle_feature": null,
+    "_review_cross_property_levels": null,
+    "_review_cross_feature_levels": null,
+    "_review_override": "User Dec 4: replace two local factors with one: vertex-only neighbor count 2/4/6. Boundary vertex count is structure metadata, not task workload.",
+    "_review_bounds_rationale": "Candidates must first be identified by point-only contact, then compared by contact-point distance. Extra turns on an excluded edge-sharing neighbor do not necessarily add distance judgments.",
+    "H": "Vertex-only neighbor candidates whose contact distances are compared",
+    "J": "—",
+    "L": "Local levels 2 / 4 / 6 count point-only neighboring regions. Target boundary vertex count is recorded as structural metadata, not a local variable. Retain one contact per candidate, unique closest, second/first distance ratio >=1.2 and reference exclusions.",
+    "_review_sampling_preference": "Mix native straight EE/VE/VV maps, native path-split maps and directed contact maps. Prefer distributed contact points, balanced region areas and readable shapes; downweight single-junction fans and repeated contact templates. Retain some varied layouts; rotations alone are not a new topology. Audit achieved family/contact-layout diversity rather than assuming requested weights were met."
+  },
+  "C-009": {
+    "H": "Vertex-only neighbors to enumerate",
+    "I": "2–6",
+    "J": "—",
+    "K": "—",
+    "L": "Local levels 2 / 4 / 6 count regions that touch the target only at a point and share no edge. Target boundary corners are structural metadata. Exclude target and Outside; include all qualifying neighbors.",
+    "_review_middle_property": 4,
+    "_review_override": "User Dec 4: local variable is vertex-only neighbor count 2/4/6, consistent with C-097; other filters retained.",
+    "_review_bounds_rationale": "Measure the number of qualifying neighbors to enumerate, rather than unrelated target boundary turns.",
+    "_review_sampling_preference": "Mix native straight EE/VE/VV maps, native path-split maps and directed contact maps. Prefer distributed contact points, balanced region areas and readable shapes; downweight single-junction fans and repeated contact templates. Retain some varied layouts; rotations alone are not a new topology. Audit achieved family/contact-layout diversity rather than assuming requested weights were met."
+  },
+  "C-099": {
+    "H": "Distinct regions whose interiors L1 crosses",
+    "I": "2–6",
+    "J": "Vertex-only neighbors tested against L1",
+    "K": "2–7",
+    "L": "Cross total interior-crossed regions with vertex-only neighbor candidates. The answer is their intersection; neither local variable is answer count. Target boundary-corner count is structural metadata.",
+    "_review_middle_property": 4,
+    "_review_middle_feature": 4,
+    "_review_cross_property_levels": [
+      2,
+      4,
+      6
+    ],
+    "_review_cross_feature_levels": [
+      2,
+      4,
+      7
+    ],
+    "_review_override": "User Dec 4: use the C-057 crossed design, with point-only neighbors: 2/4/6 crossed regions × 2/4/7 candidate neighbors. Preserve geometry filters and answer-count balance.",
+    "_review_bounds_rationale": "Two local sets: regions crossed internally by the extended line and target point-only neighbors. Record their intersection as the answer, independently of their sizes.",
+    "_review_bounds_override": "User Dec 4: adopt crossed-region levels 2 / 4 / 6 after trial generation. Neighbor levels unchanged. Preserve all filters and applicable answer quotas."
+  },
+  "C-100": {
+    "H": "Vertex-only neighbors ordered by contact height",
+    "I": "2–6",
+    "J": "—",
+    "K": "—",
+    "L": "Local levels 2/4/6 count neighbors ordered top to bottom by their unique contact heights. Target boundary vertex count is structural metadata. Preserve 8% vertical separation and all point-only-contact filters.",
+    "_review_middle_property": 4,
+    "_review_middle_feature": null,
+    "_review_override": "User Dec 4: C100 uses a single local variable: vertex-only neighbors 2/4/6, consistent with C009/C097/C098 candidate-count workload.",
+    "_review_bounds_rationale": "Count the neighboring regions actually ordered, not unrelated turns along excluded edge-sharing boundaries.",
+    "_review_sampling_preference": "Prefer varied C-100 layouts: include contact vertices on different sides of the target and irregular region shapes, rather than repeatedly using a one-sided regular fan or a central polygon surrounded by grid cells. Mix native random straight/path maps with distinct-contact constructions; rotate alone is not a different topology. Record the source family and avoid filling the preview with one construction. Keep unique contact vertices, 8% vertical separation, fixed top-to-bottom ordering and existing workload bounds."
+  },
+  "C-121": {
+    "F": "Order the regions that share an edge with region A by the length of their shared edge, from shortest to longest.",
+    "G": "Order the regions that share an edge with region {target_region} by the length of their shared edge, from shortest to longest.",
+    "H": "Edge-neighbors ordered by shared-edge length",
+    "I": "2–6",
+    "J": "—",
+    "K": "—",
+    "L": "Enumerate every edge-sharing neighbor of the target and rank by its one uniquely identified shared geometric edge. Local levels 2/4/6 count the neighbors ranked. No candidate list. Retain adjacent ratios >=1.2, preferring >=1.4, and all other filters.",
+    "_review_middle_property": 4,
+    "_review_middle_feature": null,
+    "_review_override": "User Dec 4: remove candidate list and use one local variable, all edge-neighbors ranked 2/4/6. Preserve shared-edge length ordering and ratio filters.",
+    "_review_bounds_rationale": "Neighbor identification is a meaningful selection step before ranking; C-107 instead pre-identifies edge labels. Count the regions actually ordered."
+  },
+  "C-013": {
+    "I": "3–7",
+    "_review_middle_property": 5,
+    "_review_override": "User Dec 4: adopt 3 / 5 / 7 regions ranked. Preserve existing centroid distances, adjacent ratios, uniqueness and neighbor selection filters. Generate replacement upper examples in the later generation batch.",
+    "_review_bounds_rationale": "Local complexity counts regions actually ordered by centroid distance. Align these two distance-ranking tasks at 3 / 5 / 7; retain each task’s existing filters."
+  },
+  "C-055": {
+    "I": "3–7",
+    "_review_middle_property": 5,
+    "_review_override": "User Dec 4: adopt 3 / 5 / 7 regions ranked. Preserve existing centroid distances, adjacent ratios, uniqueness and neighbor selection filters. Generate replacement upper examples in the later generation batch.",
+    "_review_bounds_rationale": "Local complexity counts regions actually ordered by centroid distance. Align these two distance-ranking tasks at 3 / 5 / 7; retain each task’s existing filters."
+  },
+  "C-034": {
+    "I": "1–3",
+    "_review_middle_property": 2,
+    "_review_override": "User Dec 4: retain 1 / 2 / 3 reference edges with three fixed candidate vertices. Answer-format design deferred to William discussion; no task change."
+  },
+  "C-016": {
+    "I": "3–7",
+    "_review_middle_property": 5,
+    "_review_override": "User Dec 4: adopt 3 / 5 / 7; preserve all existing geometry, identification and sampling filters. No new diagrams generated during bounds review.",
+    "_review_bounds_rationale": "Count regions actually ordered by centroid horizontal position."
+  },
+  "C-014": {
+    "I": "3–7",
+    "_review_middle_property": 5,
+    "_review_override": "User Dec 4: adopt 3 / 5 / 7; preserve all existing geometry, identification and sampling filters. No new diagrams generated during bounds review.",
+    "_review_bounds_rationale": "Count the regions/vertices in one simple nondegenerate cycle. Preserve no self-intersection, minimum turn clarity and clockwise/counterclockwise balance.",
+    "_review_cycle_constraint": "User Dec 4: cycle must be strictly convex, simple and nondegenerate; all local turn signs agree. Preserve clarity thresholds, unique locators and direction balance."
+  },
+  "C-028": {
+    "I": "3–7",
+    "_review_middle_property": 5,
+    "_review_override": "User Dec 4: adopt 3 / 5 / 7; preserve all existing geometry, identification and sampling filters. No new diagrams generated during bounds review.",
+    "_review_bounds_rationale": "Count the regions/vertices in one simple nondegenerate cycle. Preserve no self-intersection, minimum turn clarity and clockwise/counterclockwise balance.",
+    "_review_cycle_constraint": "User Dec 4: cycle must be strictly convex, simple and nondegenerate; all local turn signs agree. Preserve clarity thresholds, unique locators and direction balance."
+  },
+  "C-070": {
+    "I": "2–8",
+    "_review_middle_property": 5,
+    "_review_override": "User Dec 4: adopt 2 / 5 / 8 for boundary traversal/counting. Preserve clear genuine turns, uniquely located endpoints, existing walk/stop rules and all other filters. No new maps generated in this bounds step.",
+    "_review_bounds_rationale": "Local workload counts objects encountered along the boundary, rather than full size/distance ordering. An upper of eight increases tracking/counting load; do not satisfy it with tiny or ambiguous turns.",
+    "_review_sampling_preference": "For long C070 walks, prefer turns distributed across the path and several boundary interfaces, rather than a dense zigzag against one neighboring region. Prefer a unique start locator using the target region itself. Avoid repeated central-region/surrounding-grid constructions; retain all count, stop and geometry filters."
+  },
+  "C-112": {
+    "I": "2–8",
+    "_review_middle_property": 5,
+    "_review_override": "User Dec 4: adopt 2 / 5 / 8 for boundary traversal/counting. Preserve clear genuine turns, uniquely located endpoints, existing walk/stop rules and all other filters. No new maps generated in this bounds step.",
+    "_review_bounds_rationale": "Local workload counts objects encountered along the boundary, rather than full size/distance ordering. An upper of eight increases tracking/counting load; do not satisfy it with tiny or ambiguous turns."
+  },
+  "C-091": {
+    "I": "3–7",
+    "_review_middle_property": 5,
+    "_review_override": "User Dec 4: adopt 3 / 5 / 7 total intermediate vertices across the two boundary paths. Preserve clockwise/counterclockwise balance and all existing geometry, locator and split preferences. No new examples generated in this step.",
+    "_review_bounds_rationale": "Local workload counts intermediate vertices across both routes, excluding the two endpoints. Odd selected totals avoid tied route counts."
+  },
+  "C-032": {
+    "I": "2–7",
+    "_review_middle_property": 4,
+    "_review_override": "User Dec 4: adopt 2 / 4 / 7. Preserve current task, all gap/uniqueness/geometry filters and answer-position or direction balance. No new maps generated in this bounds step."
+  },
+  "C-067": {
+    "I": "2–7",
+    "_review_middle_property": 4,
+    "_review_override": "User Dec 4: adopt 2 / 4 / 7. Preserve current task, all gap/uniqueness/geometry filters and answer-position or direction balance. No new maps generated in this bounds step."
+  },
+  "C-025": {
+    "I": "2–6",
+    "_review_middle_property": 4,
+    "_review_override": "User Dec 4: adopt 2 / 4 / 6. Preserve current task, all gap/uniqueness/geometry filters and answer-position or direction balance. No new maps generated in this bounds step."
+  },
+  "C-024": {
+    "I": "2–6",
+    "_review_middle_property": 4,
+    "_review_override": "User Dec 4: adopt 2 / 4 / 6; retain all existing task definitions, union validity, turn clarity, uniqueness and sampling filters. No new maps generated in this step."
+  },
+  "C-073": {
+    "I": "4–12",
+    "_review_middle_property": 8,
+    "_review_override": "User Dec 4: adopt 4 / 8 / 12; retain all existing task definitions, union validity, turn clarity, uniqueness and sampling filters. No new maps generated in this step."
+  },
+  "C-115": {
+    "I": "4–12",
+    "_review_middle_property": 8,
+    "_review_override": "User Dec 4: adopt 4 / 8 / 12; retain all existing task definitions, union validity, turn clarity, uniqueness and sampling filters. No new maps generated in this step."
+  },
+  "C-006": {
+    "K": "2–7",
+    "_review_middle_feature": 4,
+    "_review_override": "User Dec 4: align junction scale at 3 / 5 / 8 total genuine incident angles. C006 excludes the reference angle and uses 2 / 4 / 7 others; C079 and C080 count all pre-operation angles. Retain all existing validity and sampling filters. No new maps in this step.",
+    "_review_bounds_rationale": "Use the same underlying junction scale across these tasks; C006 counts other angles, C079 orders incident angles, and C080 evaluates angles after a two-region union using the pre-union total as workload."
+  },
+  "C-079": {
+    "I": "3–8",
+    "_review_middle_property": 5,
+    "_review_override": "User Dec 4: align junction scale at 3 / 5 / 8 total genuine incident angles. C006 excludes the reference angle and uses 2 / 4 / 7 others; C079 and C080 count all pre-operation angles. Retain all existing validity and sampling filters. No new maps in this step.",
+    "_review_bounds_rationale": "Use the same underlying junction scale across these tasks; C006 counts other angles, C079 orders incident angles, and C080 evaluates angles after a two-region union using the pre-union total as workload."
+  },
+  "C-080": {
+    "I": "3–8",
+    "_review_middle_property": 5,
+    "_review_override": "User Dec 4: align junction scale at 3 / 5 / 8 total genuine incident angles. C006 excludes the reference angle and uses 2 / 4 / 7 others; C079 and C080 count all pre-operation angles. Retain all existing validity and sampling filters. No new maps in this step.",
+    "_review_bounds_rationale": "Use the same underlying junction scale across these tasks; C006 counts other angles, C079 orders incident angles, and C080 evaluates angles after a two-region union using the pre-union total as workload."
+  },
+  "C-072": {
+    "I": "12–24",
+    "_review_middle_property": 18,
+    "_review_override": "User Dec 4: adopt [12, 18, 24] total counted objects; preserve fixed number of regions, genuine turn rules, unique ranking / comparison difference and balance filters. No new diagrams generated in this bounds step.",
+    "_review_bounds_rationale": "Upper total 24 keeps multi-region counting bounded: three ranked regions average eight angles/edges each; two compared regions average twelve angles each."
+  },
+  "C-114": {
+    "I": "12–24",
+    "_review_middle_property": 18,
+    "_review_override": "User Dec 4: adopt [12, 18, 24] total counted objects; preserve fixed number of regions, genuine turn rules, unique ranking / comparison difference and balance filters. No new diagrams generated in this bounds step.",
+    "_review_bounds_rationale": "Upper total 24 keeps multi-region counting bounded: three ranked regions average eight angles/edges each; two compared regions average twelve angles each."
+  },
+  "C-074": {
+    "I": "8–24",
+    "_review_middle_property": 16,
+    "_review_override": "User Dec 4: adopt [8, 16, 24] total counted objects; preserve fixed number of regions, genuine turn rules, unique ranking / comparison difference and balance filters. No new diagrams generated in this bounds step.",
+    "_review_bounds_rationale": "Upper total 24 keeps multi-region counting bounded: three ranked regions average eight angles/edges each; two compared regions average twelve angles each."
+  },
+  "C-116": {
+    "I": "8–24",
+    "_review_middle_property": 16,
+    "_review_override": "User Dec 4: adopt 8 / 16 / 24 total geometric edges across two compared regions. Preserve existing comparison, validity and sampling filters. No new diagrams generated in this step."
+  },
+  "C-093": {
+    "H": "Sum of frame-vertex counts across three ranked regions",
+    "I": "3–9",
+    "_review_middle_property": 6,
+    "L": "Local complexity sums the actual frame vertices counted separately for each region. A shared vertex counts in each region to which it belongs. Preserve the existing vertex definition and answer constraints.",
+    "_review_override": "User Dec 4: use actual frame-vertex totals, not all region vertices; adopted levels [3, 6, 9]. Preserve distinct ranking / count-difference / balance filters. No new examples generated.",
+    "_review_bounds_rationale": "Participants can scan frame contacts directly; extra internal turns are structural metadata rather than assumed counting workload."
+  },
+  "C-095": {
+    "H": "Sum of frame-vertex counts across two compared regions",
+    "I": "4–8",
+    "_review_middle_property": 6,
+    "L": "Local complexity sums the actual frame vertices counted separately for each region. A shared vertex counts in each region to which it belongs. Preserve the existing vertex definition and answer constraints.",
+    "_review_override": "User Dec 4: use actual frame-vertex totals, not all region vertices; adopted levels [4, 6, 8]. Preserve distinct ranking / count-difference / balance filters. No new examples generated.",
+    "_review_bounds_rationale": "Participants can scan frame contacts directly; extra internal turns are structural metadata rather than assumed counting workload."
+  },
+  "C-031": {
+    "I": "1–5",
+    "_review_middle_property": 3,
+    "_review_override": "User Dec 4: adopt [1, 3, 5]; preserve all existing object definitions, union validity, unique locators, geometric and answer-balance filters. New example generation is deferred.",
+    "_review_balance_note": "At five tested points, target feasible accepted-answer counts 0 through 5 within each local/global setting. Quota mechanics verified; actual five-point generation coverage pending. Check selected label-position diversity separately."
+  },
+  "C-094": {
+    "I": "6–18",
+    "_review_middle_property": 12,
+    "_review_override": "User Dec 4: adopt [6, 12, 18]; preserve all existing object definitions, union validity, unique locators, geometric and answer-balance filters. New example generation is deferred."
+  },
+  "C-038": {
+    "I": "2–6",
+    "_review_middle_property": 4,
+    "_review_override": "User Dec 4: adopt [2, 4, 6]; preserve all existing object definitions, union validity, unique locators, geometric and answer-balance filters. New example generation is deferred.",
+    "_review_generation_note": "Six-edge interior oblique Yes and one-bend No trials generated at 12 regions. Both chains are contiguous on the union boundary with zero frame edges; No differs by one 20-degree turn. Six is feasible, but current trials retain a strip-like construction; full generation needs layout diversity. Bounds stay 2/4/6 pending visual review.",
+    "_review_layout_preference": "User Dec 4: retain 2/4/6. Prefer diverse constituent shapes and branch directions; downweight near-parallel quadrilateral strip layouts to 20% acceptance. Preserve all geometry filters, uniqueness and Yes/No quotas."
+  },
+  "C-035": {
+    "I": "2–8",
+    "_review_middle_property": 5,
+    "_review_bounds_override": "User Dec 4: adopt 2/5/8. Preserve all existing task definitions, geometric filters, unique locators, answer balance and global bounds. No new examples generated in this bounds step."
+  },
+  "C-036": {
+    "I": "1–3",
+    "_review_middle_property": 2,
+    "_review_bounds_override": "User Dec 4: adopt 1/2/3. Preserve all existing task definitions, geometric filters, unique locators, answer balance and global bounds. No new examples generated in this bounds step."
+  },
+  "C-050": {
+    "I": "2–7",
+    "_review_middle_property": 4,
+    "_review_bounds_override": "User Dec 4: adopt 2/4/7 actual traversed regions. Preserve all existing task definitions, geometric filters, unique locators, answer balance and global bounds. No new examples generated in this bounds step."
+  },
+  "C-063": {
+    "I": "2–8",
+    "_review_middle_property": 5,
+    "_review_bounds_override": "User Dec 4: adopt 2/5/8. Preserve task definitions, unique locators, geometric filters, answer balance and global bounds. No new examples generated in this bounds step.",
+    "L": "Local complexity counts actual comparisons after the reference angle, excluding the reference. For nonempty answers, the first larger angle is found at comparison 2, 5 or 8; all earlier checked angles must not be larger. For None, all remaining eligible angles are checked and their count must match the local level. Preserve existing angle separation and balance filters.",
+    "_review_trial_preview": "outputs/C063_found_trial_Dec04/review.html",
+    "_review_bounds_rationale": "Keep 2 / 5 / 8. Native upper8 trials now cover found and None, with clockwise/counterclockwise instruction balance. A unique-junction locator omission was fixed; no geometric filter was relaxed."
+  },
+  "C-066": {
+    "I": "2–4",
+    "_review_middle_property": 3,
+    "_review_bounds_override": "User Dec 4: adopt 2/3/4. Preserve task definitions, unique locators, geometric filters, answer balance and global bounds. No new examples generated in this bounds step.",
+    "_review_bounds_rationale": "Keep upper 4: four independent two-region unions already require eight distinct constituent regions. Retain true post-union corners at least 5 degrees from 180, no reused constituents, and qualifying-count balance favoring partial selections."
+  },
+  "C-081": {
+    "I": "4–12",
+    "_review_middle_property": 8,
+    "_review_bounds_override": "User Dec 4: adopt 4/8/12. Preserve task definitions, unique locators, geometric filters, answer balance and global bounds. No new examples generated in this bounds step.",
+    "_review_bounds_rationale": "Local complexity sums non-straight incident angles at the two reference vertices; upper 12 is the combined total, not twelve per vertex. Retain unequal counts and answer-position balance."
+  },
+  "C-092": {
+    "I": "3–7",
+    "_review_middle_property": 5,
+    "_review_bounds_override": "User Dec 4: adopt 3/5/7. Preserve task definitions, unique locators, geometric filters, answer balance and global bounds. No new examples generated in this bounds step."
+  },
+  "C-104": {
+    "I": "1–5",
+    "_review_middle_property": 3,
+    "_review_bounds_override": "User Dec 4: adopt 1/3/5. Preserve task definitions, unique locators, geometric filters, answer balance and global bounds. No new examples generated in this bounds step.",
+    "L": "One fixed reference edge; local complexity counts specified vertex-pair distances, with 1/3/5 pairs and therefore 2/4/6 total candidate lengths including the reference edge. Preserve a unique largest length, existing separation filters and feasible edge-versus-pair answer balance."
+  },
+  "C-105": {
+    "I": "2–8",
+    "_review_middle_property": 5,
+    "_review_bounds_override": "User Dec 4: adopt 2/5/8. Preserve task definitions, unique locators, geometric filters, answer balance and global bounds. No new examples generated in this bounds step.",
+    "L": "Local complexity counts actual edge comparisons after the reference edge, excluding the reference. For nonempty answers, the first longer edge is found at comparison 2, 5 or 8; all earlier checked edges must not be longer. For None, all remaining edges are checked and their count must match the local level. Preserve existing length separation, traversal and answer-balance filters."
+  },
+  "C-106": {
+    "I": "2–6",
+    "_review_middle_property": 4,
+    "_review_bounds_override": "User Dec 4: adopt 2/4/6. Preserve task definitions, unique locators, geometric filters, answer balance and global bounds. No new examples generated in this bounds step.",
+    "L": "Local complexity counts all compared lengths: one fixed reference edge plus 1/3/5 added extension segments at levels 2/4/6. Each extension segment contains only the new part from the original edge endpoint to the frame, excluding the original edge. Preserve existing extension geometry, length separation and answer balance; hold reference-edge search workload constant where feasible.",
+    "_review_trial_preview": "outputs/C106_six_balance_Dec04/review.html",
+    "_review_bounds_rationale": "Keep 2 / 4 / 6. Upper6 now has both original-edge and added-segment winners, retaining all visibility, overlap and ratio filters."
+  },
+  "C-108": {
+    "I": "4–12",
+    "_review_middle_property": 8,
+    "_review_bounds_override": "User Dec 4: adopt 4/8/12. Preserve task definitions, unique locators, geometric filters, answer balance and global bounds. No new examples generated in this bounds step.",
+    "_review_bounds_rationale": "Count 4/8/12 resulting union edges examined to identify the longest, matching the union-edge count levels of C115. Preserve the fixed two-region union, comparison-region controls, length filters, Yes/No balance and frame-shortcut avoidance preferences."
+  },
+  "C-111": {
+    "I": "3–8",
+    "_review_middle_property": 5,
+    "_review_bounds_override": "User Dec 4: adopt 3/5/8. Preserve task definitions, unique locators, geometric filters, answer balance and global bounds. No new examples generated in this bounds step.",
+    "_review_bounds_rationale": "Evaluate 3/5/8 candidate edges of one target region against two fixed reference vertices, using nearest-point distance on each edge. Preserve distance separation, unique locators and qualifying-count balance."
+  },
+  "C-118": {
+    "I": "2–6",
+    "_review_middle_property": 4,
+    "_review_bounds_override": "User Dec 4: adopt 2/4/6. Preserve task definitions, unique locators, geometric filters, answer balance and global bounds. No new examples generated in this bounds step.",
+    "H": "Shared geometric edges whose midpoint distances are compared",
+    "L": "Local complexity counts actual eligible shared geometric edges, excluding frame edges. Preserve the existing one-unambiguous-shared-edge-per-neighbor filter, so each eligible neighbor currently contributes one compared edge. Retain unique closest midpoint, distance-ratio filters and reference-location sampling preferences.",
+    "_review_workload_override": "User Dec 4: replace total target boundary-edge count with actual compared shared-edge count, levels 2/4/6. Multiple shared edges per neighbor remain excluded by the existing ambiguity filter; do not relax it."
+  },
+  "C-119": {
+    "I": "3–7",
+    "_review_middle_property": 5,
+    "_review_bounds_override": "User Dec 4: adopt 3/5/7. Preserve task definitions, unique locators, geometric filters, answer balance and global bounds. No new examples generated in this bounds step.",
+    "L": "One complete boundary walk. Local complexity counts ordered edge-neighbor encounters, including Outside and repeated encounters; point-only contacts do not count. Adopt 3/5/7, aligned with C056 encounter levels. Preserve existing traversal and answer-balance filters."
+  },
+  "C-012": {
+    "H": "Edge-sharing neighbors to identify",
+    "I": "2–6",
+    "J": "—",
+    "K": "—",
+    "_review_middle_property": 4,
+    "_review_workload_override": "User Dec 4: local complexity counts distinct labeled regions sharing a positive-length boundary segment with the target. Exclude target and Outside. Boundary edge/corner count is structural metadata only.",
+    "_review_bounds_override": "User Dec 4: adopt 2 / 4 / 6 edge-neighbors. Preserve task wording, geometry filters and answer balance.",
+    "_review_bounds_rationale": "Count neighbors participants identify, consistent with the candidate-neighbor workload in C-121; several boundary edges may belong to the same neighbor.",
+    "L": "Identify all distinct labeled regions sharing an edge with the target. Exclude target and Outside. Point-only contacts do not qualify. Local levels: 2 / 4 / 6 neighbors; boundary edge count is structural metadata."
+  },
+  "C-101": {
+    "I": "2–6",
+    "_review_middle_property": 4,
+    "_review_bounds_override": "User Dec 4: adopt 4/8/12 boundary objects examined. Preserve current workload definition, task wording, geometric filters, unique locators, answer balance and global bounds. No new examples generated in this bounds step.",
+    "_review_bounds_rationale": "Count the distinct qualifying neighbors actually identified, rather than boundary structure.",
+    "H": "Vertex-only neighbors of U to identify",
+    "J": "—",
+    "K": "—",
+    "_review_workload_override": "User Dec 4: 2 / 4 / 6 distinct qualifying neighbors. Keep two union constituents. Exclude constituents and Outside; other geometry filters unchanged.",
+    "L": "Two constituent regions fixed. Local levels count 2 / 4 / 6 distinct qualifying neighbors. Boundary counts are structural metadata. Positive neighbor-count settings do not permit None quotas."
+  },
+  "C-122": {
+    "I": "2–6",
+    "_review_middle_property": 4,
+    "_review_bounds_override": "User Dec 4: adopt 4/8/12 boundary objects examined. Preserve current workload definition, task wording, geometric filters, unique locators, answer balance and global bounds. No new examples generated in this bounds step.",
+    "_review_bounds_rationale": "Count the distinct qualifying neighbors actually identified, rather than boundary structure.",
+    "H": "Edge-sharing neighbors of U to identify",
+    "J": "—",
+    "K": "—",
+    "_review_workload_override": "User Dec 4: 2 / 4 / 6 distinct qualifying neighbors. Keep two union constituents. Exclude constituents and Outside; other geometry filters unchanged.",
+    "L": "Two constituent regions fixed. Local levels count 2 / 4 / 6 distinct qualifying neighbors. Boundary counts are structural metadata. Positive neighbor-count settings do not permit None quotas."
+  },
+  "C-102": {
+    "I": "4–12",
+    "_review_middle_property": 8,
+    "_review_bounds_override": "User Dec 4: adopt summed neighbor-set sizes 4/8/12. Count shared neighbors once in each set, exclude the two targets, retain feasible Yes/No balance and all existing filters."
+  },
+  "C-123": {
+    "I": "4–12",
+    "_review_middle_property": 8,
+    "_review_bounds_override": "User Dec 4: adopt summed neighbor-set sizes 4/8/12. Count shared neighbors once in each set, exclude the two targets, retain feasible Yes/No balance and all existing filters."
+  },
+  "C-120": {
+    "H": "Distinct regions whose interiors are crossed by the extended line",
+    "I": "2–6",
+    "J": "Edge-neighbor candidates tested for crossing",
+    "K": "2–6",
+    "_review_middle_property": 4,
+    "_review_middle_feature": 4,
+    "_review_cross_property_levels": [
+      2,
+      4,
+      6
+    ],
+    "_review_cross_feature_levels": [
+      2,
+      4,
+      6
+    ],
+    "_review_workload_override": "User Dec 4: independently cross interior-crossed region count 2/4/6 with actual edge-neighbor candidate count 2/4/6. Retire total target boundary-edge count as a local variable; keep it only as structural metadata. Preserve all existing filters and all/some/None answer quotas.",
+    "L": "One extended line. Independently cross the total distinct interior-crossed regions (2/4/6) and the target region edge-neighbor candidates (2/4/6). Answer is their intersection; boundary-only contact is excluded. Preserve existing line geometry, area clarity and feasible all/some/None balance.",
+    "_review_bounds_override": "User Dec 4: adopt crossed-region levels 2 / 4 / 6 after trial generation. Neighbor levels unchanged. Preserve all filters and applicable answer quotas."
+  },
+  "C-021": {
+    "I": "3–10",
+    "_review_middle_property": 6,
+    "_review_bounds_override": "User Dec 4: adopt 3 / 6 / 10 after upper10 feasibility trials. Preserve opening-direction balance, angle-gap and all other filters.",
+    "_review_bounds_rationale": "Middle 6 is near the midpoint of 3 and 10. Upper10 has four validated non-reflex direction examples; wider production layout diversity remains necessary."
+  }
+}

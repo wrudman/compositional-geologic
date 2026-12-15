@@ -1,0 +1,336 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.41367962245217405,
+      "y": 0.0
+    },
+    {
+      "id": 5,
+      "x": 0.3665685239316969,
+      "y": 0.2654400045326282
+    },
+    {
+      "id": 6,
+      "x": 0.5894574254112197,
+      "y": 0.4845599954673718
+    },
+    {
+      "id": 7,
+      "x": 0.4523463268907426,
+      "y": 0.7654400045326282
+    },
+    {
+      "id": 8,
+      "x": 0.5852352283702654,
+      "y": 1.0
+    },
+    {
+      "id": 9,
+      "x": 0.5041779125199818,
+      "y": 0.24001912714439655
+    },
+    {
+      "id": 10,
+      "x": 0.570118499884457,
+      "y": 0.09178087852138873
+    },
+    {
+      "id": 11,
+      "x": 0.7316174888806783,
+      "y": 0.10729912487808242
+    },
+    {
+      "id": 12,
+      "x": 0.82144767665309,
+      "y": 0.0
+    },
+    {
+      "id": 13,
+      "x": 0.4541177466521917,
+      "y": 0.3515088251940334
+    },
+    {
+      "id": 14,
+      "x": 0.28610101144302574,
+      "y": 0.37228323907596117
+    },
+    {
+      "id": 15,
+      "x": 0.168016735209166,
+      "y": 0.5156694445539807
+    },
+    {
+      "id": 16,
+      "x": 0.0,
+      "y": 0.5364438584359084
+    },
+    {
+      "id": 17,
+      "x": 0.2615599703402471,
+      "y": 0.26957778906912444
+    },
+    {
+      "id": 18,
+      "x": 0.19665068457437407,
+      "y": 0.37268907506717874
+    },
+    {
+      "id": 19,
+      "x": 0.07827570837439862,
+      "y": 0.34383569244982226
+    },
+    {
+      "id": 20,
+      "x": 0.0,
+      "y": 0.41395581129402387
+    },
+    {
+      "id": 21,
+      "x": 0.42101752670508985,
+      "y": 0.49005200038404245
+    },
+    {
+      "id": 22,
+      "x": 0.3158042550589348,
+      "y": 0.6546975101617424
+    },
+    {
+      "id": 23,
+      "x": 0.12628881399947997,
+      "y": 0.6071383467914033
+    },
+    {
+      "id": 24,
+      "x": 0.0,
+      "y": 0.7187326882820935
+    }
+  ],
+  "regions": [
+    {
+      "label": "D",
+      "vertex_ids": [
+        1,
+        2,
+        8,
+        7,
+        6,
+        13,
+        5,
+        9,
+        10,
+        11,
+        12
+      ],
+      "corner_vertex_ids": [
+        1,
+        2,
+        8,
+        7,
+        6,
+        5,
+        9,
+        10,
+        11,
+        12
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        5,
+        4,
+        12,
+        11,
+        10,
+        9
+      ],
+      "corner_vertex_ids": [
+        5,
+        4,
+        12,
+        11,
+        10,
+        9
+      ],
+      "color_index": 4
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        0,
+        4,
+        5,
+        17,
+        18,
+        19,
+        20
+      ],
+      "corner_vertex_ids": [
+        0,
+        4,
+        5,
+        17,
+        18,
+        19,
+        20
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        5,
+        13,
+        14,
+        15,
+        16,
+        20,
+        19,
+        18,
+        17
+      ],
+      "corner_vertex_ids": [
+        5,
+        13,
+        14,
+        15,
+        16,
+        20,
+        19,
+        18,
+        17
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        16,
+        15,
+        14,
+        13,
+        6,
+        21,
+        22,
+        23,
+        24
+      ],
+      "corner_vertex_ids": [
+        16,
+        15,
+        14,
+        13,
+        6,
+        21,
+        22,
+        23,
+        24
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        6,
+        7,
+        8,
+        3,
+        24,
+        23,
+        22,
+        21
+      ],
+      "corner_vertex_ids": [
+        6,
+        7,
+        8,
+        3,
+        24,
+        23,
+        22,
+        21
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "native adaptive vertex budget; independent cut angles and junction proposals",
+      "proposed_bends": 3,
+      "internal_vertices_before": 0,
+      "internal_vertices_after": 3.0,
+      "requested_vertex_goal": 15
+    },
+    {
+      "split_type": "VEPath",
+      "sampling_policy": "native adaptive vertex budget; independent cut angles and junction proposals",
+      "proposed_bends": 3,
+      "internal_vertices_before": 3.0,
+      "internal_vertices_after": 6.0,
+      "requested_vertex_goal": 15
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "native adaptive vertex budget; independent cut angles and junction proposals",
+      "proposed_bends": 2,
+      "internal_vertices_before": 6.0,
+      "internal_vertices_after": 9.0,
+      "requested_vertex_goal": 15
+    },
+    {
+      "split_type": "VEPath",
+      "sampling_policy": "native adaptive vertex budget; independent cut angles and junction proposals",
+      "proposed_bends": 3,
+      "internal_vertices_before": 9.0,
+      "internal_vertices_after": 12.0,
+      "requested_vertex_goal": 15
+    },
+    {
+      "split_type": "VEPath",
+      "sampling_policy": "native adaptive vertex budget; independent cut angles and junction proposals",
+      "proposed_bends": 3.0,
+      "internal_vertices_before": 12.0,
+      "internal_vertices_after": 15.0,
+      "requested_vertex_goal": 15
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3553731044,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check"
+  }
+}

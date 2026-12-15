@@ -1,0 +1,291 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.8994484600284155,
+      "y": 0.0
+    },
+    {
+      "id": 5,
+      "x": 0.7017215991779412,
+      "y": 0.21121833009382926
+    },
+    {
+      "id": 6,
+      "x": 0.7739947383274669,
+      "y": 0.5387816699061707
+    },
+    {
+      "id": 7,
+      "x": 0.4862678774769926,
+      "y": 0.7112183300938293
+    },
+    {
+      "id": 8,
+      "x": 0.46854101662651826,
+      "y": 1.0
+    },
+    {
+      "id": 9,
+      "x": 0.6435453912287378,
+      "y": 0.3418726295133105
+    },
+    {
+      "id": 10,
+      "x": 0.6958670108573801,
+      "y": 0.4898152439256282
+    },
+    {
+      "id": 11,
+      "x": 0.6376908029081767,
+      "y": 0.6204695433451095
+    },
+    {
+      "id": 12,
+      "x": 0.7596353973969622,
+      "y": 0.6432429748750096
+    },
+    {
+      "id": 13,
+      "x": 0.8698050055917913,
+      "y": 0.7110513629936295
+    },
+    {
+      "id": 14,
+      "x": 0.8139360149528421,
+      "y": 0.8277303069125413
+    },
+    {
+      "id": 15,
+      "x": 0.9241056231476712,
+      "y": 0.8955386950311612
+    },
+    {
+      "id": 16,
+      "x": 0.9097462822171665,
+      "y": 1.0
+    },
+    {
+      "id": 17,
+      "x": 0.5296866995531799,
+      "y": 0.0
+    },
+    {
+      "id": 18,
+      "x": 0.3413654761582763,
+      "y": 0.21460435957783466
+    },
+    {
+      "id": 19,
+      "x": 0.42304425276337254,
+      "y": 0.5353956404221654
+    },
+    {
+      "id": 20,
+      "x": 0.14472302936846884,
+      "y": 0.7146043595778346
+    },
+    {
+      "id": 21,
+      "x": 0.13640180597356516,
+      "y": 1.0
+    }
+  ],
+  "regions": [
+    {
+      "label": "B",
+      "vertex_ids": [
+        5,
+        6,
+        11,
+        10,
+        9
+      ],
+      "corner_vertex_ids": [
+        5,
+        6,
+        11,
+        10,
+        9
+      ],
+      "color_index": 4
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        8,
+        7,
+        11,
+        6,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "corner_vertex_ids": [
+        8,
+        7,
+        6,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        6,
+        5,
+        4,
+        1,
+        2,
+        16,
+        15,
+        14,
+        13,
+        12
+      ],
+      "corner_vertex_ids": [
+        6,
+        5,
+        4,
+        1,
+        2,
+        16,
+        15,
+        14,
+        13,
+        12
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        3,
+        0,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "corner_vertex_ids": [
+        3,
+        0,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        4,
+        5,
+        9,
+        10,
+        11,
+        7,
+        8,
+        21,
+        20,
+        19,
+        18,
+        17
+      ],
+      "corner_vertex_ids": [
+        4,
+        5,
+        9,
+        10,
+        11,
+        7,
+        8,
+        21,
+        20,
+        19,
+        18,
+        17
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "native adaptive vertex budget; frame or distributed junction proposals",
+      "proposed_bends": 3,
+      "internal_vertices_before": 0,
+      "internal_vertices_after": 3.0,
+      "requested_vertex_goal": 13
+    },
+    {
+      "split_type": "VEPath",
+      "sampling_policy": "native adaptive vertex budget; frame or distributed junction proposals",
+      "proposed_bends": 2,
+      "internal_vertices_before": 3.0,
+      "internal_vertices_after": 6.0,
+      "requested_vertex_goal": 13
+    },
+    {
+      "split_type": "VEPath",
+      "sampling_policy": "native adaptive vertex budget; frame or distributed junction proposals",
+      "proposed_bends": 4,
+      "internal_vertices_before": 6.0,
+      "internal_vertices_after": 10.0,
+      "requested_vertex_goal": 13
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "native adaptive vertex budget; frame or distributed junction proposals",
+      "proposed_bends": 3.0,
+      "internal_vertices_before": 10.0,
+      "internal_vertices_after": 13.0,
+      "requested_vertex_goal": 13
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3555130519,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check"
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 1.0,
+      "y": 0.3018705726939887
+    },
+    {
+      "id": 5,
+      "x": 0.7522792776545311,
+      "y": 0.5018705726939887
+    },
+    {
+      "id": 6,
+      "x": 0.8703404715010561,
+      "y": 0.5618705726939888
+    },
+    {
+      "id": 7,
+      "x": 1.0,
+      "y": 0.40187057269398874
+    },
+    {
+      "id": 8,
+      "x": 0.821412098534351,
+      "y": 0.8518705726939887
+    },
+    {
+      "id": 9,
+      "x": 0.9299999999999999,
+      "y": 1.0
+    },
+    {
+      "id": 10,
+      "x": 0.0,
+      "y": 0.3
+    },
+    {
+      "id": 11,
+      "x": 0.8806483410042022,
+      "y": 0.6375698126274465
+    },
+    {
+      "id": 12,
+      "x": 1.0,
+      "y": 0.6982256412399965
+    },
+    {
+      "id": 13,
+      "x": 0.7627366507949542,
+      "y": 0.0
+    },
+    {
+      "id": 14,
+      "x": 1.0,
+      "y": 0.12057984921623566
+    }
+  ],
+  "regions": [
+    {
+      "label": "D",
+      "vertex_ids": [
+        7,
+        6,
+        5,
+        4
+      ],
+      "corner_vertex_ids": [
+        7,
+        6,
+        5,
+        4
+      ],
+      "color_index": 4
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        5,
+        6,
+        8
+      ],
+      "corner_vertex_ids": [
+        5,
+        6,
+        8
+      ],
+      "color_index": 5
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        5,
+        8,
+        6,
+        11,
+        9,
+        3,
+        10
+      ],
+      "corner_vertex_ids": [
+        5,
+        8,
+        6,
+        9,
+        3,
+        10
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        6,
+        7,
+        12,
+        11
+      ],
+      "corner_vertex_ids": [
+        6,
+        7,
+        12,
+        11
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        2,
+        9,
+        11,
+        12
+      ],
+      "corner_vertex_ids": [
+        2,
+        9,
+        11,
+        12
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        1,
+        14,
+        13
+      ],
+      "corner_vertex_ids": [
+        1,
+        14,
+        13
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        4,
+        5,
+        10,
+        0,
+        13,
+        14
+      ],
+      "corner_vertex_ids": [
+        4,
+        5,
+        10,
+        0,
+        13,
+        14
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "SameEdgePath",
+      "sampling_policy": "native interior lens with point-only exit caps",
+      "answer_mode": "none",
+      "orientation": 4
+    },
+    {
+      "split_type": "VVPath_detail",
+      "sampling_policy": "native detailed proposal",
+      "added_path_nodes": 0
+    },
+    {
+      "split_type": "VVPath",
+      "sampling_policy": "native interior lens with point-only exit caps",
+      "answer_mode": "none",
+      "orientation": 4
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "native interior lens with point-only exit caps",
+      "answer_mode": "none",
+      "orientation": 4
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "native interior lens with point-only exit caps",
+      "answer_mode": "none",
+      "orientation": 4
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native padding with exact task preservation"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native padding with exact task preservation"
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3516630526,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph search with original seeded center fallback; original 32px minimum and containment check"
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.0,
+      "y": 0.3971243142097717
+    },
+    {
+      "id": 5,
+      "x": 0.13,
+      "y": 0.5571243142097717
+    },
+    {
+      "id": 6,
+      "x": 0.25,
+      "y": 0.49712431420977166
+    },
+    {
+      "id": 7,
+      "x": 0.0,
+      "y": 0.29712431420977164
+    },
+    {
+      "id": 8,
+      "x": 0.18,
+      "y": 0.8471243142097716
+    },
+    {
+      "id": 9,
+      "x": 0.38,
+      "y": 0.3371243142097716
+    },
+    {
+      "id": 10,
+      "x": 0.0,
+      "y": 0.8
+    },
+    {
+      "id": 11,
+      "x": 0.2,
+      "y": 1.0
+    },
+    {
+      "id": 12,
+      "x": 0.7,
+      "y": 1.0
+    },
+    {
+      "id": 13,
+      "x": 1.0,
+      "y": 0.7
+    },
+    {
+      "id": 14,
+      "x": 0.8468941397637574,
+      "y": 0.8531058602362426
+    },
+    {
+      "id": 15,
+      "x": 1.0,
+      "y": 0.9216312608638628
+    },
+    {
+      "id": 16,
+      "x": 0.0703805156315142,
+      "y": 0.8703805156315142
+    },
+    {
+      "id": 17,
+      "x": 0.06412720375768091,
+      "y": 1.0
+    }
+  ],
+  "regions": [
+    {
+      "label": "B",
+      "vertex_ids": [
+        7,
+        6,
+        5,
+        4
+      ],
+      "corner_vertex_ids": [
+        7,
+        6,
+        5,
+        4
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        5,
+        6,
+        9,
+        8
+      ],
+      "corner_vertex_ids": [
+        5,
+        6,
+        9,
+        8
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        11,
+        16,
+        10,
+        4,
+        5,
+        8,
+        9,
+        6,
+        7,
+        0,
+        1,
+        13,
+        14,
+        12
+      ],
+      "corner_vertex_ids": [
+        11,
+        10,
+        4,
+        5,
+        8,
+        9,
+        6,
+        7,
+        0,
+        1,
+        13,
+        12
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        13,
+        15,
+        14
+      ],
+      "corner_vertex_ids": [
+        13,
+        15,
+        14
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "corner_vertex_ids": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        11,
+        17,
+        16
+      ],
+      "corner_vertex_ids": [
+        11,
+        17,
+        16
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        3,
+        10,
+        16,
+        17
+      ],
+      "corner_vertex_ids": [
+        3,
+        10,
+        16,
+        17
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "SameEdgePath",
+      "sampling_policy": "native concave two-neighbor extension target"
+    },
+    {
+      "split_type": "VVPath_detail",
+      "sampling_policy": "native detailed proposal",
+      "added_path_nodes": 0
+    },
+    {
+      "split_type": "VVPath",
+      "sampling_policy": "native concave two-neighbor extension target"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native concave two-neighbor extension target"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native concave two-neighbor extension target"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native padding with exact task preservation"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native padding with exact task preservation"
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3516630516,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check"
+  }
+}

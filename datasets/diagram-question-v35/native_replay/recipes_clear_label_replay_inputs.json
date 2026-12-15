@@ -1,0 +1,531 @@
+{
+  "recipes": {
+    "Dec12_007309": {
+      "module": "constructive_native_grow_v105_Dec14",
+      "modules": {
+        "constructive_native_grow_v105_Dec14": "be5afdfe07e2d93a66593f822b5ed6bda00f49c7a98db57320dc6c367fc90c50",
+        "existing_map_padding_v103_Dec14": "fdb5fd3f12cc742f856bdbb30b469ff538e6d6d4e5fb9cb3c7dd0b85e47a33dd",
+        "protected_padding_v103_Dec14": "ab9ec3e059c543c7f007d0f1fb61edeb60646ef27df0a97da05e41f473b7cfc3",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149"
+      },
+      "request": {
+        "condition_id": "C-057",
+        "property_level": 4,
+        "feature_level": 2,
+        "region_count": 19,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "\"partial\"",
+        "_recipe_module": "constructive_native_grow_v105_Dec14",
+        "_source_graph": "parents/8fa16fe143ddfbd836dbacc99127e8325d4eea130d8551720dba5ac4327d2411.json",
+        "_source_item_id": "adaptive_v6_1e80071e57dd2dcc1b7dcc8c581d",
+        "_source_inputs": {
+          "target_region": "G",
+          "source_edge": [
+            10,
+            13
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "A",
+            "J",
+            "K",
+            "M"
+          ],
+          "candidate_neighbors": [
+            "F",
+            "K"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "J": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.25546127941644586,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.007349744974615533
+              },
+              "A": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.49343868892309034,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.01660403680076028
+              },
+              "K": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.3031311604775251,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.09442421640149667
+              },
+              "M": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.2210440809058218,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.01773560572295177
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "A",
+            "K"
+          ],
+          "regions_beyond_second_endpoint": [
+            "J",
+            "M"
+          ],
+          "answer_category": "partial",
+          "answer_category_target": "partial"
+        },
+        "_reroute_source_signature": "6195078a6360843516bb688b838d128ccafe0d2aa6320fc8ff6ad03b986edbd2",
+        "_source_context_signature": "ad214356851f7ccec324e1f9",
+        "_source_N": 14,
+        "_simple_max_iv": 33,
+        "_complex_min_iv": 47,
+        "_exploratory_profile": true
+      },
+      "n": 19,
+      "tier": "simple",
+      "seed": 3653152393,
+      "map_index": 10540273
+    },
+    "Dec12_007552": {
+      "module": "constructive_native_junction_reroute_v119_Dec14",
+      "modules": {
+        "constructive_native_junction_reroute_v119_Dec14": "821bc4b3a1e1813fbfdc8ef1dd3a7808002e0927194ab14c555632b6dccc89d3",
+        "certify_native_task_proposal_v95_Dec14": "08f8ed59c10678e88c57954e5b261ab98bd5d9dd9969338c3f5628a54f3f00a6",
+        "physical_geometry_signature_Dec14": "0420a5b1c4d6537bd455866fc4d863f54646397ce4d7f1ab64827dcdece33fdb",
+        "native_collinear_cleanup_v73_Dec14": "d8c358c4cf49814f585ccf5f0ccc72db5df57f1fe3905047ee73d04593bb117e",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149"
+      },
+      "request": {
+        "condition_id": "C-081",
+        "property_level": 8,
+        "feature_level": null,
+        "region_count": 14,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "\"v1\"",
+        "_recipe_module": "constructive_native_junction_reroute_v119_Dec14",
+        "_source_graph": "parents/2887a5c20a6017e3079b8ee592be404cf998f76695d273b062912ba99d5c6bec.json",
+        "_source_item_id": "candidate_204612903_4",
+        "_source_inputs": {
+          "reference_regions": [
+            "B",
+            "E"
+          ],
+          "reference_vertex_ids": [
+            5,
+            13
+          ]
+        },
+        "_source_evidence": {
+          "incident_angle_counts": [
+            5,
+            3
+          ],
+          "reference_locations": [
+            "frame",
+            "frame"
+          ],
+          "count_gap": 2,
+          "reference_descriptions": [
+            "the leftmost vertex of M",
+            "the rightmost vertex of G"
+          ],
+          "extremal_gap_preferred": true
+        },
+        "_reroute_source_signature": "f4faf76c6a079945344bda3c67a223aeba92276e5d6058183f566787e0340fee",
+        "_source_context_signature": "cd0b73103b642b832193e669",
+        "_source_N": 14,
+        "_simple_max_iv": 24,
+        "_complex_min_iv": 34,
+        "_exploratory_profile": true
+      },
+      "n": 14,
+      "tier": "simple",
+      "seed": 3654712713,
+      "map_index": 12100593
+    },
+    "Dec12_007741": {
+      "module": "constructive_native_flexible_paths_v134_Dec14",
+      "modules": {
+        "constructive_native_flexible_paths_v134_Dec14": "db400791f361dbfe8de351492bb1c12fbdf663d3cf8ae68120ae47a82c5a4795",
+        "certify_native_task_proposal_v95_Dec14": "08f8ed59c10678e88c57954e5b261ab98bd5d9dd9969338c3f5628a54f3f00a6",
+        "physical_geometry_signature_Dec14": "0420a5b1c4d6537bd455866fc4d863f54646397ce4d7f1ab64827dcdece33fdb",
+        "native_collinear_cleanup_v73_Dec14": "d8c358c4cf49814f585ccf5f0ccc72db5df57f1fe3905047ee73d04593bb117e",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149"
+      },
+      "request": {
+        "condition_id": "C-057",
+        "property_level": 2,
+        "feature_level": 2,
+        "region_count": 20,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "\"partial\"",
+        "_recipe_module": "constructive_native_flexible_paths_v134_Dec14",
+        "_source_graph": "parents/46036dc3607a6294a46c1d16b8c4e4a56e330695261b92d740e59c2c1924153f.json",
+        "_source_item_id": "adjacent_v83_23_4",
+        "_source_inputs": {
+          "target_region": "C",
+          "source_edge": [
+            10,
+            13
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "R",
+            "T"
+          ],
+          "candidate_neighbors": [
+            "K",
+            "R"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "R": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.23553356684430554,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.01855713135559557
+              },
+              "T": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.3447320221332003,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.027572116085222226
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "T"
+          ],
+          "regions_beyond_second_endpoint": [
+            "R"
+          ],
+          "answer_category": "partial",
+          "answer_category_target": "partial"
+        },
+        "_reroute_source_signature": "4e6b88b4b8293ad31bc4bff54d843222332ef6145251fcd3c7a1771cfd75bc35",
+        "_source_context_signature": "5efee3137ee8bfc40060472d",
+        "_source_N": 20,
+        "_simple_max_iv": 36,
+        "_complex_min_iv": 49,
+        "_exploratory_profile": false,
+        "_quota_gain_score": 3
+      },
+      "n": 20,
+      "tier": "complex",
+      "seed": 3656012123,
+      "map_index": 13400003
+    },
+    "Dec12_008074": {
+      "module": "constructive_native_grow_v105_Dec14",
+      "modules": {
+        "constructive_native_grow_v105_Dec14": "be5afdfe07e2d93a66593f822b5ed6bda00f49c7a98db57320dc6c367fc90c50",
+        "existing_map_padding_v103_Dec14": "fdb5fd3f12cc742f856bdbb30b469ff538e6d6d4e5fb9cb3c7dd0b85e47a33dd",
+        "protected_padding_v103_Dec14": "ab9ec3e059c543c7f007d0f1fb61edeb60646ef27df0a97da05e41f473b7cfc3",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149"
+      },
+      "request": {
+        "condition_id": "C-120",
+        "property_level": 4,
+        "feature_level": 6,
+        "region_count": 18,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "\"none\"",
+        "_recipe_module": "constructive_native_grow_v105_Dec14",
+        "_source_graph": "parents/07212cac7016df83e0cea9c62350add9e9d2c38686673b8637d98912a4510245.json",
+        "_source_item_id": "adaptive_v6_5f19bc0b9b75551c010f60975029",
+        "_source_inputs": {
+          "target_region": "G",
+          "source_edge": [
+            5,
+            6
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "B",
+            "D",
+            "H",
+            "N"
+          ],
+          "candidate_neighbors": [
+            "F",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "D": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.1632616895091197,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.004510234605637889
+              },
+              "H": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.27497641997154393,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.010303372619635945
+              },
+              "B": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.25476185502920495,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.005977897519803353
+              },
+              "N": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.16697283249037553,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.053995218315059684
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "answer_category": "none",
+          "answer_category_target": "none"
+        },
+        "_reroute_source_signature": "12727c13129ce1f4b10b06e16147b9c3ce69c7f0fb3250d29579c39068072388",
+        "_source_context_signature": "e1d1d70a552ac29d25de1b16",
+        "_source_N": 16,
+        "_simple_max_iv": 32,
+        "_complex_min_iv": 44,
+        "_exploratory_profile": false
+      },
+      "n": 18,
+      "tier": "complex",
+      "seed": 3654502503,
+      "map_index": 11890383
+    },
+    "Dec12_008102": {
+      "module": "constructive_native_grow_v105_Dec14",
+      "modules": {
+        "constructive_native_grow_v105_Dec14": "be5afdfe07e2d93a66593f822b5ed6bda00f49c7a98db57320dc6c367fc90c50",
+        "existing_map_padding_v103_Dec14": "fdb5fd3f12cc742f856bdbb30b469ff538e6d6d4e5fb9cb3c7dd0b85e47a33dd",
+        "protected_padding_v103_Dec14": "ab9ec3e059c543c7f007d0f1fb61edeb60646ef27df0a97da05e41f473b7cfc3",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 2,
+        "feature_level": 7,
+        "region_count": 15,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "0",
+        "_recipe_module": "constructive_native_grow_v105_Dec14",
+        "_source_graph": "parents/654b0a3dec72a8b4e8516b05445898b1204ec8900388e38b60e6eb1d6c6bf189.json",
+        "_source_item_id": "adaptive_v6_65ade6ee449d658c4ac31c51d38f",
+        "_source_inputs": {
+          "target_region": "F",
+          "source_edge": [
+            54,
+            6
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "K",
+            "L"
+          ],
+          "candidate_neighbors": [
+            "B",
+            "C",
+            "E",
+            "G",
+            "I",
+            "J",
+            "N"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "K": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.1714416471613829,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.008283107850601268
+              },
+              "L": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.4142155704117358,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.0994901172811976
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "K"
+          ],
+          "regions_beyond_second_endpoint": [
+            "L"
+          ],
+          "answer_count": 0,
+          "answer_count_target": 0,
+          "answer_category": "none",
+          "answer_category_target": null,
+          "extremal_gap_preferred": true
+        },
+        "_reroute_source_signature": "9f53368abe3b5c7b3af5e8a6e38e7921717aa0c5ff4792a639b4ea23b437e483",
+        "_source_context_signature": "ad83d493ffdcdd87a7d46116",
+        "_source_N": 14,
+        "_simple_max_iv": 26,
+        "_complex_min_iv": 37,
+        "_exploratory_profile": true
+      },
+      "n": 15,
+      "tier": "complex",
+      "seed": 3654432708,
+      "map_index": 11820588
+    },
+    "Dec12_008105": {
+      "module": "constructive_native_flexible_paths_v134_Dec14",
+      "modules": {
+        "constructive_native_flexible_paths_v134_Dec14": "db400791f361dbfe8de351492bb1c12fbdf663d3cf8ae68120ae47a82c5a4795",
+        "certify_native_task_proposal_v95_Dec14": "08f8ed59c10678e88c57954e5b261ab98bd5d9dd9969338c3f5628a54f3f00a6",
+        "physical_geometry_signature_Dec14": "0420a5b1c4d6537bd455866fc4d863f54646397ce4d7f1ab64827dcdece33fdb",
+        "native_collinear_cleanup_v73_Dec14": "d8c358c4cf49814f585ccf5f0ccc72db5df57f1fe3905047ee73d04593bb117e",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 4,
+        "feature_level": 7,
+        "region_count": 14,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "0",
+        "_recipe_module": "constructive_native_flexible_paths_v134_Dec14",
+        "_source_graph": "parents/073dbe5ed302744fae07ff519de64051751c7bc1449b38e5a3be9f21770d9c6e.json",
+        "_source_item_id": "adaptive_v6_8d04ed743e479d8ad83c77be5ee8",
+        "_source_inputs": {
+          "target_region": "I",
+          "source_edge": [
+            26,
+            6
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "D",
+            "E",
+            "G",
+            "M"
+          ],
+          "candidate_neighbors": [
+            "A",
+            "C",
+            "F",
+            "H",
+            "J",
+            "L",
+            "N"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "E": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.11314400891008289,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.03867815462776572
+              },
+              "M": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.2026538674176797,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.020878114144211646
+              },
+              "D": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.4057138098303598,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.01570360513961673
+              },
+              "G": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.2581172119192671,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.01523093263464508
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "E"
+          ],
+          "regions_beyond_second_endpoint": [
+            "M",
+            "D",
+            "G"
+          ],
+          "answer_count": 0,
+          "answer_count_target": 0,
+          "answer_category": "none",
+          "answer_category_target": null,
+          "extremal_gap_preferred": true
+        },
+        "_reroute_source_signature": "b02fb0d46c3215cd57d70f674a5c2fdbaf9e4dd4816712f15690bdd80de84461",
+        "_source_context_signature": "07e973736f4fe7f40adea84a",
+        "_source_N": 14,
+        "_simple_max_iv": 25,
+        "_complex_min_iv": 34,
+        "_exploratory_profile": false,
+        "_quota_gain_score": 2
+      },
+      "n": 14,
+      "tier": "complex",
+      "seed": 3656042133,
+      "map_index": 13430013
+    }
+  }
+}

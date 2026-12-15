@@ -1,0 +1,257 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 1,
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": 3,
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": 4,
+      "x": 0.5685913475587961,
+      "y": 0
+    },
+    {
+      "id": 5,
+      "x": 0.5355309450088165,
+      "y": 1
+    },
+    {
+      "id": 6,
+      "x": 0,
+      "y": 0.5018268265100492
+    },
+    {
+      "id": 7,
+      "x": 0.5520007506639951,
+      "y": 0.5018268265100492
+    },
+    {
+      "id": 8,
+      "x": 0.5504214812426441,
+      "y": 0.5495960398148021
+    },
+    {
+      "id": 9,
+      "x": 1.0,
+      "y": 0.589939622064133
+    },
+    {
+      "id": 10,
+      "x": 0.5610881293932045,
+      "y": 0.2269548337848722
+    },
+    {
+      "id": 11,
+      "x": 1.0,
+      "y": 0.33897835337111276
+    },
+    {
+      "id": 12,
+      "x": 0.7661466179313424,
+      "y": 0.0
+    },
+    {
+      "id": 13,
+      "x": 0.7668798197347481,
+      "y": 0.2794790670023288
+    },
+    {
+      "id": 14,
+      "x": 0.7948007212041405,
+      "y": 0.571525766338806
+    },
+    {
+      "id": 15,
+      "x": 0.7637002311418005,
+      "y": 1.0
+    },
+    {
+      "id": 16,
+      "x": 0.718598834020107,
+      "y": 0.2671563063046751
+    },
+    {
+      "id": 17,
+      "x": 0.7514427626997998,
+      "y": 0.5676349768724458
+    }
+  ],
+  "regions": [
+    {
+      "label": "F",
+      "vertex_ids": [
+        0,
+        4,
+        10,
+        7,
+        6
+      ],
+      "corner_vertex_ids": [
+        0,
+        4,
+        7,
+        6
+      ]
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        5,
+        3,
+        6,
+        7,
+        8
+      ],
+      "corner_vertex_ids": [
+        5,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        1,
+        11,
+        13,
+        12
+      ],
+      "corner_vertex_ids": [
+        1,
+        11,
+        13,
+        12
+      ]
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        10,
+        4,
+        12,
+        13,
+        16
+      ],
+      "corner_vertex_ids": [
+        10,
+        4,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        9,
+        2,
+        15,
+        14
+      ],
+      "corner_vertex_ids": [
+        9,
+        2,
+        15,
+        14
+      ]
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        5,
+        8,
+        17,
+        14,
+        15
+      ],
+      "corner_vertex_ids": [
+        5,
+        8,
+        14,
+        15
+      ]
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        13,
+        11,
+        9,
+        14,
+        17,
+        16
+      ],
+      "corner_vertex_ids": [
+        11,
+        9,
+        17,
+        16
+      ]
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        8,
+        7,
+        10,
+        16,
+        17
+      ],
+      "corner_vertex_ids": [
+        8,
+        10,
+        16,
+        17
+      ]
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    }
+  ]
+}

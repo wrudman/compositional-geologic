@@ -1,0 +1,227 @@
+{
+  "recipes": {
+    "Dec12_007387": {
+      "module": "constructive_native_coarsen_v95_Dec14",
+      "modules": {
+        "constructive_native_coarsen_v95_Dec14": "1c032148b5a9b47a47787979e6703a095fdca39d16c34c1604e029b235bd64a6",
+        "certify_native_task_proposal_v95_Dec14": "08f8ed59c10678e88c57954e5b261ab98bd5d9dd9969338c3f5628a54f3f00a6",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149"
+      },
+      "request": {
+        "condition_id": "C-043",
+        "property_level": 4,
+        "feature_level": null,
+        "region_count": 11,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": null,
+        "_recipe_module": "constructive_native_coarsen_v95_Dec14",
+        "_source_graph": "parents/c866ce95c5f2a5708f5374df718eb132ae71848a0a1c1173ed79740781ad085c.json",
+        "_source_item_id": "candidate_2790022143_0",
+        "_source_inputs": {
+          "target_region": "M",
+          "cut_edges": [
+            [
+              44,
+              43
+            ],
+            [
+              17,
+              11
+            ],
+            [
+              20,
+              43
+            ]
+          ]
+        },
+        "_source_evidence": {
+          "piece_areas": [
+            0.09238487812664808,
+            0.056210885592243076,
+            0.1517349943828206,
+            0.07966924189828825
+          ],
+          "piece_sides": [
+            [
+              "right",
+              "left",
+              "right"
+            ],
+            [
+              "right",
+              "left",
+              "left"
+            ],
+            [
+              "right",
+              "right",
+              "right"
+            ],
+            [
+              "left",
+              "left",
+              "left"
+            ]
+          ],
+          "partition_identifiers": {
+            "single_line_options": null,
+            "partitions": [
+              {
+                "polygon": [
+                  [
+                    0.3575792828698192,
+                    0.0
+                  ],
+                  [
+                    0.6006973832031037,
+                    0.0
+                  ],
+                  [
+                    0.6006973832031037,
+                    0.38
+                  ],
+                  [
+                    0.3575792828698193,
+                    0.38
+                  ]
+                ],
+                "area": 0.09238487812664808,
+                "centroid": [
+                  0.47913833303646153,
+                  0.19
+                ],
+                "boundary_lines": [
+                  "L2",
+                  "L3"
+                ]
+              },
+              {
+                "polygon": [
+                  [
+                    0.09392913017331248,
+                    0.0
+                  ],
+                  [
+                    0.3575792828698192,
+                    0.0
+                  ],
+                  [
+                    0.3575792828698193,
+                    0.38
+                  ],
+                  [
+                    0.3253826692913625,
+                    0.38
+                  ]
+                ],
+                "area": 0.056210885592243076,
+                "centroid": [
+                  0.2685279269666254,
+                  0.1404516330237013
+                ],
+                "boundary_lines": [
+                  "L1",
+                  "L3"
+                ]
+              },
+              {
+                "polygon": [
+                  [
+                    0.6006973832031037,
+                    0.0
+                  ],
+                  [
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    1.0,
+                    0.38
+                  ],
+                  [
+                    0.7747591067062908,
+                    0.38
+                  ],
+                  [
+                    0.6006973832031037,
+                    0.38
+                  ]
+                ],
+                "area": 0.1517349943828206,
+                "centroid": [
+                  0.8003486916015519,
+                  0.18999999999999997
+                ],
+                "boundary_lines": [
+                  "L2"
+                ]
+              },
+              {
+                "polygon": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.09392913017331248,
+                    0.0
+                  ],
+                  [
+                    0.3253826692913625,
+                    0.38
+                  ],
+                  [
+                    0.15688550717133692,
+                    0.38
+                  ],
+                  [
+                    0.0,
+                    0.38
+                  ]
+                ],
+                "area": 0.07966924189828825,
+                "centroid": [
+                  0.11547451026161178,
+                  0.22495900702736624
+                ],
+                "boundary_lines": [
+                  "L1"
+                ]
+              }
+            ],
+            "answer": "L2",
+            "unique_boundary_line_sets": true,
+            "largest_piece_index": 2
+          },
+          "acceptable": true,
+          "piece_fractions": [
+            0.24311810033328443,
+            0.14792338313748177,
+            0.39930261679689627,
+            0.2096558997323375
+          ],
+          "largest_runner_up_ratio": 1.6424224121918627,
+          "gap_band": "moderate",
+          "area_comparison_acceptable": true,
+          "area_comparison_ratios": [
+            1.6424224121918627
+          ],
+          "area_comparison_preferred": true
+        },
+        "_reroute_source_signature": "602ced08cf3ff0a77d9e6bd486347a91c5a31199fd9034c40f7d320e92aed753",
+        "_source_context_signature": "206504b6eb527ec9c2a2d8c8",
+        "_source_N": 13,
+        "_simple_max_iv": 19,
+        "_complex_min_iv": 27,
+        "_exploratory_profile": false
+      },
+      "n": 11,
+      "tier": "complex",
+      "seed": 3654162228,
+      "map_index": 11550108,
+      "numpy_seed": 3654162228
+    }
+  }
+}

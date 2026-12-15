@@ -1,0 +1,4633 @@
+{
+  "recipes": {
+    "Dec12_006662": {
+      "module": "constructive_frontload_v25_Dec13",
+      "modules": {
+        "constructive_frontload_v25_Dec13": "d1a030022ecb5132a394b6a7758b7ec9468cbe8212974524e83de6d7c37d58e4",
+        "existing_map_padding_v25_Dec13": "25c423f9ef219006288d5bc9e66693123e5149ca3e547ce660eb32d53d6a9396",
+        "protected_padding_v25_Dec13": "e606f4c9deac7e16c08090d1d8df8b36694d971a80c94b1c48c4dd3a4d9b9414",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-057",
+        "property_level": 7,
+        "feature_level": 2,
+        "region_count": 19,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "\"none\"",
+        "_recipe_module": "constructive_frontload_v25_Dec13",
+        "_base_recipe_module": "constructive_bridge_v13_Dec13"
+      },
+      "seed": 3607252478,
+      "n": 19,
+      "tier": "simple",
+      "map_index": 2640358
+    },
+    "Dec12_006995": {
+      "module": "constructive_native_grow_v84_Dec14",
+      "modules": {
+        "constructive_native_grow_v84_Dec14": "43a28702e2aad465a63200213249cbcb4a70bbd5d74afc866301cee4f9e63f65",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v84_Dec14": "9577b1ce3a08870643096d5adc64f7130cf19ee4f5bc60ead2e319e293a23478",
+        "protected_padding_v84_Dec14": "2e69885c189cdc4c7224d08deece25a13cc8eef7d78d6fd19b294f3cb2634e8d",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-120",
+        "property_level": 4,
+        "feature_level": 4,
+        "region_count": 14,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "\"none\"",
+        "_recipe_module": "constructive_native_grow_v84_Dec14",
+        "_source_graph": "parents/78faf837eb34e49a4d9c272360c63b730178540694d5b9723446f0c1a4c36b41.json",
+        "_source_item_id": "adaptive_v6_614a44e45f270cf9b5c028f51c99",
+        "_source_inputs": {
+          "target_region": "D",
+          "source_edge": [
+            5,
+            8
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "A",
+            "B",
+            "G",
+            "M"
+          ],
+          "candidate_neighbors": [
+            "I",
+            "J",
+            "K",
+            "L"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "B": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.3994357174206648,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.012132027669733314
+              },
+              "A": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.07001165213542196,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.003441882429894509
+              },
+              "G": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.3461720992072886,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.043060458316377295
+              },
+              "M": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.28764743252132474,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.011613314857975537
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "answer_category": "none",
+          "answer_category_target": null
+        },
+        "_reroute_source_signature": "e313cd8359c8be7fbccde2741cac1b139d79273def147e99a2c9ffb94d97aaf5",
+        "_source_context_signature": "0e2ce3dd7a7e8b3a44e47fc0",
+        "_source_N": 13,
+        "_simple_max_iv": 25,
+        "_complex_min_iv": 34,
+        "_exploratory_profile": true
+      },
+      "seed": 3659346548,
+      "n": 14,
+      "tier": "complex",
+      "map_index": 16734428
+    },
+    "Dec12_007027": {
+      "module": "constructive_native_grow_v86_Dec14",
+      "modules": {
+        "constructive_native_grow_v86_Dec14": "57ab42b021b6ecfece0d95fd55c2d995e22a52ec2bfb25c1e84c953499b02e92",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v86_Dec14": "690b0c8538055143604301b12a0c918a570e6409f900219094a10bb099ebf920",
+        "protected_padding_v86_Dec14": "810c78ce7777a7bac6b4abe64e15f6ce3337f2d4f3cb33ec82f851ef44f33639",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 2,
+        "feature_level": 7,
+        "region_count": 16,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "1",
+        "_recipe_module": "constructive_native_grow_v86_Dec14",
+        "_source_graph": "parents/4b8e6a0ea29b1e5ae8dea2f6998ee32e6180c186027b639965c50f86bffcd857.json",
+        "_source_item_id": "contact_v3_bd1d9f0b447cd31b54cc_C-099_1",
+        "_source_inputs": {
+          "target_region": "E",
+          "source_edge": [
+            22,
+            11
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "B",
+            "L"
+          ],
+          "candidate_neighbors": [
+            "A",
+            "B",
+            "C",
+            "F",
+            "G",
+            "J",
+            "N"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "B": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.2895629259370862,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.01704821762243869
+              },
+              "L": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.14773447928843178,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.017302784124856557
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "L"
+          ],
+          "regions_beyond_second_endpoint": [
+            "B"
+          ],
+          "answer_count": 1,
+          "answer_count_target": null,
+          "answer_category": "partial",
+          "answer_category_target": null
+        },
+        "_reroute_source_signature": "bd1d9f0b447cd31b54ccddb10309f6fa83160174a7d5aff05b7dfc6fab7c7e97",
+        "_source_context_signature": "5f6a4f3fafb413ce0628e539",
+        "_source_N": 14,
+        "_simple_max_iv": 29,
+        "_complex_min_iv": 39,
+        "_exploratory_profile": false
+      },
+      "seed": 3651252378,
+      "n": 16,
+      "tier": "complex",
+      "map_index": 8640258
+    },
+    "Dec12_007038": {
+      "module": "constructive_native_grow_v86_Dec14",
+      "modules": {
+        "constructive_native_grow_v86_Dec14": "57ab42b021b6ecfece0d95fd55c2d995e22a52ec2bfb25c1e84c953499b02e92",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v86_Dec14": "690b0c8538055143604301b12a0c918a570e6409f900219094a10bb099ebf920",
+        "protected_padding_v86_Dec14": "810c78ce7777a7bac6b4abe64e15f6ce3337f2d4f3cb33ec82f851ef44f33639",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-120",
+        "property_level": 4,
+        "feature_level": 4,
+        "region_count": 17,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "\"none\"",
+        "_recipe_module": "constructive_native_grow_v86_Dec14",
+        "_source_graph": "parents/c83e8da2a6aebc463c12dde3f6a2680c0e04bba6f07a9c19f92d2b9e53345d14.json",
+        "_source_item_id": "adaptive_v6_bb5fb162fe00753b644b0cecc05f",
+        "_source_inputs": {
+          "target_region": "D",
+          "source_edge": [
+            10,
+            11
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "D",
+            "E",
+            "I",
+            "J"
+          ],
+          "candidate_neighbors": [
+            "C",
+            "H",
+            "K",
+            "L"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "E": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.055701368965115426,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.0030116372595214713
+              },
+              "D": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.24025792389709197,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.010312625312398295
+              },
+              "J": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.2663751372405537,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.02128194950398742
+              },
+              "I": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.2044779341854921,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.009847106354735569
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "answer_category": "none",
+          "answer_category_target": "none"
+        },
+        "_reroute_source_signature": "0b4ba822761c72c9a4fb9dc833f46d0865e2740139395ff3ccb4ba7eab181b28",
+        "_source_context_signature": "20fd5ac8b7900504638c6dff",
+        "_source_N": 15,
+        "_simple_max_iv": 30,
+        "_complex_min_iv": 42,
+        "_exploratory_profile": false
+      },
+      "seed": 3659707853,
+      "n": 17,
+      "tier": "complex",
+      "map_index": 17095733
+    },
+    "Dec12_007133": {
+      "module": "constructive_native_grow_v93_Dec14",
+      "modules": {
+        "constructive_native_grow_v93_Dec14": "0ee364383202b5a499b69f6776ca77a0134f32fd0c8bcd0aece755d8e636e577",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v93_Dec14": "2eccc9fc36b1196e56bc854a914b68289bd8f8f31a22d26d15f8c0b636badc30",
+        "protected_padding_v93_Dec14": "c4941e423d48c9bf55a2d109c0507000de96fc2e179f5d271bec4d1648a18d27",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-120",
+        "property_level": 2,
+        "feature_level": 2,
+        "region_count": 20,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "\"partial\"",
+        "_recipe_module": "constructive_native_grow_v93_Dec14",
+        "_source_graph": "parents/cb7c61a8ac2797c4175f8620e5ac8a153b7f37bf3e5fe2256f95d205630381ab.json",
+        "_source_item_id": "candidate_3538732143_0",
+        "_source_inputs": {
+          "target_region": "O",
+          "source_edge": [
+            6,
+            8
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "I",
+            "J"
+          ],
+          "candidate_neighbors": [
+            "I",
+            "P"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "I": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.44725654344354693,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.09220563416810135
+              },
+              "J": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.20886062147952095,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.03485235493308533
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "answer_category": "partial",
+          "answer_category_target": "partial",
+          "extremal_gap_preferred": true
+        },
+        "_reroute_source_signature": "83a2aa9bfc69da4f0780af6e2077bd89ba4e7fb50c7171b87fcfb88e55c1edd4",
+        "_source_context_signature": "eb2782070a759ad22075c273",
+        "_source_N": 18,
+        "_simple_max_iv": 35,
+        "_complex_min_iv": 49,
+        "_exploratory_profile": false
+      },
+      "seed": 3651982208,
+      "n": 20,
+      "tier": "simple",
+      "map_index": 9370088
+    },
+    "Dec12_007167": {
+      "module": "constructive_native_grow_v93_Dec14",
+      "modules": {
+        "constructive_native_grow_v93_Dec14": "0ee364383202b5a499b69f6776ca77a0134f32fd0c8bcd0aece755d8e636e577",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v93_Dec14": "2eccc9fc36b1196e56bc854a914b68289bd8f8f31a22d26d15f8c0b636badc30",
+        "protected_padding_v93_Dec14": "c4941e423d48c9bf55a2d109c0507000de96fc2e179f5d271bec4d1648a18d27",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 6,
+        "feature_level": 4,
+        "region_count": 20,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "1",
+        "_recipe_module": "constructive_native_grow_v93_Dec14",
+        "_source_graph": "parents/3bd4370e5f00d99da5c09ed13cb04a7dd6ca973000df14f30be85f6b9f54080e.json",
+        "_source_item_id": "adaptive_v6_3d0f1331b4cdcb7e5a2dab455017",
+        "_source_inputs": {
+          "target_region": "J",
+          "source_edge": [
+            13,
+            12
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "B",
+            "I",
+            "J",
+            "K",
+            "N",
+            "P"
+          ],
+          "candidate_neighbors": [
+            "C",
+            "F",
+            "K",
+            "O"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "I": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.20775474977177405,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.009208610138275952
+              },
+              "J": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.06435943453620618,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.003770084496107551
+              },
+              "B": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.08028196850094177,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.006922842475468746
+              },
+              "K": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.1591873169482947,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.007982383860188375
+              },
+              "P": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.20396301393423538,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.010015519654798813
+              },
+              "N": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.3428259407975111,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.01714156951975538
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "I",
+            "J"
+          ],
+          "regions_beyond_second_endpoint": [
+            "B",
+            "K",
+            "P",
+            "N"
+          ],
+          "answer_count": 1,
+          "answer_count_target": 1,
+          "answer_category": "partial",
+          "answer_category_target": null
+        },
+        "_reroute_source_signature": "0ee991d2476350e5b52f59525366475d5086e3b1a820ac3bdd520dee696e42b7",
+        "_source_context_signature": "07597e72f9634f6cb1034634",
+        "_source_N": 17,
+        "_simple_max_iv": 36,
+        "_complex_min_iv": 49,
+        "_exploratory_profile": false
+      },
+      "seed": 3660662608,
+      "n": 20,
+      "tier": "complex",
+      "map_index": 18050488
+    },
+    "Dec12_007230": {
+      "module": "constructive_native_coarsen_v95_Dec14",
+      "modules": {
+        "constructive_native_coarsen_v95_Dec14": "1c032148b5a9b47a47787979e6703a095fdca39d16c34c1604e029b235bd64a6",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d"
+      },
+      "request": {
+        "condition_id": "C-039",
+        "property_level": 7,
+        "feature_level": null,
+        "region_count": 12,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "\"partial\"",
+        "_recipe_module": "constructive_native_coarsen_v95_Dec14",
+        "_source_graph": "parents/7db61e3cbc1661e2b09729dbd6bd5a04c7f486ac612e81df78350a6bcc31d1a9.json",
+        "_source_item_id": "adaptive_v6_4a731085d738c6d1e566fe6e78db",
+        "_source_inputs": {
+          "edges": [
+            [
+              17,
+              27
+            ],
+            [
+              7,
+              19
+            ],
+            [
+              21,
+              20
+            ],
+            [
+              13,
+              12
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              28,
+              21
+            ],
+            [
+              20,
+              28
+            ]
+          ]
+        },
+        "_source_evidence": {
+          "vertical_ranges": [
+            [
+              0.6328183173958687,
+              0.8090617633400041
+            ],
+            [
+              0.8803446182064727,
+              1.0
+            ],
+            [
+              0.0,
+              0.357592427810606
+            ],
+            [
+              0.0,
+              0.3329669241684902
+            ],
+            [
+              0.0,
+              0.42012206772391525
+            ],
+            [
+              0.06645813423246613,
+              0.357592427810606
+            ],
+            [
+              0.0,
+              0.06645813423246613
+            ]
+          ],
+          "reference_frame_edge_count": 1
+        },
+        "_reroute_source_signature": "3bcaa950828e0c682bb210c07deb0693d8db292744a915c356d3636269a79046",
+        "_source_context_signature": "87bedaaf6599ff00865c1beb",
+        "_source_N": 14,
+        "_simple_max_iv": 22,
+        "_complex_min_iv": 29,
+        "_exploratory_profile": false
+      },
+      "seed": 3652192293,
+      "n": 12,
+      "tier": "complex",
+      "map_index": 9580173
+    },
+    "Dec12_007309": {
+      "module": "constructive_native_grow_v105_Dec14",
+      "modules": {
+        "constructive_native_grow_v105_Dec14": "be5afdfe07e2d93a66593f822b5ed6bda00f49c7a98db57320dc6c367fc90c50",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v103_Dec14": "fdb5fd3f12cc742f856bdbb30b469ff538e6d6d4e5fb9cb3c7dd0b85e47a33dd",
+        "protected_padding_v103_Dec14": "6b9cd19fbbfb9cf17a06331997ff0eef83d2f8c13d9ab4335d472e6c40d3d7ae",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-057",
+        "property_level": 4,
+        "feature_level": 2,
+        "region_count": 19,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "\"partial\"",
+        "_recipe_module": "constructive_native_grow_v105_Dec14",
+        "_source_graph": "parents/8fa16fe143ddfbd836dbacc99127e8325d4eea130d8551720dba5ac4327d2411.json",
+        "_source_item_id": "adaptive_v6_1e80071e57dd2dcc1b7dcc8c581d",
+        "_source_inputs": {
+          "target_region": "G",
+          "source_edge": [
+            10,
+            13
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "A",
+            "J",
+            "K",
+            "M"
+          ],
+          "candidate_neighbors": [
+            "F",
+            "K"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "J": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.25546127941644586,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.007349744974615533
+              },
+              "A": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.49343868892309034,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.01660403680076028
+              },
+              "K": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.3031311604775251,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.09442421640149667
+              },
+              "M": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.2210440809058218,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.01773560572295177
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "A",
+            "K"
+          ],
+          "regions_beyond_second_endpoint": [
+            "J",
+            "M"
+          ],
+          "answer_category": "partial",
+          "answer_category_target": "partial"
+        },
+        "_reroute_source_signature": "6195078a6360843516bb688b838d128ccafe0d2aa6320fc8ff6ad03b986edbd2",
+        "_source_context_signature": "ad214356851f7ccec324e1f9",
+        "_source_N": 14,
+        "_simple_max_iv": 33,
+        "_complex_min_iv": 47,
+        "_exploratory_profile": true
+      },
+      "seed": 3653152393,
+      "n": 19,
+      "tier": "simple",
+      "map_index": 10540273
+    },
+    "Dec12_007387": {
+      "module": "constructive_native_coarsen_v95_Dec14",
+      "modules": {
+        "constructive_native_coarsen_v95_Dec14": "1c032148b5a9b47a47787979e6703a095fdca39d16c34c1604e029b235bd64a6",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d"
+      },
+      "request": {
+        "condition_id": "C-043",
+        "property_level": 4,
+        "feature_level": null,
+        "region_count": 11,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": null,
+        "_recipe_module": "constructive_native_coarsen_v95_Dec14",
+        "_source_graph": "parents/c866ce95c5f2a5708f5374df718eb132ae71848a0a1c1173ed79740781ad085c.json",
+        "_source_item_id": "candidate_2790022143_0",
+        "_source_inputs": {
+          "target_region": "M",
+          "cut_edges": [
+            [
+              44,
+              43
+            ],
+            [
+              17,
+              11
+            ],
+            [
+              20,
+              43
+            ]
+          ]
+        },
+        "_source_evidence": {
+          "piece_areas": [
+            0.09238487812664808,
+            0.056210885592243076,
+            0.1517349943828206,
+            0.07966924189828825
+          ],
+          "piece_sides": [
+            [
+              "right",
+              "left",
+              "right"
+            ],
+            [
+              "right",
+              "left",
+              "left"
+            ],
+            [
+              "right",
+              "right",
+              "right"
+            ],
+            [
+              "left",
+              "left",
+              "left"
+            ]
+          ],
+          "partition_identifiers": {
+            "single_line_options": null,
+            "partitions": [
+              {
+                "polygon": [
+                  [
+                    0.3575792828698192,
+                    0.0
+                  ],
+                  [
+                    0.6006973832031037,
+                    0.0
+                  ],
+                  [
+                    0.6006973832031037,
+                    0.38
+                  ],
+                  [
+                    0.3575792828698193,
+                    0.38
+                  ]
+                ],
+                "area": 0.09238487812664808,
+                "centroid": [
+                  0.47913833303646153,
+                  0.19
+                ],
+                "boundary_lines": [
+                  "L2",
+                  "L3"
+                ]
+              },
+              {
+                "polygon": [
+                  [
+                    0.09392913017331248,
+                    0.0
+                  ],
+                  [
+                    0.3575792828698192,
+                    0.0
+                  ],
+                  [
+                    0.3575792828698193,
+                    0.38
+                  ],
+                  [
+                    0.3253826692913625,
+                    0.38
+                  ]
+                ],
+                "area": 0.056210885592243076,
+                "centroid": [
+                  0.2685279269666254,
+                  0.1404516330237013
+                ],
+                "boundary_lines": [
+                  "L1",
+                  "L3"
+                ]
+              },
+              {
+                "polygon": [
+                  [
+                    0.6006973832031037,
+                    0.0
+                  ],
+                  [
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    1.0,
+                    0.38
+                  ],
+                  [
+                    0.7747591067062908,
+                    0.38
+                  ],
+                  [
+                    0.6006973832031037,
+                    0.38
+                  ]
+                ],
+                "area": 0.1517349943828206,
+                "centroid": [
+                  0.8003486916015519,
+                  0.18999999999999997
+                ],
+                "boundary_lines": [
+                  "L2"
+                ]
+              },
+              {
+                "polygon": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.09392913017331248,
+                    0.0
+                  ],
+                  [
+                    0.3253826692913625,
+                    0.38
+                  ],
+                  [
+                    0.15688550717133692,
+                    0.38
+                  ],
+                  [
+                    0.0,
+                    0.38
+                  ]
+                ],
+                "area": 0.07966924189828825,
+                "centroid": [
+                  0.11547451026161178,
+                  0.22495900702736624
+                ],
+                "boundary_lines": [
+                  "L1"
+                ]
+              }
+            ],
+            "answer": "L2",
+            "unique_boundary_line_sets": true,
+            "largest_piece_index": 2
+          },
+          "acceptable": true,
+          "piece_fractions": [
+            0.24311810033328443,
+            0.14792338313748177,
+            0.39930261679689627,
+            0.2096558997323375
+          ],
+          "largest_runner_up_ratio": 1.6424224121918627,
+          "gap_band": "moderate",
+          "area_comparison_acceptable": true,
+          "area_comparison_ratios": [
+            1.6424224121918627
+          ],
+          "area_comparison_preferred": true
+        },
+        "_reroute_source_signature": "602ced08cf3ff0a77d9e6bd486347a91c5a31199fd9034c40f7d320e92aed753",
+        "_source_context_signature": "206504b6eb527ec9c2a2d8c8",
+        "_source_N": 13,
+        "_simple_max_iv": 19,
+        "_complex_min_iv": 27,
+        "_exploratory_profile": false
+      },
+      "seed": 3654162228,
+      "n": 11,
+      "tier": "complex",
+      "map_index": 11550108
+    },
+    "Dec12_007507": {
+      "module": "constructive_native_grow_v105_Dec14",
+      "modules": {
+        "constructive_native_grow_v105_Dec14": "be5afdfe07e2d93a66593f822b5ed6bda00f49c7a98db57320dc6c367fc90c50",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v103_Dec14": "fdb5fd3f12cc742f856bdbb30b469ff538e6d6d4e5fb9cb3c7dd0b85e47a33dd",
+        "protected_padding_v103_Dec14": "6b9cd19fbbfb9cf17a06331997ff0eef83d2f8c13d9ab4335d472e6c40d3d7ae",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 2,
+        "feature_level": 7,
+        "region_count": 18,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "1",
+        "_recipe_module": "constructive_native_grow_v105_Dec14",
+        "_source_graph": "parents/8006b351ea1329db9092b02024592e36c4e1dc73364e04ae9c5042f2dbe990a8.json",
+        "_source_item_id": "adaptive_v6_b8707b9759be9e6c6f32448154a0",
+        "_source_inputs": {
+          "target_region": "Q",
+          "source_edge": [
+            22,
+            11
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "A",
+            "L"
+          ],
+          "candidate_neighbors": [
+            "A",
+            "D",
+            "F",
+            "G",
+            "I",
+            "K",
+            "O"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "A": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.2895629259370862,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.01704821762243869
+              },
+              "L": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.14773447928843178,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.017302784124856557
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "L"
+          ],
+          "regions_beyond_second_endpoint": [
+            "A"
+          ],
+          "answer_count": 1,
+          "answer_count_target": 1,
+          "answer_category": "partial",
+          "answer_category_target": null
+        },
+        "_reroute_source_signature": "97e70e8c14966ef393988b5522ffd8274315d04d01566270e22f778be8a5deea",
+        "_source_context_signature": "854b17811885357203c68015",
+        "_source_N": 17,
+        "_simple_max_iv": 32,
+        "_complex_min_iv": 44,
+        "_exploratory_profile": false
+      },
+      "seed": 3654242263,
+      "n": 18,
+      "tier": "complex",
+      "map_index": 11630143
+    },
+    "Dec12_007510": {
+      "module": "constructive_native_junction_reroute_v119_Dec14",
+      "modules": {
+        "constructive_native_junction_reroute_v119_Dec14": "821bc4b3a1e1813fbfdc8ef1dd3a7808002e0927194ab14c555632b6dccc89d3",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d"
+      },
+      "request": {
+        "condition_id": "C-081",
+        "property_level": 12,
+        "feature_level": null,
+        "region_count": 9,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "\"v1\"",
+        "_recipe_module": "constructive_native_junction_reroute_v119_Dec14",
+        "_source_graph": "parents/a18e6e29f39b11707f93528d8028ed6ff98f499961e92c3e637ff34c761d7528.json",
+        "_source_item_id": "adaptive_v6_9bd119ce42b5da76718fe2e9c269",
+        "_source_inputs": {
+          "reference_regions": [
+            "H",
+            "F"
+          ],
+          "reference_vertex_ids": [
+            8,
+            4
+          ]
+        },
+        "_source_evidence": {
+          "incident_angle_counts": [
+            7,
+            5
+          ],
+          "reference_locations": [
+            "interior",
+            "frame"
+          ],
+          "count_gap": 2,
+          "reference_descriptions": [
+            "the bottommost vertex of A",
+            "the topmost vertex of E"
+          ],
+          "extremal_gap_preferred": true
+        },
+        "_reroute_source_signature": "cb48ac89ea1aa188df116910afad3919a88109990a71d9636990296bcca7e88b",
+        "_source_context_signature": "488620e233977fef247a8d44",
+        "_source_N": 9,
+        "_simple_max_iv": 16,
+        "_complex_min_iv": 22,
+        "_exploratory_profile": false
+      },
+      "seed": 3654652168,
+      "n": 9,
+      "tier": "complex",
+      "map_index": 12040048
+    },
+    "Dec12_007519": {
+      "module": "constructive_native_junction_reroute_v119_Dec14",
+      "modules": {
+        "constructive_native_junction_reroute_v119_Dec14": "821bc4b3a1e1813fbfdc8ef1dd3a7808002e0927194ab14c555632b6dccc89d3",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d"
+      },
+      "request": {
+        "condition_id": "C-060",
+        "property_level": 4,
+        "feature_level": 6,
+        "region_count": 19,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "1",
+        "_recipe_module": "constructive_native_junction_reroute_v119_Dec14",
+        "_source_graph": "parents/d5ad54eeb98a180b421d49bb3965b05953bcae9543749aa612d8ed41aae94c01.json",
+        "_source_item_id": "candidate_233612615_12",
+        "_source_inputs": {
+          "candidate_regions": [
+            "H",
+            "J",
+            "K",
+            "C"
+          ]
+        },
+        "_source_evidence": {
+          "neighbor_counts": {
+            "H": 6,
+            "J": 7,
+            "K": 6,
+            "C": 5
+          },
+          "neighbor_count_range": 2,
+          "winner_runner_up_gap": 1,
+          "answer_position": 1
+        },
+        "_reroute_source_signature": "0a378de880354a1525e464af19fa9e43961494a3e4caa2e5a244d327be4fea34",
+        "_source_context_signature": "5364c80adbe979f91459f9f8",
+        "_source_N": 19,
+        "_simple_max_iv": 33,
+        "_complex_min_iv": 47,
+        "_exploratory_profile": false
+      },
+      "seed": 3654662318,
+      "n": 19,
+      "tier": "complex",
+      "map_index": 12050198
+    },
+    "Dec12_007552": {
+      "module": "constructive_native_junction_reroute_v119_Dec14",
+      "modules": {
+        "constructive_native_junction_reroute_v119_Dec14": "821bc4b3a1e1813fbfdc8ef1dd3a7808002e0927194ab14c555632b6dccc89d3",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d"
+      },
+      "request": {
+        "condition_id": "C-081",
+        "property_level": 8,
+        "feature_level": null,
+        "region_count": 14,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "\"v1\"",
+        "_recipe_module": "constructive_native_junction_reroute_v119_Dec14",
+        "_source_graph": "parents/2887a5c20a6017e3079b8ee592be404cf998f76695d273b062912ba99d5c6bec.json",
+        "_source_item_id": "candidate_204612903_4",
+        "_source_inputs": {
+          "reference_regions": [
+            "B",
+            "E"
+          ],
+          "reference_vertex_ids": [
+            5,
+            13
+          ]
+        },
+        "_source_evidence": {
+          "incident_angle_counts": [
+            5,
+            3
+          ],
+          "reference_locations": [
+            "frame",
+            "frame"
+          ],
+          "count_gap": 2,
+          "reference_descriptions": [
+            "the leftmost vertex of M",
+            "the rightmost vertex of G"
+          ],
+          "extremal_gap_preferred": true
+        },
+        "_reroute_source_signature": "f4faf76c6a079945344bda3c67a223aeba92276e5d6058183f566787e0340fee",
+        "_source_context_signature": "cd0b73103b642b832193e669",
+        "_source_N": 14,
+        "_simple_max_iv": 24,
+        "_complex_min_iv": 34,
+        "_exploratory_profile": true
+      },
+      "seed": 3654712713,
+      "n": 14,
+      "tier": "simple",
+      "map_index": 12100593
+    },
+    "Dec12_007566": {
+      "module": "constructive_native_grow_v105_Dec14",
+      "modules": {
+        "constructive_native_grow_v105_Dec14": "be5afdfe07e2d93a66593f822b5ed6bda00f49c7a98db57320dc6c367fc90c50",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v103_Dec14": "fdb5fd3f12cc742f856bdbb30b469ff538e6d6d4e5fb9cb3c7dd0b85e47a33dd",
+        "protected_padding_v103_Dec14": "6b9cd19fbbfb9cf17a06331997ff0eef83d2f8c13d9ab4335d472e6c40d3d7ae",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-066",
+        "property_level": 4,
+        "feature_level": null,
+        "region_count": 13,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "2",
+        "_recipe_module": "constructive_native_grow_v105_Dec14",
+        "_source_graph": "parents/f34aa44ea558c70412c8225264b07b53b054a650828799ef38cb5b4c4fc227f7.json",
+        "_source_item_id": "candidate_218612288_21",
+        "_source_inputs": {
+          "union_pairs": [
+            [
+              "D",
+              "F"
+            ],
+            [
+              "E",
+              "B"
+            ],
+            [
+              "K",
+              "J"
+            ],
+            [
+              "G",
+              "A"
+            ]
+          ],
+          "reference_vertex_ids": [
+            13,
+            12,
+            11,
+            9
+          ]
+        },
+        "_source_evidence": {
+          "angles_degrees": [
+            60.90602647496265,
+            239.74782064815386,
+            189.98176680486577,
+            104.15169470789756
+          ],
+          "frame_reference_count": 1,
+          "unmerged_locator_owners": [
+            null,
+            "H",
+            "H",
+            null
+          ],
+          "minimum_reference_point_separation": 0.22137523668458012,
+          "qualifying_angle_count": 2,
+          "extremal_gap_preferred": true,
+          "description_cleanup": [
+            {
+              "kind": "shorter_unique_meeting_locator",
+              "before": "the vertex not on the frame where regions C, D, F, and K meet and no other labeled region meets",
+              "after": "the vertex where regions C, D, F, and K meet",
+              "vertex_id": 13
+            },
+            {
+              "kind": "shorter_unique_meeting_locator",
+              "before": "the vertex on the bottom edge of the frame where regions G, A, and F meet",
+              "after": "the vertex where regions G, A, and F meet",
+              "vertex_id": 9
+            }
+          ]
+        },
+        "_reroute_source_signature": "a9f543668d9e6c507656eda8ec430ca6ac6826b45ad51e4e436cf72dc7e718dd",
+        "_source_context_signature": "eea19e4e4ba9d4cc822644b8",
+        "_source_N": 11,
+        "_simple_max_iv": 23,
+        "_complex_min_iv": 32,
+        "_exploratory_profile": false
+      },
+      "seed": 3654382158,
+      "n": 13,
+      "tier": "simple",
+      "map_index": 11770038
+    },
+    "Dec12_007585": {
+      "module": "constructive_native_free_coarsen_v137_Dec14",
+      "modules": {
+        "constructive_native_free_coarsen_v137_Dec14": "16d880ebbfadea521e593da6919c62aa52e0f216b2be6fa0074ac2d054dd46db",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d"
+      },
+      "request": {
+        "condition_id": "C-066",
+        "property_level": 4,
+        "feature_level": null,
+        "region_count": 12,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "0",
+        "_recipe_module": "constructive_native_free_coarsen_v137_Dec14",
+        "_source_graph": "parents/c1d6878c73593514477d856fe1750890f00fefed64dc800f92222d989c8c937c.json",
+        "_source_item_id": "adaptive_v6_ca800f503d05942d112b8c1238c8",
+        "_source_inputs": {
+          "union_pairs": [
+            [
+              "E",
+              "I"
+            ],
+            [
+              "K",
+              "F"
+            ],
+            [
+              "D",
+              "L"
+            ],
+            [
+              "C",
+              "A"
+            ]
+          ],
+          "reference_vertex_ids": [
+            5,
+            29,
+            21,
+            7
+          ]
+        },
+        "_source_evidence": {
+          "angles_degrees": [
+            174.40011345122045,
+            158.95600418152424,
+            159.2699699523349,
+            124.44723639103839
+          ],
+          "frame_reference_count": 0,
+          "unmerged_locator_owners": [
+            "M",
+            null,
+            "H",
+            null
+          ],
+          "minimum_reference_point_separation": 0.10177917391737419,
+          "qualifying_angle_count": 0,
+          "extremal_gap_preferred": true,
+          "description_cleanup": [
+            {
+              "kind": "shorter_unique_meeting_locator",
+              "before": "the vertex not on the frame where regions F, K, and B meet and no other labeled region meets",
+              "after": "the vertex where regions F, K, and B meet",
+              "vertex_id": 29
+            },
+            {
+              "kind": "shorter_unique_meeting_locator",
+              "before": "the vertex not on the frame where regions C, A, and F meet and no other labeled region meets",
+              "after": "the vertex where regions C, A, and F meet",
+              "vertex_id": 7
+            }
+          ]
+        },
+        "_reroute_source_signature": "b04bc7630a2aad49d0053771593928921284e09dfe20a9c99007e9513ef6858e",
+        "_source_context_signature": "750c4993b5d073d6caf090df",
+        "_source_N": 14,
+        "_simple_max_iv": 22,
+        "_complex_min_iv": 29,
+        "_exploratory_profile": true,
+        "_quota_gain_score": 3
+      },
+      "seed": 3656452603,
+      "n": 12,
+      "tier": "complex",
+      "map_index": 13840483
+    },
+    "Dec12_007590": {
+      "module": "constructive_native_grow_v105_Dec14",
+      "modules": {
+        "constructive_native_grow_v105_Dec14": "be5afdfe07e2d93a66593f822b5ed6bda00f49c7a98db57320dc6c367fc90c50",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v103_Dec14": "fdb5fd3f12cc742f856bdbb30b469ff538e6d6d4e5fb9cb3c7dd0b85e47a33dd",
+        "protected_padding_v103_Dec14": "6b9cd19fbbfb9cf17a06331997ff0eef83d2f8c13d9ab4335d472e6c40d3d7ae",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-060",
+        "property_level": 6,
+        "feature_level": 6,
+        "region_count": 18,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "4",
+        "_recipe_module": "constructive_native_grow_v105_Dec14",
+        "_source_graph": "parents/1dd2241b038004be3d2909e90c1c17bc8095a1410fca90f525591f87672267f4.json",
+        "_source_item_id": "adaptive_v6_5efd4019df9aed2174c192dfc3f2",
+        "_source_inputs": {
+          "candidate_regions": [
+            "G",
+            "E",
+            "I",
+            "C",
+            "D",
+            "B"
+          ]
+        },
+        "_source_evidence": {
+          "neighbor_counts": {
+            "G": 6,
+            "E": 5,
+            "I": 7,
+            "C": 5,
+            "D": 10,
+            "B": 3
+          },
+          "neighbor_count_range": 7,
+          "winner_runner_up_gap": 3,
+          "answer_position": 4
+        },
+        "_reroute_source_signature": "0235e1b565c57ddfcd0867c806ac0f254c9bdd83ee386f94306c60610472472b",
+        "_source_context_signature": "9a828b4aacb3842f6a3d3cb2",
+        "_source_N": 17,
+        "_simple_max_iv": 32,
+        "_complex_min_iv": 44,
+        "_exploratory_profile": false
+      },
+      "seed": 3654402408,
+      "n": 18,
+      "tier": "complex",
+      "map_index": 11790288
+    },
+    "Dec12_007599": {
+      "module": "constructive_native_flexible_paths_v134_Dec14",
+      "modules": {
+        "constructive_native_flexible_paths_v134_Dec14": "db400791f361dbfe8de351492bb1c12fbdf663d3cf8ae68120ae47a82c5a4795",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 4,
+        "feature_level": 4,
+        "region_count": 8,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "2",
+        "_recipe_module": "constructive_native_flexible_paths_v134_Dec14",
+        "_source_graph": "parents/bbc3397843a91f64cdd7f7d67f6c06404721fcb2d22dd8242555f74843cd6f6a.json",
+        "_source_item_id": "adaptive_v6_a7da235f90be306bcc8037b0099b",
+        "_source_inputs": {
+          "target_region": "E",
+          "source_edge": [
+            6,
+            12
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "A",
+            "B",
+            "D",
+            "H"
+          ],
+          "candidate_neighbors": [
+            "B",
+            "F",
+            "G",
+            "H"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "D": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.36431629264512705,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.06198544162845486
+              },
+              "H": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.20196596305344067,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.07680907967771748
+              },
+              "B": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.1543295401650685,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.006605688438052787
+              },
+              "A": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.2890895447865569,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.02609085954742693
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "A",
+            "B"
+          ],
+          "regions_beyond_second_endpoint": [
+            "D",
+            "H"
+          ],
+          "answer_count": 2,
+          "answer_count_target": null,
+          "answer_category": "partial",
+          "answer_category_target": null,
+          "extremal_gap_preferred": true
+        },
+        "_reroute_source_signature": "46b9043ad0443465aa8655b2563e6d58604ef80e00bf46eb0564cb38896c086e",
+        "_source_context_signature": "a518c4669f5b3f32fa3cfd21",
+        "_source_N": 8,
+        "_simple_max_iv": 15,
+        "_complex_min_iv": 19,
+        "_exploratory_profile": false,
+        "_quota_gain_score": 3
+      },
+      "seed": 3655962338,
+      "n": 8,
+      "tier": "complex",
+      "map_index": 13350218
+    },
+    "Dec12_007601": {
+      "module": "constructive_native_flexible_paths_v134_Dec14",
+      "modules": {
+        "constructive_native_flexible_paths_v134_Dec14": "db400791f361dbfe8de351492bb1c12fbdf663d3cf8ae68120ae47a82c5a4795",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d"
+      },
+      "request": {
+        "condition_id": "C-093",
+        "property_level": 3,
+        "feature_level": null,
+        "region_count": 19,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": null,
+        "_recipe_module": "constructive_native_flexible_paths_v134_Dec14",
+        "_source_graph": "parents/92a0d67f6f7ed024b8c940ee115d8454675fe1f3a4e6587c0558a360a7434cdd.json",
+        "_source_item_id": "adaptive_v6_e18aaf8ed0016acfcd1178fcbcff",
+        "_source_inputs": {
+          "regions": [
+            "H",
+            "M",
+            "A"
+          ]
+        },
+        "_source_evidence": {
+          "examined_vertices_or_edges": {
+            "H": 8,
+            "M": 6,
+            "A": 9
+          },
+          "answer_counts": {
+            "H": 1,
+            "M": 2,
+            "A": 0
+          }
+        },
+        "_reroute_source_signature": "f20981753c2994cd9122ca56b60ffca1146539b86958b604a3022c8757344486",
+        "_source_context_signature": "84b2801b551433e3de3d1603",
+        "_source_N": 19,
+        "_simple_max_iv": 33,
+        "_complex_min_iv": 48,
+        "_exploratory_profile": true,
+        "_quota_gain_score": 3
+      },
+      "seed": 3655962718,
+      "n": 19,
+      "tier": "complex",
+      "map_index": 13350598
+    },
+    "Dec12_007602": {
+      "module": "constructive_native_junction_reroute_v119_Dec14",
+      "modules": {
+        "constructive_native_junction_reroute_v119_Dec14": "821bc4b3a1e1813fbfdc8ef1dd3a7808002e0927194ab14c555632b6dccc89d3",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d"
+      },
+      "request": {
+        "condition_id": "C-066",
+        "property_level": 3,
+        "feature_level": null,
+        "region_count": 14,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "0",
+        "_recipe_module": "constructive_native_junction_reroute_v119_Dec14",
+        "_source_graph": "parents/ac0161134c61592229bf188af77dd9419d540ecddeeaf800e99b2973b224d88b.json",
+        "_source_item_id": "adaptive_v6_232ab406ba16bee6a5f7e0b31c1e",
+        "_source_inputs": {
+          "union_pairs": [
+            [
+              "I",
+              "J"
+            ],
+            [
+              "K",
+              "H"
+            ],
+            [
+              "M",
+              "G"
+            ]
+          ],
+          "reference_vertex_ids": [
+            37,
+            5,
+            7
+          ]
+        },
+        "_source_evidence": {
+          "angles_degrees": [
+            313.1515215827582,
+            152.24694414538146,
+            124.44723639103839
+          ],
+          "frame_reference_count": 0,
+          "unmerged_locator_owners": [
+            "C",
+            "L",
+            null
+          ],
+          "minimum_reference_point_separation": 0.4717341892336818,
+          "qualifying_angle_count": 1,
+          "extremal_gap_preferred": true,
+          "description_cleanup": [
+            {
+              "kind": "shorter_unique_meeting_locator",
+              "before": "the vertex not on the frame where regions M, G, and F meet and no other labeled region meets",
+              "after": "the vertex where regions M, G, and F meet",
+              "vertex_id": 7
+            }
+          ]
+        },
+        "_reroute_source_signature": "500e4bb3e984b0ec6efe49086f0cb47605ca63ea66da63dd4b2616c139f1d8b8",
+        "_source_context_signature": "13090778e785965de52aa1c4",
+        "_source_N": 14,
+        "_simple_max_iv": 25,
+        "_complex_min_iv": 34,
+        "_exploratory_profile": true
+      },
+      "seed": 3654742678,
+      "n": 14,
+      "tier": "complex",
+      "map_index": 12130558
+    },
+    "Dec12_007629": {
+      "module": "constructive_native_flexible_paths_v134_Dec14",
+      "modules": {
+        "constructive_native_flexible_paths_v134_Dec14": "db400791f361dbfe8de351492bb1c12fbdf663d3cf8ae68120ae47a82c5a4795",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 6,
+        "feature_level": 7,
+        "region_count": 20,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "2",
+        "_recipe_module": "constructive_native_flexible_paths_v134_Dec14",
+        "_source_graph": "parents/eff015dbfa56acedac030e44acd2b554f9d22e64c3a10cb4ee26513b066494b1.json",
+        "_source_item_id": "candidate_643222153_0",
+        "_source_inputs": {
+          "target_region": "P",
+          "source_edge": [
+            10,
+            9
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "A",
+            "I",
+            "J",
+            "L",
+            "M",
+            "O"
+          ],
+          "candidate_neighbors": [
+            "C",
+            "D",
+            "I",
+            "L",
+            "N",
+            "R",
+            "T"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "O": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.4974308578565684,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.037307314339242656
+              },
+              "I": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.38708101663483796,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.028256914214343176
+              },
+              "L": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.31164483406681753,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.020256914214343134
+              },
+              "A": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.10871318941235798,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.004597501081606604
+              },
+              "J": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.09077112210353347,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.003762977018985869
+              },
+              "M": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.3050499369504614,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.01654529151900798
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "J",
+            "O",
+            "I"
+          ],
+          "regions_beyond_second_endpoint": [
+            "L",
+            "A",
+            "M"
+          ],
+          "answer_count": 2,
+          "answer_count_target": null,
+          "answer_category": "partial",
+          "answer_category_target": null
+        },
+        "_reroute_source_signature": "0081dcda9364a837929a8f50ef7119ec1acfe2999f4f68922b6ebd2c64250cc2",
+        "_source_context_signature": "4af535fc92cbab9b6c40ae82",
+        "_source_N": 20,
+        "_simple_max_iv": 36,
+        "_complex_min_iv": 49,
+        "_exploratory_profile": true,
+        "_quota_gain_score": 3
+      },
+      "seed": 3655972708,
+      "n": 20,
+      "tier": "complex",
+      "map_index": 13360588
+    },
+    "Dec12_007725": {
+      "module": "constructive_native_grow_v105_Dec14",
+      "modules": {
+        "constructive_native_grow_v105_Dec14": "be5afdfe07e2d93a66593f822b5ed6bda00f49c7a98db57320dc6c367fc90c50",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v103_Dec14": "fdb5fd3f12cc742f856bdbb30b469ff538e6d6d4e5fb9cb3c7dd0b85e47a33dd",
+        "protected_padding_v103_Dec14": "6b9cd19fbbfb9cf17a06331997ff0eef83d2f8c13d9ab4335d472e6c40d3d7ae",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-057",
+        "property_level": 2,
+        "feature_level": 2,
+        "region_count": 16,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "\"partial\"",
+        "_recipe_module": "constructive_native_grow_v105_Dec14",
+        "_source_graph": "parents/4eb151db495303dd0394648797b4492071a519973e86fdc73fae1b5c0bc195e8.json",
+        "_source_item_id": "adaptive_v6_c8dbd4dbaafa86346fefaf8cd6b1",
+        "_source_inputs": {
+          "target_region": "N",
+          "source_edge": [
+            18,
+            17
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "M",
+            "N"
+          ],
+          "candidate_neighbors": [
+            "J",
+            "M"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "N": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.21299005182614442,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.0404172111271664
+              },
+              "M": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.371377203968075,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.04041721112716639
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "N"
+          ],
+          "regions_beyond_second_endpoint": [
+            "M"
+          ],
+          "answer_category": "partial",
+          "answer_category_target": "partial"
+        },
+        "_reroute_source_signature": "893d558830fb930357226ea17c667b8e6d7401a7cb294fc72ce4343652c3fa28",
+        "_source_context_signature": "c6274a4fa24500831903fa98",
+        "_source_N": 14,
+        "_simple_max_iv": 29,
+        "_complex_min_iv": 39,
+        "_exploratory_profile": false
+      },
+      "seed": 3654442403,
+      "n": 16,
+      "tier": "complex",
+      "map_index": 11830283
+    },
+    "Dec12_007729": {
+      "module": "constructive_native_grow_v105_Dec14",
+      "modules": {
+        "constructive_native_grow_v105_Dec14": "be5afdfe07e2d93a66593f822b5ed6bda00f49c7a98db57320dc6c367fc90c50",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v103_Dec14": "fdb5fd3f12cc742f856bdbb30b469ff538e6d6d4e5fb9cb3c7dd0b85e47a33dd",
+        "protected_padding_v103_Dec14": "6b9cd19fbbfb9cf17a06331997ff0eef83d2f8c13d9ab4335d472e6c40d3d7ae",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-057",
+        "property_level": 2,
+        "feature_level": 2,
+        "region_count": 14,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "\"all\"",
+        "_recipe_module": "constructive_native_grow_v105_Dec14",
+        "_source_graph": "parents/611e9be4aba16e82219a7a44241f82c2ccc2a503fec40ff3d8051a15859edc9e.json",
+        "_source_item_id": "adjacent_v83_13_8",
+        "_source_inputs": {
+          "target_region": "K",
+          "source_edge": [
+            5,
+            6
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "C",
+            "K"
+          ],
+          "candidate_neighbors": [
+            "C",
+            "L"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "K": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.11022969452995512,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.003973780487804883
+              },
+              "C": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.4209289281791528,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.23485304767331794
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "C"
+          ],
+          "regions_beyond_second_endpoint": [
+            "K",
+            "C"
+          ],
+          "answer_category": "partial",
+          "answer_category_target": "partial"
+        },
+        "_reroute_source_signature": "b254772d1c5878d6365dd4d5ea8c730221e46d1ea61841020d14dc504a9ace50",
+        "_source_context_signature": "e74bf72284ccb89e2f7b6b6b",
+        "_source_N": 12,
+        "_simple_max_iv": 25,
+        "_complex_min_iv": 34,
+        "_exploratory_profile": true
+      },
+      "seed": 3654452653,
+      "n": 14,
+      "tier": "simple",
+      "map_index": 11840533
+    },
+    "Dec12_007737": {
+      "module": "constructive_native_new_references_v135_Dec14",
+      "modules": {
+        "constructive_native_new_references_v135_Dec14": "8f3360d382c7c29ff93ffb1571d3c74faf9f5af7cc8c82f28f37d1bfafbc2e1d",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d"
+      },
+      "request": {
+        "condition_id": "C-098",
+        "property_level": 4,
+        "feature_level": null,
+        "region_count": 7,
+        "global_tier": "complex",
+        "count": 1,
+        "_source_graph": "parents/af56c9772ebfe0cdfc0db68e4f62f28f806ad30abee8abcda5ac710d4ab054e3.json",
+        "_source_inputs": {
+          "target_region": "F",
+          "start_vertex_id": 3,
+          "traversal_direction": "Clockwise"
+        },
+        "_source_evidence": {
+          "encounters": [
+            {
+              "region": "D",
+              "point": [
+                0.2010517252955425,
+                1.0
+              ],
+              "boundary_index": 1
+            },
+            {
+              "region": "A",
+              "point": [
+                0.2010517252955425,
+                1.0
+              ],
+              "boundary_index": 1
+            },
+            {
+              "region": "G",
+              "point": [
+                0.0,
+                0.416227227495941
+              ],
+              "boundary_index": 2
+            },
+            {
+              "region": "C",
+              "point": [
+                0.0,
+                0.416227227495941
+              ],
+              "boundary_index": 2
+            }
+          ],
+          "local_complexity_measure": "ordered_neighbors",
+          "ordered_neighbor_count": 4,
+          "boundary_vertex_count": 3,
+          "contact_groups": [
+            {
+              "point": [
+                0.0,
+                0.416227227495941
+              ],
+              "boundary_index": 1,
+              "regions": [
+                "C",
+                "G"
+              ],
+              "exterior_sector_order": [
+                "Outside",
+                "C",
+                "G",
+                "B"
+              ]
+            },
+            {
+              "point": [
+                0.2010517252955425,
+                1.0
+              ],
+              "boundary_index": 2,
+              "regions": [
+                "A",
+                "D"
+              ],
+              "exterior_sector_order": [
+                "B",
+                "A",
+                "D",
+                "Outside"
+              ]
+            }
+          ],
+          "traversal_direction": "Clockwise",
+          "target_location": "frame_edge",
+          "start_location": "frame"
+        },
+        "_source_item_id": "Dec12_004604",
+        "_target_category": null,
+        "_recipe_module": "constructive_native_new_references_v135_Dec14",
+        "_complex_min_iv": 8,
+        "_simple_max_iv": -4
+      },
+      "seed": 3660753258,
+      "n": 7,
+      "tier": "complex",
+      "map_index": 16141138
+    },
+    "Dec12_007741": {
+      "module": "constructive_native_flexible_paths_v134_Dec14",
+      "modules": {
+        "constructive_native_flexible_paths_v134_Dec14": "db400791f361dbfe8de351492bb1c12fbdf663d3cf8ae68120ae47a82c5a4795",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d"
+      },
+      "request": {
+        "condition_id": "C-057",
+        "property_level": 2,
+        "feature_level": 2,
+        "region_count": 20,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "\"partial\"",
+        "_recipe_module": "constructive_native_flexible_paths_v134_Dec14",
+        "_source_graph": "parents/46036dc3607a6294a46c1d16b8c4e4a56e330695261b92d740e59c2c1924153f.json",
+        "_source_item_id": "adjacent_v83_23_4",
+        "_source_inputs": {
+          "target_region": "C",
+          "source_edge": [
+            10,
+            13
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "R",
+            "T"
+          ],
+          "candidate_neighbors": [
+            "K",
+            "R"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "R": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.23553356684430554,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.01855713135559557
+              },
+              "T": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.3447320221332003,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.027572116085222226
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "T"
+          ],
+          "regions_beyond_second_endpoint": [
+            "R"
+          ],
+          "answer_category": "partial",
+          "answer_category_target": "partial"
+        },
+        "_reroute_source_signature": "4e6b88b4b8293ad31bc4bff54d843222332ef6145251fcd3c7a1771cfd75bc35",
+        "_source_context_signature": "5efee3137ee8bfc40060472d",
+        "_source_N": 20,
+        "_simple_max_iv": 36,
+        "_complex_min_iv": 49,
+        "_exploratory_profile": false,
+        "_quota_gain_score": 3
+      },
+      "seed": 3656012123,
+      "n": 20,
+      "tier": "complex",
+      "map_index": 13400003
+    },
+    "Dec12_007842": {
+      "module": "constructive_native_grow_v105_Dec14",
+      "modules": {
+        "constructive_native_grow_v105_Dec14": "be5afdfe07e2d93a66593f822b5ed6bda00f49c7a98db57320dc6c367fc90c50",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v103_Dec14": "fdb5fd3f12cc742f856bdbb30b469ff538e6d6d4e5fb9cb3c7dd0b85e47a33dd",
+        "protected_padding_v103_Dec14": "6b9cd19fbbfb9cf17a06331997ff0eef83d2f8c13d9ab4335d472e6c40d3d7ae",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 6,
+        "feature_level": 4,
+        "region_count": 14,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "1",
+        "_recipe_module": "constructive_native_grow_v105_Dec14",
+        "_source_graph": "parents/579c925edb680b85e2d3a669c5874e72707dd182d5002a5139a1cba0d59463ad.json",
+        "_source_item_id": "candidate_222612608_2",
+        "_source_inputs": {
+          "target_region": "F",
+          "source_edge": [
+            13,
+            12
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "A",
+            "B",
+            "C",
+            "E",
+            "G",
+            "I"
+          ],
+          "candidate_neighbors": [
+            "I",
+            "J",
+            "K",
+            "M"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "E": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.2733068691349774,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.03510548163104623
+              },
+              "G": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.2176098440750631,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.017021648322078337
+              },
+              "I": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.3302394136457903,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.022247912182565444
+              },
+              "B": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.2821311263786862,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.017153242264026203
+              },
+              "A": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.07030346741267693,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.013432812684956656
+              },
+              "C": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.3537069434925878,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.010643256606612
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "A",
+            "E"
+          ],
+          "regions_beyond_second_endpoint": [
+            "C",
+            "G",
+            "I",
+            "B"
+          ],
+          "answer_count": 1,
+          "answer_count_target": 1,
+          "answer_category": "partial",
+          "answer_category_target": null
+        },
+        "_reroute_source_signature": "01e08d57e91e4ec065a61866c171dae56dd0d266187a240e8807a08c21d76c48",
+        "_source_context_signature": "2a5d3fd9819229a547ff81e3",
+        "_source_N": 13,
+        "_simple_max_iv": 24,
+        "_complex_min_iv": 34,
+        "_exploratory_profile": true
+      },
+      "seed": 3654162678,
+      "n": 14,
+      "tier": "simple",
+      "map_index": 11550558
+    },
+    "Dec12_007859": {
+      "module": "constructive_native_grow_v105_Dec14",
+      "modules": {
+        "constructive_native_grow_v105_Dec14": "be5afdfe07e2d93a66593f822b5ed6bda00f49c7a98db57320dc6c367fc90c50",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v103_Dec14": "fdb5fd3f12cc742f856bdbb30b469ff538e6d6d4e5fb9cb3c7dd0b85e47a33dd",
+        "protected_padding_v103_Dec14": "6b9cd19fbbfb9cf17a06331997ff0eef83d2f8c13d9ab4335d472e6c40d3d7ae",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 6,
+        "feature_level": 4,
+        "region_count": 15,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "1",
+        "_recipe_module": "constructive_native_grow_v105_Dec14",
+        "_source_graph": "parents/579c925edb680b85e2d3a669c5874e72707dd182d5002a5139a1cba0d59463ad.json",
+        "_source_item_id": "candidate_222612608_2",
+        "_source_inputs": {
+          "target_region": "F",
+          "source_edge": [
+            13,
+            12
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "A",
+            "B",
+            "C",
+            "E",
+            "G",
+            "I"
+          ],
+          "candidate_neighbors": [
+            "I",
+            "J",
+            "K",
+            "M"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "E": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.2733068691349774,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.03510548163104623
+              },
+              "G": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.2176098440750631,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.017021648322078337
+              },
+              "I": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.3302394136457903,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.022247912182565444
+              },
+              "B": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.2821311263786862,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.017153242264026203
+              },
+              "A": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.07030346741267693,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.013432812684956656
+              },
+              "C": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.3537069434925878,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.010643256606612
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "A",
+            "E"
+          ],
+          "regions_beyond_second_endpoint": [
+            "C",
+            "G",
+            "I",
+            "B"
+          ],
+          "answer_count": 1,
+          "answer_count_target": 1,
+          "answer_category": "partial",
+          "answer_category_target": null
+        },
+        "_reroute_source_signature": "01e08d57e91e4ec065a61866c171dae56dd0d266187a240e8807a08c21d76c48",
+        "_source_context_signature": "2a5d3fd9819229a547ff81e3",
+        "_source_N": 13,
+        "_simple_max_iv": 26,
+        "_complex_min_iv": 37,
+        "_exploratory_profile": false
+      },
+      "seed": 3663833308,
+      "n": 15,
+      "tier": "simple",
+      "map_index": 21221188
+    },
+    "Dec12_007876": {
+      "module": "constructive_native_grow_v105_Dec14",
+      "modules": {
+        "constructive_native_grow_v105_Dec14": "be5afdfe07e2d93a66593f822b5ed6bda00f49c7a98db57320dc6c367fc90c50",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v103_Dec14": "fdb5fd3f12cc742f856bdbb30b469ff538e6d6d4e5fb9cb3c7dd0b85e47a33dd",
+        "protected_padding_v103_Dec14": "6b9cd19fbbfb9cf17a06331997ff0eef83d2f8c13d9ab4335d472e6c40d3d7ae",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-057",
+        "property_level": 7,
+        "feature_level": 4,
+        "region_count": 19,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "\"none\"",
+        "_recipe_module": "constructive_native_grow_v105_Dec14",
+        "_source_graph": "parents/81a4de88c5f2e91283a3a1f8fc8bd27f6297e1567186debda622ce9a397c742c.json",
+        "_source_item_id": "candidate_821122133_0",
+        "_source_inputs": {
+          "target_region": "O",
+          "source_edge": [
+            13,
+            11
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "C",
+            "I",
+            "J",
+            "L",
+            "N",
+            "P",
+            "Q"
+          ],
+          "candidate_neighbors": [
+            "A",
+            "B",
+            "G",
+            "K"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "P": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.5,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.03125
+              },
+              "N": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.35002176474959035,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.022438043932780143
+              },
+              "C": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.5,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.03125
+              },
+              "L": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.5,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.04166666666666667
+              },
+              "I": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.3962475986968764,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.02050962850425242
+              },
+              "Q": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.5,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.03125
+              },
+              "J": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.1565925787803805,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.00773610786241452
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "P",
+            "C",
+            "I",
+            "Q"
+          ],
+          "regions_beyond_second_endpoint": [
+            "L",
+            "N",
+            "J"
+          ],
+          "answer_category": "none",
+          "answer_category_target": null
+        },
+        "_reroute_source_signature": "917f16b468672b9793d24b10ec011fbce73271336ce6f12e51c019257ce8f59f",
+        "_source_context_signature": "128714307ef6ac6860c8d880",
+        "_source_N": 17,
+        "_simple_max_iv": 33,
+        "_complex_min_iv": 47,
+        "_exploratory_profile": false
+      },
+      "seed": 3654552358,
+      "n": 19,
+      "tier": "simple",
+      "map_index": 11940238
+    },
+    "Dec12_007959": {
+      "module": "constructive_crossed_neighbor_split_Dec14",
+      "modules": {
+        "constructive_crossed_neighbor_split_Dec14": "6f3bf6a1d2d049ad09fe2a7b83a17485e67e600f53fb1870e746795f1f018077",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020"
+      },
+      "request": {
+        "condition_id": "C-057",
+        "property_level": 4,
+        "feature_level": 4,
+        "region_count": 15,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "\"all\"",
+        "_recipe_module": "constructive_crossed_neighbor_split_Dec14",
+        "_source_graph": "parents/e135147b64898a58200447a6eb4e93714ecb41f7f6255f0192e221472f500407.json",
+        "_source_inputs": {
+          "target_region": "D",
+          "source_edge": [
+            6,
+            5
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "C",
+            "I"
+          ],
+          "candidate_neighbors": [
+            "C",
+            "I"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "I": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.11022969452995512,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.003973780487804883
+              },
+              "C": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.4298277090167362,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.24356091553150783
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "C",
+            "I"
+          ],
+          "regions_beyond_second_endpoint": [
+            "C"
+          ],
+          "answer_category": "all",
+          "answer_category_target": "all"
+        },
+        "_source_item_id": "Dec12_007829"
+      },
+      "seed": 3677553063,
+      "n": 15,
+      "tier": "simple",
+      "map_index": 32940943
+    },
+    "Dec12_007964": {
+      "module": "constructive_crossed_neighbor_path_split_Dec14",
+      "modules": {
+        "constructive_crossed_neighbor_path_split_Dec14": "eef537ac5460bfd07d7a65a7d176216627f78563ad4208bebad8cb150f28ec7a",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020"
+      },
+      "request": {
+        "condition_id": "C-057",
+        "property_level": 4,
+        "feature_level": 4,
+        "region_count": 8,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "\"all\"",
+        "_recipe_module": "constructive_crossed_neighbor_path_split_Dec14",
+        "_source_graph": "parents/00b470aa8b4d5821a789e2d87f76dfc39890c9200366db329b264d97ff5d778e.json",
+        "_source_inputs": {
+          "target_region": "C",
+          "source_edge": [
+            6,
+            5
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "B",
+            "E"
+          ],
+          "candidate_neighbors": [
+            "B",
+            "E"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "B": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.11022969452995515,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.003973780487804883
+              },
+              "E": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.4068178603394687,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.2389094034048788
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "E",
+            "B"
+          ],
+          "regions_beyond_second_endpoint": [
+            "E"
+          ],
+          "answer_category": "all",
+          "answer_category_target": "all"
+        },
+        "_source_item_id": "Dec12_007814"
+      },
+      "seed": 3677759133,
+      "n": 8,
+      "tier": "complex",
+      "map_index": 33147013
+    },
+    "Dec12_008033": {
+      "module": "constructive_native_grow_v105_Dec14",
+      "modules": {
+        "constructive_native_grow_v105_Dec14": "be5afdfe07e2d93a66593f822b5ed6bda00f49c7a98db57320dc6c367fc90c50",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v103_Dec14": "fdb5fd3f12cc742f856bdbb30b469ff538e6d6d4e5fb9cb3c7dd0b85e47a33dd",
+        "protected_padding_v103_Dec14": "6b9cd19fbbfb9cf17a06331997ff0eef83d2f8c13d9ab4335d472e6c40d3d7ae",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 2,
+        "feature_level": 4,
+        "region_count": 15,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "0",
+        "_recipe_module": "constructive_native_grow_v105_Dec14",
+        "_source_graph": "parents/d56a1d6d35117af09bce18f65e94b9a049542eee47cbfe0147cc39d00a4b9baa.json",
+        "_source_item_id": "adaptive_v6_bd3eac20aabde9ec5ca238c61ae0",
+        "_source_inputs": {
+          "target_region": "H",
+          "source_edge": [
+            5,
+            6
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "I",
+            "J"
+          ],
+          "candidate_neighbors": [
+            "A",
+            "D",
+            "K",
+            "M"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "I": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.3421817319719527,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.0347830489636764
+              },
+              "J": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.3093858630334263,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.0229560409576651
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "J"
+          ],
+          "regions_beyond_second_endpoint": [
+            "I"
+          ],
+          "answer_count": 0,
+          "answer_count_target": 0,
+          "answer_category": "none",
+          "answer_category_target": null
+        },
+        "_reroute_source_signature": "c8a9f55983fc6b4ee239846ab202e092291b731d81f0f40de3e0b35f078fa404",
+        "_source_context_signature": "cc359e1e514092dcb7a547d5",
+        "_source_N": 13,
+        "_simple_max_iv": 26,
+        "_complex_min_iv": 37,
+        "_exploratory_profile": false
+      },
+      "seed": 3654432528,
+      "n": 15,
+      "tier": "complex",
+      "map_index": 11820408
+    },
+    "Dec12_008074": {
+      "module": "constructive_native_grow_v105_Dec14",
+      "modules": {
+        "constructive_native_grow_v105_Dec14": "be5afdfe07e2d93a66593f822b5ed6bda00f49c7a98db57320dc6c367fc90c50",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v103_Dec14": "fdb5fd3f12cc742f856bdbb30b469ff538e6d6d4e5fb9cb3c7dd0b85e47a33dd",
+        "protected_padding_v103_Dec14": "6b9cd19fbbfb9cf17a06331997ff0eef83d2f8c13d9ab4335d472e6c40d3d7ae",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-120",
+        "property_level": 4,
+        "feature_level": 6,
+        "region_count": 18,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "\"none\"",
+        "_recipe_module": "constructive_native_grow_v105_Dec14",
+        "_source_graph": "parents/07212cac7016df83e0cea9c62350add9e9d2c38686673b8637d98912a4510245.json",
+        "_source_item_id": "adaptive_v6_5f19bc0b9b75551c010f60975029",
+        "_source_inputs": {
+          "target_region": "G",
+          "source_edge": [
+            5,
+            6
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "B",
+            "D",
+            "H",
+            "N"
+          ],
+          "candidate_neighbors": [
+            "F",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "D": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.1632616895091197,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.004510234605637889
+              },
+              "H": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.27497641997154393,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.010303372619635945
+              },
+              "B": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.25476185502920495,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.005977897519803353
+              },
+              "N": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.16697283249037553,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.053995218315059684
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "answer_category": "none",
+          "answer_category_target": "none"
+        },
+        "_reroute_source_signature": "12727c13129ce1f4b10b06e16147b9c3ce69c7f0fb3250d29579c39068072388",
+        "_source_context_signature": "e1d1d70a552ac29d25de1b16",
+        "_source_N": 16,
+        "_simple_max_iv": 32,
+        "_complex_min_iv": 44,
+        "_exploratory_profile": false
+      },
+      "seed": 3654502503,
+      "n": 18,
+      "tier": "complex",
+      "map_index": 11890383
+    },
+    "Dec12_008094": {
+      "module": "constructive_seeded_crossings_v329_Dec14",
+      "modules": {
+        "constructive_seeded_crossings_v329_Dec14": "f86a4b56a52521adfd8ceab458ef38f3d9e6b018d752ab8c98c787b82c6a36ac",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 6,
+        "feature_level": 4,
+        "region_count": 8,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": null,
+        "_recipe_module": "constructive_seeded_crossings_v329_Dec14",
+        "_source_graph": "parents/e3b48955b02d6bd81e38943b6201e08cde180fbc0d4068d7a973497d502f0fc5.json",
+        "_source_inputs": {
+          "target_region": "B",
+          "source_edge": [
+            6,
+            5
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "A",
+            "D",
+            "E",
+            "F"
+          ],
+          "candidate_neighbors": [
+            "A",
+            "C",
+            "D",
+            "F"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "F": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.050894182119116706,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.00247199130247165
+              },
+              "D": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.06244461561280354,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.0007036643364188334
+              },
+              "E": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.09488471365205808,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.07756968411530528
+              },
+              "A": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.42637167892561184,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.0059690899977511876
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "F",
+            "E"
+          ],
+          "regions_beyond_second_endpoint": [
+            "E",
+            "A",
+            "D"
+          ],
+          "answer_count": 3,
+          "answer_count_target": 3,
+          "answer_category": "partial",
+          "answer_category_target": null,
+          "extremal_gap_preferred": true
+        },
+        "_source_item_id": "contact_v3_3"
+      },
+      "seed": 3677603753,
+      "n": 8,
+      "tier": "simple",
+      "map_index": 32991633
+    },
+    "Dec12_008095": {
+      "module": "constructive_seeded_crossings_v329_Dec14",
+      "modules": {
+        "constructive_seeded_crossings_v329_Dec14": "f86a4b56a52521adfd8ceab458ef38f3d9e6b018d752ab8c98c787b82c6a36ac",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 6,
+        "feature_level": 4,
+        "region_count": 9,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": null,
+        "_recipe_module": "constructive_seeded_crossings_v329_Dec14",
+        "_source_graph": "parents/e3b48955b02d6bd81e38943b6201e08cde180fbc0d4068d7a973497d502f0fc5.json",
+        "_source_inputs": {
+          "target_region": "B",
+          "source_edge": [
+            6,
+            5
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "A",
+            "D",
+            "E",
+            "F"
+          ],
+          "candidate_neighbors": [
+            "A",
+            "C",
+            "D",
+            "F"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "F": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.050894182119116706,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.00247199130247165
+              },
+              "D": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.06244461561280354,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.0007036643364188334
+              },
+              "E": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.09488471365205808,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.07756968411530528
+              },
+              "A": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.42637167892561184,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.0059690899977511876
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "F",
+            "E"
+          ],
+          "regions_beyond_second_endpoint": [
+            "E",
+            "A",
+            "D"
+          ],
+          "answer_count": 3,
+          "answer_count_target": 3,
+          "answer_category": "partial",
+          "answer_category_target": null,
+          "extremal_gap_preferred": true
+        },
+        "_source_item_id": "contact_v3_3"
+      },
+      "seed": 3677887693,
+      "n": 9,
+      "tier": "simple",
+      "map_index": 33275573
+    },
+    "Dec12_008105": {
+      "module": "constructive_native_flexible_paths_v134_Dec14",
+      "modules": {
+        "constructive_native_flexible_paths_v134_Dec14": "db400791f361dbfe8de351492bb1c12fbdf663d3cf8ae68120ae47a82c5a4795",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 4,
+        "feature_level": 7,
+        "region_count": 14,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "0",
+        "_recipe_module": "constructive_native_flexible_paths_v134_Dec14",
+        "_source_graph": "parents/073dbe5ed302744fae07ff519de64051751c7bc1449b38e5a3be9f21770d9c6e.json",
+        "_source_item_id": "adaptive_v6_8d04ed743e479d8ad83c77be5ee8",
+        "_source_inputs": {
+          "target_region": "I",
+          "source_edge": [
+            26,
+            6
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "D",
+            "E",
+            "G",
+            "M"
+          ],
+          "candidate_neighbors": [
+            "A",
+            "C",
+            "F",
+            "H",
+            "J",
+            "L",
+            "N"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "E": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.11314400891008289,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.03867815462776572
+              },
+              "M": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.2026538674176797,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.020878114144211646
+              },
+              "D": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.4057138098303598,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.01570360513961673
+              },
+              "G": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.2581172119192671,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.01523093263464508
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "E"
+          ],
+          "regions_beyond_second_endpoint": [
+            "M",
+            "D",
+            "G"
+          ],
+          "answer_count": 0,
+          "answer_count_target": 0,
+          "answer_category": "none",
+          "answer_category_target": null,
+          "extremal_gap_preferred": true
+        },
+        "_reroute_source_signature": "b02fb0d46c3215cd57d70f674a5c2fdbaf9e4dd4816712f15690bdd80de84461",
+        "_source_context_signature": "07e973736f4fe7f40adea84a",
+        "_source_N": 14,
+        "_simple_max_iv": 25,
+        "_complex_min_iv": 34,
+        "_exploratory_profile": false,
+        "_quota_gain_score": 2
+      },
+      "seed": 3656042133,
+      "n": 14,
+      "tier": "complex",
+      "map_index": 13430013
+    },
+    "Dec12_008115": {
+      "module": "constructive_native_grow_v105_Dec14",
+      "modules": {
+        "constructive_native_grow_v105_Dec14": "be5afdfe07e2d93a66593f822b5ed6bda00f49c7a98db57320dc6c367fc90c50",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v103_Dec14": "fdb5fd3f12cc742f856bdbb30b469ff538e6d6d4e5fb9cb3c7dd0b85e47a33dd",
+        "protected_padding_v103_Dec14": "6b9cd19fbbfb9cf17a06331997ff0eef83d2f8c13d9ab4335d472e6c40d3d7ae",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-120",
+        "property_level": 4,
+        "feature_level": 6,
+        "region_count": 15,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "\"none\"",
+        "_recipe_module": "constructive_native_grow_v105_Dec14",
+        "_source_graph": "parents/09e98d0944690f7af59798f1b512a0c7883761f00abcc01d95ee9f0ed4734c21.json",
+        "_source_item_id": "adaptive_v6_3ab774de1a36fd9feca71b1ad725",
+        "_source_inputs": {
+          "target_region": "F",
+          "source_edge": [
+            5,
+            6
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "E",
+            "H",
+            "I",
+            "K"
+          ],
+          "candidate_neighbors": [
+            "B",
+            "C",
+            "D",
+            "G",
+            "L",
+            "M"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "K": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.3224677156822349,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.018749578053457013
+              },
+              "I": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.32364694002629124,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.00464732983717003
+              },
+              "E": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.1325328489572672,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.015204321006954485
+              },
+              "H": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.27698485202731,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.03874139064427484
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "answer_category": "none",
+          "answer_category_target": "none"
+        },
+        "_reroute_source_signature": "861c71e08ad6e2461f6a99191b86c297df5334dda5572daf674f6c9bdf595869",
+        "_source_context_signature": "e6a32d9820a144e58fb085dd",
+        "_source_N": 13,
+        "_simple_max_iv": 25,
+        "_complex_min_iv": 37,
+        "_exploratory_profile": true
+      },
+      "seed": 3664100693,
+      "n": 15,
+      "tier": "simple",
+      "map_index": 21488573
+    },
+    "Dec12_008119": {
+      "module": "constructive_quota_crossings_v344_Dec14",
+      "modules": {
+        "constructive_quota_crossings_v344_Dec14": "b567610ad33e7433a9f3442e1642e98da841034085e06fc045cd1bbef80ef688",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 6,
+        "feature_level": 7,
+        "region_count": 13,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "1",
+        "_preserved_count": 1,
+        "_recipe_module": "constructive_quota_crossings_v344_Dec14",
+        "_source_graph": "parents/8c81735eed86af6f59e1c91214638db95eb3ce7d7b0fe563f30c5b51561f7989.json",
+        "_source_inputs": {
+          "target_region": "D",
+          "source_edge": [
+            6,
+            5
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "B",
+            "C"
+          ],
+          "candidate_neighbors": [
+            "A",
+            "C",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "B": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.4164592336320146,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.18659887949514087
+              },
+              "C": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.18713546306552314,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.009637590866472201
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "B"
+          ],
+          "regions_beyond_second_endpoint": [
+            "B",
+            "C"
+          ],
+          "answer_count": 1,
+          "answer_count_target": 1,
+          "answer_category": "partial",
+          "answer_category_target": null,
+          "extremal_gap_preferred": true
+        },
+        "_source_item_id": "contact_v3_1"
+      },
+      "seed": 3679102243,
+      "n": 13,
+      "tier": "simple",
+      "map_index": 34490123
+    },
+    "Dec12_008120": {
+      "module": "constructive_quota_crossings_v344_Dec14",
+      "modules": {
+        "constructive_quota_crossings_v344_Dec14": "b567610ad33e7433a9f3442e1642e98da841034085e06fc045cd1bbef80ef688",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 6,
+        "feature_level": 7,
+        "region_count": 14,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "1",
+        "_preserved_count": 1,
+        "_recipe_module": "constructive_quota_crossings_v344_Dec14",
+        "_source_graph": "parents/8c81735eed86af6f59e1c91214638db95eb3ce7d7b0fe563f30c5b51561f7989.json",
+        "_source_inputs": {
+          "target_region": "D",
+          "source_edge": [
+            6,
+            5
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "B",
+            "C"
+          ],
+          "candidate_neighbors": [
+            "A",
+            "C",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "B": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.4164592336320146,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.18659887949514087
+              },
+              "C": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.18713546306552314,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.009637590866472201
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "B"
+          ],
+          "regions_beyond_second_endpoint": [
+            "B",
+            "C"
+          ],
+          "answer_count": 1,
+          "answer_count_target": 1,
+          "answer_category": "partial",
+          "answer_category_target": null,
+          "extremal_gap_preferred": true
+        },
+        "_source_item_id": "contact_v3_1"
+      },
+      "seed": 3679102578,
+      "n": 14,
+      "tier": "simple",
+      "map_index": 34490458
+    },
+    "Dec12_008121": {
+      "module": "constructive_quota_crossings_v344_Dec14",
+      "modules": {
+        "constructive_quota_crossings_v344_Dec14": "b567610ad33e7433a9f3442e1642e98da841034085e06fc045cd1bbef80ef688",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 6,
+        "feature_level": 7,
+        "region_count": 15,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "1",
+        "_preserved_count": 1,
+        "_recipe_module": "constructive_quota_crossings_v344_Dec14",
+        "_source_graph": "parents/8c81735eed86af6f59e1c91214638db95eb3ce7d7b0fe563f30c5b51561f7989.json",
+        "_source_inputs": {
+          "target_region": "D",
+          "source_edge": [
+            6,
+            5
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "B",
+            "C"
+          ],
+          "candidate_neighbors": [
+            "A",
+            "C",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "B": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.4164592336320146,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.18659887949514087
+              },
+              "C": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.18713546306552314,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.009637590866472201
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "B"
+          ],
+          "regions_beyond_second_endpoint": [
+            "B",
+            "C"
+          ],
+          "answer_count": 1,
+          "answer_count_target": 1,
+          "answer_category": "partial",
+          "answer_category_target": null,
+          "extremal_gap_preferred": true
+        },
+        "_source_item_id": "contact_v3_1"
+      },
+      "seed": 3679103448,
+      "n": 15,
+      "tier": "simple",
+      "map_index": 34491328
+    },
+    "Dec12_008122": {
+      "module": "constructive_quota_crossings_v344_Dec14",
+      "modules": {
+        "constructive_quota_crossings_v344_Dec14": "b567610ad33e7433a9f3442e1642e98da841034085e06fc045cd1bbef80ef688",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 6,
+        "feature_level": 7,
+        "region_count": 11,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "3",
+        "_preserved_count": 3,
+        "_recipe_module": "constructive_quota_crossings_v344_Dec14",
+        "_source_graph": "parents/7fac4c1d4a38d8777e7a9519753c7f434caca65a1539fecd593a302c257afad2.json",
+        "_source_inputs": {
+          "target_region": "C",
+          "source_edge": [
+            6,
+            5
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "A",
+            "D",
+            "E",
+            "G"
+          ],
+          "candidate_neighbors": [
+            "B",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "D": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.09109165285979721,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.002737867389899881
+              },
+              "A": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.17446456515141678,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.08529590388190707
+              },
+              "E": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.3114484688431487,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.04948259367338066
+              },
+              "G": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.419705707031807,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.023670674032686467
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "E",
+            "A"
+          ],
+          "regions_beyond_second_endpoint": [
+            "A",
+            "G",
+            "D"
+          ],
+          "answer_count": 3,
+          "answer_count_target": 3,
+          "answer_category": "partial",
+          "answer_category_target": null,
+          "extremal_gap_preferred": true
+        },
+        "_source_item_id": "contact_v3_2"
+      },
+      "seed": 3679102663,
+      "n": 11,
+      "tier": "simple",
+      "map_index": 34490543
+    },
+    "Dec12_008123": {
+      "module": "constructive_seeded_crossings_v329_Dec14",
+      "modules": {
+        "constructive_seeded_crossings_v329_Dec14": "f86a4b56a52521adfd8ceab458ef38f3d9e6b018d752ab8c98c787b82c6a36ac",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 6,
+        "feature_level": 7,
+        "region_count": 12,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": null,
+        "_recipe_module": "constructive_seeded_crossings_v329_Dec14",
+        "_source_graph": "parents/7fac4c1d4a38d8777e7a9519753c7f434caca65a1539fecd593a302c257afad2.json",
+        "_source_inputs": {
+          "target_region": "C",
+          "source_edge": [
+            6,
+            5
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "A",
+            "D",
+            "E",
+            "G"
+          ],
+          "candidate_neighbors": [
+            "B",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "D": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.09109165285979721,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.002737867389899881
+              },
+              "A": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.17446456515141678,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.08529590388190707
+              },
+              "E": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.3114484688431487,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.04948259367338066
+              },
+              "G": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.419705707031807,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.023670674032686467
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "E",
+            "A"
+          ],
+          "regions_beyond_second_endpoint": [
+            "A",
+            "G",
+            "D"
+          ],
+          "answer_count": 3,
+          "answer_count_target": 3,
+          "answer_category": "partial",
+          "answer_category_target": null,
+          "extremal_gap_preferred": true
+        },
+        "_source_item_id": "contact_v3_2"
+      },
+      "seed": 3677602683,
+      "n": 12,
+      "tier": "simple",
+      "map_index": 32990563
+    },
+    "Dec12_008125": {
+      "module": "constructive_native_free_growth_v202_Dec14",
+      "modules": {
+        "constructive_native_free_growth_v202_Dec14": "dbb9a8354d4a81d3df9d40dd59c6c62b900b637b6fecd483a2ca88fdfe841c39",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v202_Dec14": "6d89b4fe4f0a24e1128866f70e6fa827e9fdcc6665f8cec258a91757081b33e6",
+        "task_guided_padding_v202_Dec14": "787aba9b4a91524e05e87c5e77c6368d6f6d7f0f9df3b12cbd67c5cb49481f5e",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 4,
+        "feature_level": 4,
+        "region_count": 7,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "3",
+        "_recipe_module": "constructive_native_free_growth_v202_Dec14",
+        "_source_graph": "parents/e3b48955b02d6bd81e38943b6201e08cde180fbc0d4068d7a973497d502f0fc5.json",
+        "_source_inputs": {
+          "target_region": "B",
+          "source_edge": [
+            6,
+            5
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "A",
+            "D",
+            "E",
+            "F"
+          ],
+          "candidate_neighbors": [
+            "A",
+            "C",
+            "D",
+            "F"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "F": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.050894182119116706,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.00247199130247165
+              },
+              "D": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.06244461561280354,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.0007036643364188334
+              },
+              "E": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.09488471365205808,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.07756968411530528
+              },
+              "A": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.42637167892561184,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.0059690899977511876
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "F",
+            "E"
+          ],
+          "regions_beyond_second_endpoint": [
+            "E",
+            "A",
+            "D"
+          ],
+          "answer_count": 3,
+          "answer_count_target": 3,
+          "answer_category": "partial",
+          "answer_category_target": null,
+          "extremal_gap_preferred": true
+        },
+        "_source_item_id": "contact_v3_3"
+      },
+      "seed": 3675202148,
+      "n": 7,
+      "tier": "simple",
+      "map_index": 30590028
+    },
+    "Dec12_008126": {
+      "module": "constructive_seeded_crossings_v329_Dec14",
+      "modules": {
+        "constructive_seeded_crossings_v329_Dec14": "f86a4b56a52521adfd8ceab458ef38f3d9e6b018d752ab8c98c787b82c6a36ac",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 4,
+        "feature_level": 4,
+        "region_count": 8,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": null,
+        "_recipe_module": "constructive_seeded_crossings_v329_Dec14",
+        "_source_graph": "parents/e114e046a39d4fe15bf9d9dad01887dd47ad7ca1c18bcaed03350bcb939efd0b.json",
+        "_source_inputs": {
+          "target_region": "D",
+          "source_edge": [
+            6,
+            5
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "A",
+            "C",
+            "E",
+            "G"
+          ],
+          "candidate_neighbors": [
+            "C",
+            "E",
+            "F",
+            "G"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "A": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.28146631821521007,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.07756968411530528
+              },
+              "E": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.05089418211911675,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.0024719913024716517
+              },
+              "G": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.42637167892561184,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.0059690899977511876
+              },
+              "C": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.06244461561280354,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.0007036643364188334
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "E",
+            "A"
+          ],
+          "regions_beyond_second_endpoint": [
+            "A",
+            "G",
+            "C"
+          ],
+          "answer_count": 3,
+          "answer_count_target": 3,
+          "answer_category": "partial",
+          "answer_category_target": null,
+          "extremal_gap_preferred": true
+        },
+        "_source_item_id": "contact_v3_1"
+      },
+      "seed": 3677981203,
+      "n": 8,
+      "tier": "simple",
+      "map_index": 33369083
+    },
+    "Dec12_008135": {
+      "module": "constructive_budgeted_crossings_v338_Dec14",
+      "modules": {
+        "constructive_budgeted_crossings_v338_Dec14": "e548b59434987ab39bcc4c0222ed31deb16f233d229f65cad1d30bf8e0db36fb",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 6,
+        "feature_level": 4,
+        "region_count": 8,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": null,
+        "_recipe_module": "constructive_budgeted_crossings_v338_Dec14",
+        "_source_graph": "parents/25aa06d54aff40969e14fa7630ea105d0c958be41f70bbe9c96d265a6c0cb8c2.json",
+        "_source_inputs": {
+          "target_region": "A",
+          "source_edge": [
+            6,
+            5
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "candidate_neighbors": [
+            "B",
+            "D",
+            "E",
+            "F"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "D": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.052782183992809026,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.002737867389899881
+              },
+              "E": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.39995398605341187,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.022695498649279153
+              },
+              "C": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.17690040408395072,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.08596373241751157
+              },
+              "F": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.24040953964700829,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.05178501849108014
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "F",
+            "C"
+          ],
+          "regions_beyond_second_endpoint": [
+            "C",
+            "E",
+            "D"
+          ],
+          "answer_count": 3,
+          "answer_count_target": 3,
+          "answer_category": "partial",
+          "answer_category_target": null,
+          "extremal_gap_preferred": true
+        },
+        "_source_item_id": "contact_v3_1"
+      },
+      "seed": 3689264163,
+      "n": 8,
+      "tier": "complex",
+      "map_index": 44652043
+    },
+    "Dec12_008136": {
+      "module": "constructive_budgeted_crossings_v338_Dec14",
+      "modules": {
+        "constructive_budgeted_crossings_v338_Dec14": "e548b59434987ab39bcc4c0222ed31deb16f233d229f65cad1d30bf8e0db36fb",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 6,
+        "feature_level": 4,
+        "region_count": 9,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": null,
+        "_recipe_module": "constructive_budgeted_crossings_v338_Dec14",
+        "_source_graph": "parents/25aa06d54aff40969e14fa7630ea105d0c958be41f70bbe9c96d265a6c0cb8c2.json",
+        "_source_inputs": {
+          "target_region": "A",
+          "source_edge": [
+            6,
+            5
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "candidate_neighbors": [
+            "B",
+            "D",
+            "E",
+            "F"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "D": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.052782183992809026,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.002737867389899881
+              },
+              "E": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.39995398605341187,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.022695498649279153
+              },
+              "C": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.17690040408395072,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.08596373241751157
+              },
+              "F": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.24040953964700829,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.05178501849108014
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "F",
+            "C"
+          ],
+          "regions_beyond_second_endpoint": [
+            "C",
+            "E",
+            "D"
+          ],
+          "answer_count": 3,
+          "answer_count_target": 3,
+          "answer_category": "partial",
+          "answer_category_target": null,
+          "extremal_gap_preferred": true
+        },
+        "_source_item_id": "contact_v3_1"
+      },
+      "seed": 3689265723,
+      "n": 9,
+      "tier": "complex",
+      "map_index": 44653603
+    },
+    "Dec12_008154": {
+      "module": "constructive_native_grow_v105_Dec14",
+      "modules": {
+        "constructive_native_grow_v105_Dec14": "be5afdfe07e2d93a66593f822b5ed6bda00f49c7a98db57320dc6c367fc90c50",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v103_Dec14": "fdb5fd3f12cc742f856bdbb30b469ff538e6d6d4e5fb9cb3c7dd0b85e47a33dd",
+        "protected_padding_v103_Dec14": "6b9cd19fbbfb9cf17a06331997ff0eef83d2f8c13d9ab4335d472e6c40d3d7ae",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-120",
+        "property_level": 6,
+        "feature_level": 2,
+        "region_count": 15,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "\"none\"",
+        "_recipe_module": "constructive_native_grow_v105_Dec14",
+        "_source_graph": "parents/4eca49640683452773ea26b95520293bda9cca79e3700536c606eb9c77a64a6e.json",
+        "_source_item_id": "candidate_3539096138_0",
+        "_source_inputs": {
+          "target_region": "C",
+          "source_edge": [
+            5,
+            6
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "B",
+            "G",
+            "I",
+            "J",
+            "L",
+            "M"
+          ],
+          "candidate_neighbors": [
+            "E",
+            "K"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "B": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.22556877642626227,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.008181473711237647
+              },
+              "L": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.16987078368673325,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.0032083640556629144
+              },
+              "M": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.23750616926498513,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.003972537145912058
+              },
+              "I": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.18949768003607437,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.04800993705421529
+              },
+              "G": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.15807428356876885,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.0026026067228560046
+              },
+              "J": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.3325371419215963,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.011589250433739387
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "answer_category": "none",
+          "answer_category_target": "none"
+        },
+        "_reroute_source_signature": "c70deda4ff060ddb16a8870259f384f5d9bcde7f0cce06d72ce07f2c26004cc2",
+        "_source_context_signature": "72264e3f626d5cb49d635d9d",
+        "_source_N": 13,
+        "_simple_max_iv": 26,
+        "_complex_min_iv": 37,
+        "_exploratory_profile": false
+      },
+      "seed": 3664227048,
+      "n": 15,
+      "tier": "simple",
+      "map_index": 21614928
+    },
+    "Dec12_008161": {
+      "module": "constructive_native_grow_v105_Dec14",
+      "modules": {
+        "constructive_native_grow_v105_Dec14": "be5afdfe07e2d93a66593f822b5ed6bda00f49c7a98db57320dc6c367fc90c50",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v103_Dec14": "fdb5fd3f12cc742f856bdbb30b469ff538e6d6d4e5fb9cb3c7dd0b85e47a33dd",
+        "protected_padding_v103_Dec14": "6b9cd19fbbfb9cf17a06331997ff0eef83d2f8c13d9ab4335d472e6c40d3d7ae",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-120",
+        "property_level": 6,
+        "feature_level": 2,
+        "region_count": 14,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "\"none\"",
+        "_recipe_module": "constructive_native_grow_v105_Dec14",
+        "_source_graph": "parents/41c542f0233781b703c276e93ee4617ade020eef96c6fe8a04db529d67a9d524.json",
+        "_source_item_id": "candidate_3539092153_0",
+        "_source_inputs": {
+          "target_region": "A",
+          "source_edge": [
+            5,
+            6
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "D",
+            "F",
+            "G",
+            "H",
+            "K",
+            "L"
+          ],
+          "candidate_neighbors": [
+            "B",
+            "E"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "D": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.36512529373627767,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.018072685092492075
+              },
+              "G": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.24900822992256968,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.005585381479894867
+              },
+              "K": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.2641384439819967,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.014174565384561326
+              },
+              "F": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.09687571004671876,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.013371837069793072
+              },
+              "H": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.3747876457683697,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.008947435360687615
+              },
+              "L": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.253260224517311,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.0057221191115786885
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "answer_category": "none",
+          "answer_category_target": "none"
+        },
+        "_reroute_source_signature": "d762964aebe62b5401432b7304d01ef09f74cc02808ee913457dedff120f8ccb",
+        "_source_context_signature": "e68a4ed7a9ec799f1b038d70",
+        "_source_N": 12,
+        "_simple_max_iv": 24,
+        "_complex_min_iv": 34,
+        "_exploratory_profile": true
+      },
+      "seed": 3654422678,
+      "n": 14,
+      "tier": "simple",
+      "map_index": 11810558
+    },
+    "Dec12_008168": {
+      "module": "constructive_curved_contacts_v372_Dec14",
+      "modules": {
+        "constructive_curved_contacts_v372_Dec14": "44f1d7b23828c5d5dfc4b270bca5adf0ecad720db43fa86cab98c918a21c50a9",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 6,
+        "feature_level": 7,
+        "region_count": 10,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "3",
+        "_recipe_module": "constructive_curved_contacts_v372_Dec14",
+        "_source_graph": "parents/af84df2b17160ffe9979feca33fa2fb77c9fb488023d8e2152e72b501056c4a1.json",
+        "_source_inputs": {
+          "target_region": "E",
+          "source_edge": [
+            7,
+            6
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "A",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ],
+          "candidate_neighbors": [
+            "B",
+            "C",
+            "F",
+            "G"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "D": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.4745167068549087,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.14023737782530052
+              },
+              "F": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.2068336903208932,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.013114645872644215
+              },
+              "C": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.0781188585250817,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.005057239212460707
+              },
+              "E": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.12527110889329612,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.05106494949190433
+              },
+              "G": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.07811885852508081,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.006264803890509846
+              },
+              "A": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.3341541678530796,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.02305
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "C",
+            "G",
+            "F",
+            "D",
+            "A"
+          ],
+          "regions_beyond_second_endpoint": [
+            "E"
+          ],
+          "answer_count": 3,
+          "answer_count_target": 3,
+          "answer_category": "partial",
+          "answer_category_target": null
+        },
+        "_source_item_id": "contact_v3_1"
+      },
+      "seed": 3691703843,
+      "n": 10,
+      "tier": "simple",
+      "map_index": 47091723
+    },
+    "Dec12_008169": {
+      "module": "constructive_isolate_crossing_v373_Dec14",
+      "modules": {
+        "constructive_isolate_crossing_v373_Dec14": "5e5898ee95b3360420499b0418e26846435d8932ffbbceb22dcadb4a516356ee",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 6,
+        "feature_level": 7,
+        "region_count": 12,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "2",
+        "_preserved_count": 2,
+        "_recipe_module": "constructive_isolate_crossing_v373_Dec14",
+        "_source_graph": "parents/45c84a5ee896d318b70a090ce5f74c33d4437eca9d5ec685d4617b61c394032b.json",
+        "_source_inputs": {
+          "target_region": "I",
+          "source_edge": [
+            6,
+            5
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "A",
+            "B",
+            "C",
+            "E",
+            "G",
+            "H"
+          ],
+          "candidate_neighbors": [
+            "A",
+            "B",
+            "D",
+            "F",
+            "H",
+            "J",
+            "K"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "B": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.32891212528113345,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.052772759686841204
+              },
+              "E": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.19732979249958243,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.0060143872746897115
+              },
+              "C": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.3862735079311931,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.03390369101578153
+              },
+              "H": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.4259773242435791,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.02453294444460862
+              },
+              "G": {
+                "classification": "boundary_overlap",
+                "acceptable": false,
+                "smaller_area_fraction": 0.07515670367944173,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": "boundary_overlap",
+                "smaller_area_fraction_of_diagram": 0.02763620322356217
+              },
+              "A": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.14456108532145495,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.0042748418799424814
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "B",
+            "C",
+            "E"
+          ],
+          "regions_beyond_second_endpoint": [
+            "G",
+            "H",
+            "A"
+          ],
+          "answer_count": 3,
+          "answer_count_target": 3,
+          "answer_category": "partial",
+          "answer_category_target": null
+        },
+        "_source_item_id": "contact_v3_1"
+      },
+      "seed": 3691804923,
+      "n": 12,
+      "tier": "complex",
+      "map_index": 47192803
+    },
+    "Dec12_008172": {
+      "module": "constructive_native_grow_v86_Dec14",
+      "modules": {
+        "constructive_native_grow_v86_Dec14": "57ab42b021b6ecfece0d95fd55c2d995e22a52ec2bfb25c1e84c953499b02e92",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "existing_map_padding_v86_Dec14": "690b0c8538055143604301b12a0c918a570e6409f900219094a10bb099ebf920",
+        "protected_padding_v86_Dec14": "810c78ce7777a7bac6b4abe64e15f6ce3337f2d4f3cb33ec82f851ef44f33639",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2"
+      },
+      "request": {
+        "condition_id": "C-099",
+        "property_level": 6,
+        "feature_level": 7,
+        "region_count": 17,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "3",
+        "_recipe_module": "constructive_native_grow_v86_Dec14",
+        "_source_graph": "parents/ed73e2de68993fd5180db4f7b288ce6f19232c3152b126dc1d897e1eb8ced2f7.json",
+        "_source_item_id": "adjacent_v83_0_15",
+        "_source_inputs": {
+          "target_region": "E",
+          "source_edge": [
+            24,
+            23
+          ]
+        },
+        "_source_evidence": {
+          "crossed_regions": [
+            "C",
+            "D",
+            "H",
+            "I",
+            "J",
+            "K"
+          ],
+          "candidate_neighbors": [
+            "C",
+            "D",
+            "F",
+            "G",
+            "K",
+            "L",
+            "M"
+          ],
+          "line_crossing_quality": {
+            "acceptable": true,
+            "regions": {
+              "I": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.10789961686647052,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.0051766316210234
+              },
+              "K": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.13110595279482132,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.008307651544152181
+              },
+              "H": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.1626656913518809,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.014001339927878173
+              },
+              "C": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.19169071819500855,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.016922795377005057
+              },
+              "D": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.0733819961308732,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.008223681765892069
+              },
+              "J": {
+                "classification": "crossing",
+                "acceptable": true,
+                "smaller_area_fraction": 0.27521400366167975,
+                "minimum_smaller_area_fraction": 0.05,
+                "rejection_reason": null,
+                "smaller_area_fraction_of_diagram": 0.037304902585459945
+              }
+            },
+            "minimum_smaller_area_fraction": 0.05
+          },
+          "regions_beyond_first_endpoint": [
+            "H"
+          ],
+          "regions_beyond_second_endpoint": [
+            "I",
+            "D",
+            "K",
+            "C",
+            "J"
+          ],
+          "answer_count": 3,
+          "answer_count_target": 3,
+          "answer_category": "partial",
+          "answer_category_target": null
+        },
+        "_reroute_source_signature": "dbca4dadb113a9097de6a06c065211791ee70fc213f4902e3469cb7988c04316",
+        "_source_context_signature": "276bee4a02c4aebadba05b07",
+        "_source_N": 14,
+        "_simple_max_iv": 30,
+        "_complex_min_iv": 42,
+        "_exploratory_profile": false
+      },
+      "seed": 3651322288,
+      "n": 17,
+      "tier": "complex",
+      "map_index": 8710168
+    }
+  }
+}

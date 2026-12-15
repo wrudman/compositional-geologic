@@ -1,0 +1,198 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 1,
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": 3,
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": 4,
+      "x": 0.0,
+      "y": 0.3125582748418816
+    },
+    {
+      "id": 5,
+      "x": 0.6721543601069913,
+      "y": 1.0
+    },
+    {
+      "id": 6,
+      "x": 0.4274468231297871,
+      "y": 0.7497268762014335
+    },
+    {
+      "id": 7,
+      "x": 0.5562351182551645,
+      "y": 0.6146354661248475
+    },
+    {
+      "id": 8,
+      "x": 0.13477392002812055,
+      "y": 0.4503974701060556
+    },
+    {
+      "id": 9,
+      "x": 0.555526536276763,
+      "y": 0.149122969586576
+    },
+    {
+      "id": 10,
+      "x": 0.3283427448456937,
+      "y": 0.0
+    },
+    {
+      "id": 11,
+      "x": 1.0,
+      "y": 0.16906698915359852
+    },
+    {
+      "id": 12,
+      "x": 0.7492642284607411,
+      "y": 0.5491589440078851
+    },
+    {
+      "id": 13,
+      "x": 1.0,
+      "y": 0.4513552473982344
+    }
+  ],
+  "regions": [
+    {
+      "label": "D",
+      "vertex_ids": [
+        3,
+        4,
+        8,
+        6,
+        5
+      ],
+      "corner_vertex_ids": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        8,
+        7,
+        6
+      ],
+      "corner_vertex_ids": [
+        8,
+        7,
+        6
+      ]
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        4,
+        0,
+        10,
+        9
+      ],
+      "corner_vertex_ids": [
+        4,
+        0,
+        10,
+        9
+      ]
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        2,
+        5,
+        6,
+        7,
+        8,
+        4,
+        9,
+        10,
+        1,
+        11,
+        12,
+        13
+      ],
+      "corner_vertex_ids": [
+        2,
+        5,
+        6,
+        7,
+        8,
+        4,
+        9,
+        10,
+        1,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        13,
+        12,
+        11
+      ],
+      "corner_vertex_ids": [
+        13,
+        12,
+        11
+      ]
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "three_bends",
+      "phase": "straight background"
+    },
+    {
+      "split_type": "SameEdgePath",
+      "is_path_split": true,
+      "internal_bend_count": 1,
+      "sampling_policy": "three_bends",
+      "phase": "local path"
+    },
+    {
+      "split_type": "VEPath",
+      "is_path_split": true,
+      "internal_bend_count": 1,
+      "sampling_policy": "three_bends",
+      "phase": "local path"
+    },
+    {
+      "split_type": "SameEdgePath",
+      "is_path_split": true,
+      "internal_bend_count": 1,
+      "sampling_policy": "three_bends",
+      "phase": "local path"
+    }
+  ]
+}

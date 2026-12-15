@@ -1,0 +1,346 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.15824252585431656,
+      "y": 0.0
+    },
+    {
+      "id": 5,
+      "x": 0.4103901746422843,
+      "y": 0.33757150943236464
+    },
+    {
+      "id": 6,
+      "x": 0.7478523512120322,
+      "y": 0.50581764093815
+    },
+    {
+      "id": 7,
+      "x": 1.0,
+      "y": 0.8433891503705145
+    },
+    {
+      "id": 8,
+      "x": 0.47120096493756264,
+      "y": 0.36788951521597135
+    },
+    {
+      "id": 9,
+      "x": 0.2781715952990858,
+      "y": 0.5566226766589056
+    },
+    {
+      "id": 10,
+      "x": 0.2568094288981073,
+      "y": 0.8112668385570657
+    },
+    {
+      "id": 11,
+      "x": 0.06378005925963048,
+      "y": 1.0
+    },
+    {
+      "id": 12,
+      "x": 0.8425834568628893,
+      "y": 0.6326422315241503
+    },
+    {
+      "id": 13,
+      "x": 0.13664851255200156,
+      "y": 0.9287533623246903
+    },
+    {
+      "id": 14,
+      "x": 0.8632222296601666,
+      "y": 0.0
+    },
+    {
+      "id": 15,
+      "x": 0.7014162623506172,
+      "y": 0.10125322148443769
+    },
+    {
+      "id": 16,
+      "x": 0.6947335239442576,
+      "y": 0.297410884145329
+    },
+    {
+      "id": 17,
+      "x": 0.5329275566347081,
+      "y": 0.3986641056297667
+    },
+    {
+      "id": 18,
+      "x": 0.0,
+      "y": 0.1199084307506656
+    },
+    {
+      "id": 19,
+      "x": 0.07099113089705739,
+      "y": 0.29348756924789837
+    },
+    {
+      "id": 20,
+      "x": 0.2614095215239687,
+      "y": 0.3300214441048878
+    },
+    {
+      "id": 21,
+      "x": 0.33240065242102607,
+      "y": 0.5036005826021206
+    },
+    {
+      "id": 22,
+      "x": 1.0,
+      "y": 0.200740182340482
+    },
+    {
+      "id": 26,
+      "x": 0.3092072387476701,
+      "y": 0.8563719623740489
+    },
+    {
+      "id": 27,
+      "x": 0.5466292003420458,
+      "y": 0.9338111422133364
+    },
+    {
+      "id": 28,
+      "x": 0.7625780384056243,
+      "y": 0.8292112839794774
+    },
+    {
+      "id": 29,
+      "x": 1.0,
+      "y": 0.9066504638187649
+    }
+  ],
+  "regions": [
+    {
+      "label": "C",
+      "vertex_ids": [
+        9,
+        10,
+        13,
+        11,
+        3,
+        18,
+        19,
+        20,
+        21
+      ],
+      "corner_vertex_ids": [
+        9,
+        10,
+        11,
+        3,
+        18,
+        19,
+        20,
+        21
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        0,
+        4,
+        5,
+        8,
+        21,
+        20,
+        19,
+        18
+      ],
+      "corner_vertex_ids": [
+        0,
+        4,
+        5,
+        8,
+        21,
+        20,
+        19,
+        18
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        2,
+        11,
+        13,
+        26,
+        27,
+        28,
+        29
+      ],
+      "corner_vertex_ids": [
+        2,
+        11,
+        13,
+        26,
+        27,
+        28,
+        29
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        12,
+        7,
+        29,
+        28,
+        27,
+        26
+      ],
+      "corner_vertex_ids": [
+        12,
+        7,
+        29,
+        28,
+        27,
+        26
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        17,
+        6,
+        12,
+        26,
+        13,
+        10,
+        9,
+        21,
+        8,
+        5,
+        4,
+        14,
+        15,
+        16
+      ],
+      "corner_vertex_ids": [
+        17,
+        6,
+        12,
+        13,
+        10,
+        9,
+        8,
+        5,
+        4,
+        14,
+        15,
+        16
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        6,
+        17,
+        16,
+        15,
+        14,
+        1,
+        22,
+        7,
+        12
+      ],
+      "corner_vertex_ids": [
+        6,
+        17,
+        16,
+        15,
+        14,
+        1,
+        7
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "bbox-balanced recursive irregular split"
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "bbox-balanced recursive irregular split"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "bbox-balanced recursive irregular split"
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "bbox-balanced recursive irregular split"
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "bbox-balanced recursive irregular split"
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "bbox-balanced recursive irregular split"
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "bbox-balanced recursive irregular split"
+    },
+    {
+      "split_type": "source_native_graph",
+      "source_graph": "/Users/xiaohui/Desktop/Research/compositional-geologic-main/data/outputs/full_dataset_Dec12/graphs/e8c15d5b782948ff2cf763f1.json",
+      "source_item": "candidate_8c78dd14eb236bc568fa859e"
+    },
+    {
+      "split_type": "native_background_unions",
+      "sampling_policy": "multi-N coarsening with protected task core",
+      "target_N": 6
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3657380886,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check"
+  }
+}

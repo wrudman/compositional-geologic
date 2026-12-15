@@ -1,0 +1,439 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 1,
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": 3,
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": 4,
+      "x": 0.4646730659894657,
+      "y": 1.0
+    },
+    {
+      "id": 5,
+      "x": 0.46623143224971736,
+      "y": 0.0
+    },
+    {
+      "id": 6,
+      "x": 0.6586862524382935,
+      "y": 1.0
+    },
+    {
+      "id": 7,
+      "x": 1.0,
+      "y": 0.5983963776720179
+    },
+    {
+      "id": 8,
+      "x": 0.8539033127997866,
+      "y": 0.77029967547023
+    },
+    {
+      "id": 9,
+      "x": 0.7637730666669132,
+      "y": 0.0
+    },
+    {
+      "id": 10,
+      "x": 0.19452278098281287,
+      "y": 0.0
+    },
+    {
+      "id": 11,
+      "x": 0.0,
+      "y": 0.501104090072918
+    },
+    {
+      "id": 12,
+      "x": 0.2172182387482551,
+      "y": 1.0
+    },
+    {
+      "id": 13,
+      "x": 0.4656412922110375,
+      "y": 0.37869148847237255
+    },
+    {
+      "id": 14,
+      "x": 0.09904348574140677,
+      "y": 1.0
+    },
+    {
+      "id": 15,
+      "x": 0.12327756285287052,
+      "y": 0.18353259203201358
+    },
+    {
+      "id": 16,
+      "x": 0.6459925937980504,
+      "y": 0.0
+    },
+    {
+      "id": 17,
+      "x": 0.5572445335040636,
+      "y": 1.0
+    },
+    {
+      "id": 18,
+      "x": 0.1152120186113576,
+      "y": 0.4552678832267446
+    },
+    {
+      "id": 19,
+      "x": 0.4659495424509215,
+      "y": 0.18088802740784196
+    },
+    {
+      "id": 20,
+      "x": 0.5861428883148738,
+      "y": 0.6743776177746131
+    },
+    {
+      "id": 21,
+      "x": 0.7232637669557382,
+      "y": 0.9240154727536871
+    },
+    {
+      "id": 22,
+      "x": 0.28681608983175055,
+      "y": 0.3210230502133091
+    },
+    {
+      "id": 23,
+      "x": 0.3182501311004938,
+      "y": 0.7473182388703183
+    },
+    {
+      "id": 24,
+      "x": 0.6546434408953269,
+      "y": 0.7990875173943006
+    },
+    {
+      "id": 25,
+      "x": 0.8021911768075958,
+      "y": 0.3283410291581755
+    },
+    {
+      "id": 26,
+      "x": 0.2657766651269616,
+      "y": 0.878554895791916
+    },
+    {
+      "id": 27,
+      "x": 0.18519680039620445,
+      "y": 0.40051920927411877
+    },
+    {
+      "id": 28,
+      "x": 0.7168764478084864,
+      "y": 0.6005350335109592
+    },
+    {
+      "id": 29,
+      "x": 0.6262515770824152,
+      "y": 0.22243885275059666
+    }
+  ],
+  "regions": [
+    {
+      "label": "K",
+      "vertex_ids": [
+        2,
+        6,
+        21,
+        8,
+        7
+      ],
+      "corner_vertex_ids": [
+        2,
+        6,
+        7
+      ]
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        1,
+        7,
+        8,
+        25,
+        9
+      ],
+      "corner_vertex_ids": [
+        1,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        0,
+        10,
+        15,
+        11
+      ],
+      "corner_vertex_ids": [
+        0,
+        10,
+        11
+      ]
+    },
+    {
+      "label": "I",
+      "vertex_ids": [
+        4,
+        12,
+        26,
+        23,
+        13
+      ],
+      "corner_vertex_ids": [
+        4,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        3,
+        11,
+        15,
+        18,
+        14
+      ],
+      "corner_vertex_ids": [
+        3,
+        11,
+        15,
+        14
+      ]
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        4,
+        13,
+        19,
+        5,
+        16,
+        29,
+        20,
+        17
+      ],
+      "corner_vertex_ids": [
+        4,
+        5,
+        16,
+        17
+      ]
+    },
+    {
+      "label": "L",
+      "vertex_ids": [
+        15,
+        10,
+        5,
+        19,
+        22,
+        27,
+        18
+      ],
+      "corner_vertex_ids": [
+        15,
+        10,
+        5,
+        19,
+        18
+      ]
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        6,
+        17,
+        20,
+        24,
+        21
+      ],
+      "corner_vertex_ids": [
+        6,
+        17,
+        20,
+        21
+      ]
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        19,
+        13,
+        23,
+        22
+      ],
+      "corner_vertex_ids": [
+        19,
+        13,
+        23,
+        22
+      ]
+    },
+    {
+      "label": "N",
+      "vertex_ids": [
+        8,
+        21,
+        24,
+        28,
+        25
+      ],
+      "corner_vertex_ids": [
+        8,
+        21,
+        24,
+        25
+      ]
+    },
+    {
+      "label": "M",
+      "vertex_ids": [
+        12,
+        14,
+        18,
+        27,
+        26
+      ],
+      "corner_vertex_ids": [
+        12,
+        14,
+        18,
+        27,
+        26
+      ]
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        22,
+        23,
+        26,
+        27
+      ],
+      "corner_vertex_ids": [
+        22,
+        23,
+        26,
+        27
+      ]
+    },
+    {
+      "label": "J",
+      "vertex_ids": [
+        24,
+        20,
+        29,
+        28
+      ],
+      "corner_vertex_ids": [
+        24,
+        20,
+        29,
+        28
+      ]
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        16,
+        9,
+        25,
+        28,
+        29
+      ],
+      "corner_vertex_ids": [
+        16,
+        9,
+        25,
+        28,
+        29
+      ]
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "large-face separated-edge native pilot proposals"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "large-face separated-edge native pilot proposals"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "large-face separated-edge native pilot proposals"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "large-face separated-edge native pilot proposals"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "large-face separated-edge native pilot proposals"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "large-face separated-edge native pilot proposals"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "large-face separated-edge native pilot proposals"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "large-face separated-edge native pilot proposals"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "large-face separated-edge native pilot proposals"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "large-face separated-edge native pilot proposals"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "large-face separated-edge native pilot proposals"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "large-face separated-edge native pilot proposals"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "large-face separated-edge native pilot proposals"
+    }
+  ]
+}

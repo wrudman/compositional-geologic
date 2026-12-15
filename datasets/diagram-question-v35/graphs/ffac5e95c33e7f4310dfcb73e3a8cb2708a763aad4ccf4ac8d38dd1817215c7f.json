@@ -1,0 +1,270 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.0,
+      "y": 0.7448035208024001
+    },
+    {
+      "id": 5,
+      "x": 0.16101292138016413,
+      "y": 0.3155305324318746
+    },
+    {
+      "id": 6,
+      "x": 0.0,
+      "y": 0.18943385433592863
+    },
+    {
+      "id": 7,
+      "x": 1.0,
+      "y": 0.13812929372211447
+    },
+    {
+      "id": 8,
+      "x": 1.0,
+      "y": 0.8777966963075335
+    },
+    {
+      "id": 9,
+      "x": 0.16344463675125456,
+      "y": 1.0
+    },
+    {
+      "id": 10,
+      "x": 0.3414985103744541,
+      "y": 0.0
+    },
+    {
+      "id": 11,
+      "x": 0.4137357316577326,
+      "y": 0.7998275495755017
+    },
+    {
+      "id": 12,
+      "x": 0.3515131094488002,
+      "y": 0.5315495768189614
+    }
+  ],
+  "regions": [
+    {
+      "label": "C",
+      "vertex_ids": [
+        6,
+        5,
+        4
+      ],
+      "corner_vertex_ids": [
+        6,
+        5,
+        4
+      ],
+      "color_index": 5
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        3,
+        4,
+        9
+      ],
+      "corner_vertex_ids": [
+        3,
+        4,
+        9
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        4,
+        11,
+        8,
+        2,
+        9
+      ],
+      "corner_vertex_ids": [
+        4,
+        8,
+        2,
+        9
+      ],
+      "color_index": 4
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        1,
+        7,
+        12,
+        4,
+        5,
+        6,
+        10
+      ],
+      "corner_vertex_ids": [
+        1,
+        7,
+        4,
+        5,
+        6,
+        10
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        6,
+        0,
+        10
+      ],
+      "corner_vertex_ids": [
+        6,
+        0,
+        10
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        4,
+        12,
+        11
+      ],
+      "corner_vertex_ids": [
+        4,
+        12,
+        11
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        7,
+        8,
+        11,
+        12
+      ],
+      "corner_vertex_ids": [
+        7,
+        8,
+        11,
+        12
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "same",
+      "start": [
+        0.0,
+        0.7448035208024001
+      ],
+      "end": [
+        0.0,
+        0.18943385433592863
+      ],
+      "path": [
+        [
+          0.16101292138016413,
+          0.3155305324318746
+        ]
+      ]
+    },
+    {
+      "split_type": "fan",
+      "start": [
+        0.0,
+        0.7448035208024001
+      ],
+      "end": [
+        1.0,
+        0.13812929372211447
+      ],
+      "path": []
+    },
+    {
+      "split_type": "fan",
+      "start": [
+        0.0,
+        0.7448035208024001
+      ],
+      "end": [
+        1.0,
+        0.8777966963075335
+      ],
+      "path": []
+    },
+    {
+      "split_type": "fan",
+      "start": [
+        0.0,
+        0.7448035208024001
+      ],
+      "end": [
+        0.16344463675125456,
+        1.0
+      ],
+      "path": []
+    },
+    {
+      "split_type": "fan",
+      "start": [
+        0.0,
+        0.18943385433592863
+      ],
+      "end": [
+        0.3414985103744541,
+        0.0
+      ],
+      "path": []
+    },
+    {
+      "split_type": "distal",
+      "start": null,
+      "end": null,
+      "path": []
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3676821211,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph proposals; original seeded fallback and unchanged checks"
+  }
+}

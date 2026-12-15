@@ -1,0 +1,743 @@
+{
+  "recipes": {
+    "Dec12_006606": {
+      "module": "constructive_bridge_v13_Dec13",
+      "modules": {
+        "constructive_frontload_v25_Dec13": "d1a030022ecb5132a394b6a7758b7ec9468cbe8212974524e83de6d7c37d58e4",
+        "existing_map_padding_v25_Dec13": "25c423f9ef219006288d5bc9e66693123e5149ca3e547ce660eb32d53d6a9396",
+        "protected_padding_v25_Dec13": "e606f4c9deac7e16c08090d1d8df8b36694d971a80c94b1c48c4dd3a4d9b9414",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "contact_background_proposals_Dec11": "fdfad64581e7aa7a1ba7b8a71fff407d6d9716d27097594c6eddf7f8f5e83fc2",
+        "constructive_bridge_v13_Dec13": "e0627328d39ad1a9a08f28a11c504dc7bfb95de500eb95cb00249fc71319dbcf",
+        "existing_map_padding_v11_Dec13": "75a55341b026b45822b7e5d77e3b32daf37bfa63b350dfba3683d6058e4745fd",
+        "protected_padding_v11_Dec13": "8cbc2b469591b4da9cf1e22cd3d6ba382db14eda8a065bbd67cc25e58b6eb857",
+        "task_subset_guidance_Dec13": "cc79a470c444cbc35b0bd62339ab60bfd1d646f90d02eded42d1516c3f81cdab",
+        "candidate_subset_sampling_Dec04": "dcda1af5651e7177213e6c01c961cd7b68921cf4363c2cf8d2af917532480a47",
+        "generate_balanced_dataset_Dec04": "6a731f2bc7d8efa6cbdf7549258570cbb49885fce3080b984ffbee51ed12710d",
+        "generate_five_region_HK_dataset_Nov27": "0a4c46faccb3ba25a8f0a650a7b812d8f38c1082a729473e0eb52752347e5341",
+        "taxonomy_geometry_20261112": "a6d426906e4afb81142e7079955c4d344d8df52999ab28368bedc333d13d2492",
+        "taxonomy_identification_20261112": "7f16a5f9e05a330b70ed738adf972d7df8182e0a0b6963eebce615619d40b7af",
+        "angle_owner_wording": "6a116fff1842faf9d82a68f1595b939731e095e21704ff56ef4edaf21e40cacc",
+        "Questions": "24ce8312a5a109a5cf464fd708b3e948acc162d048df96dcd59c45a1c449563d",
+        "map_helpers": "4b86cb13f2531385cef57dca358f26736ce3209f5bb427d24bb8e0a6c3f857e9",
+        "extension_directions": "6f32be4771d907e3a754dcba0f940889971102269a95a2882837926cd7d43818",
+        "FinalizeFaces": "b0f24f02b43537e726cd1131a4773ef186e110021ad419f28de85eb7a701d442",
+        "region_label_policy": "3ee3a0519feef4d1fed6ea4f378dd6ada14d81e966ec38ca581cae66e5c277f4",
+        "reference_programs": "6779b22377520ba6b7ac050b477b0ae9171d2be8ba63f51dc23ed1eaa40efbd4",
+        "vertex_semantics": "2faeee41cac61de2a7bfb261822b3fc62067585c52042d8acf9800d26de28063",
+        "line_crossing_quality": "bafd54704f52c8e43c9c47bf0d0c5e063cdf8c8ad4669d03d93d27df2cf0fd20",
+        "distance_comparison_constraints": "4319ce8b27272d4c0e1c74b4807466b3237697715fcd521c8c1fa5b2b211f4b2",
+        "extremal_vertex_clarity": "58096d6232b0984ec3794b36914444c1f6247051c99246c8e339edef6af9bb4b",
+        "cross_local_levels_Dec04": "42c9a0d3637330f49034997c579cf0909a6dda725eebaab7c89d395ffcb1e70f",
+        "question_combination_labels": "0b1192d8539a3b569eb2ef7bc020c0749bf6260b5433a0ed134484bcee27f81e",
+        "c043_partition_identifiers": "3681ff47c4fe218abaefc5265f5623f1454a42d11cf2fe500f6ca9637995d998",
+        "c008_sampling": "b8f30d632f0d674112f261011146a1f66c4d409f13a253b4850f935f7955eb8d",
+        "refresh_participant_wording_Dec03": "4a15fb1cad7483d572bbe437dd1bdc0bf3451345ae89804b493363ee416220f6",
+        "display_variable_labels": "ecca22859da6888af9a6c1662d961dd96a900ebf47bc15c477410676aaa3e443",
+        "participant_wording_Dec03": "4d4cbc9bc244928dbc861f0ebb7f5e71b1069592569154ebec29d7c8224fb8b2",
+        "review_definitions_Dec03": "a5961c802c7a8f45e732be53c3dbee326ba543d3bca453507ae0dcd1d495427e",
+        "unique_diagram_policy_Dec03": "78fbd92e74666fd712d7147c0d6b37fb645ffdced9b2e940551aec9693e3c5df",
+        "reference_label_numbering": "cba56c74376185eb8e5b25daa5beef93ce95e58e5602388bec2ef8104d4c2ebe",
+        "generate_all_simple_review_Nov26": "9ee3b0de614570e5a9225966597591eba11a0bca84dd15829f46172d3ce50d82",
+        "c036_combined_regions": "9b1d876c2bc26942ce807058445d1d2fa41cae1a901802f37c04dd4f6b936a66",
+        "centroid_cycle_quality": "6e9d1f54901c903f270f008bf4c5007ba840e7a5d41e8e63ac5e3c6f6a5829fa",
+        "c038_edge_chain": "55ed00c08d8620f8cd014e12e46cc805a19a58b2d12a9e1026d4653ab2d9a31e",
+        "c106_concise_wording": "0fa6d8afb016519a10c2f50bee1fed04dce8d3a7808dab03b586bb4f9d206a5b",
+        "c065_clockwise_numbering": "ef8b525c4a375e1c6407d1fdd2b8ac7f0cd6c3fceec473766bd4a63bddd9cd2d",
+        "c043_partition_quality": "8a2d41353ef8dc7f948a3a9cbef9faab634867ce79ceeeda4a6f25bcb0458c84",
+        "c060_sampling": "34397d07052657c838d3a832ccc885ed654ec78551f648d02ecf6a6b6ddc522e",
+        "c100_layout_sampling": "a4cef6f9d51c343e8e43f6a06efc3fbbf5f8ca1dca23badfa9b99391b1af754e",
+        "c118_reference_sampling": "cfc414937df4295f2db6f5e29a3bb63aae80efd5b81f1c14ee0f19d45e29f7d8",
+        "c102_neighbor_set_wording": "2385d1888c83d0c7424de7aa0b7ec2ab241474f378e652312ca84ae3f21e402c",
+        "c092_question_wording": "7e53c84138f8b67a89d21e8e499da35e21a78b7f31528462a597c2bd1797335f",
+        "c063_angle_wording": "e288ab61a35c862887eab30bae15b13c6af0e4db12a07e1fb685df13874bced5",
+        "c063_angle_comparison": "ed9022e99df9a1036e7728ad4bdd35770970d7ef151df15ca3b637f87aa16bf1",
+        "c065_angle_ranking": "8b84f2bca5e0fe3afae3593021673c04a7e0a20abbfe1b851fde2728acbbd36e",
+        "c067_angle_comparison": "4a9c1a58c59e60e6805d87820149b1765ef1b4bd0395139a5bd75e620f3770d6",
+        "c105_scan_sampling": "4ffbf1152d5a7ea4870d46f68b352687efd2de39355f336052ec95fedb3c0260",
+        "c034_reference_sampling": "c42d1095eda0ad6e91837ed0d3c433c0b3924ca88a718d23c4966bc2bfda442d",
+        "c028_cycle_sampling": "8d2801c2e252af3915300e52a100106b962916495372e9c3b9c2bc9d2512120c",
+        "c030_position_sampling": "1c2e05018cb7cb03075f19296a868d3afb0c06ac17a4c51d032b159fcfc1acb5",
+        "c016_horizontal_layout": "3b39b1d13360eedeff69f4823f39ae7447f5726d1a301e32e30bd7515b333794",
+        "c017_convexity_sampling": "4ac5a9085ec15bb347e9c59e1de765f53bc7d646daffffe7873170240ad99526",
+        "c021_widest_sampling": "fae0e0ce8d43b1147865ecec6d211fb29d9f3588d92952beea3aa599c279e29b",
+        "c024_widest_union": "02d249a2e36c3f374142cc90accb07cb5e69600d975f963da10582f979a7c7d2",
+        "c025_direction_sampling": "cb00206226851b2d01669472a7d976025dc399c8cc57c7a6e280a29ece2bccd5",
+        "c027_vertex_sampling": "94e7b81a53745fbc043a357f1c2aff24b198aead4521aae7a9962553a016e60d",
+        "c106_extension_quality": "e25169b450bd0637c400ed855e3b67216ff34f397e11bc23111e14dd07eb0fd9",
+        "angle_location_sampling": "d0cc3a36766ce28dcf32804a9649fd70cf5b7ff5b8983716dd46ac22b7222291",
+        "review_answer_sampling": "534df11d8ded5c17eca1c8be254be5f6366166d44f8976f42990d038aa0148fc",
+        "c042_path_sampling": "3b6a7ff385a08fd40ab4c17bc2c2bab6398f853e45859158ba818f259c5acbf8",
+        "c044_area_sampling": "c30c9bb7a8525e44cf7efbac29eb89d69594ebda7348227c48847dda3ff7e2e3",
+        "c046_area_sampling": "50c7e5b18e0e59c7e92e0efc2f21c5dd6ae14c68e3d5b95eba4d96f3c8ea21b3",
+        "c031_location_sampling": "50143f958809eafa427d3b99fb23eab67abb763512d371b6f4d9a5f09bb7e07a",
+        "c036_selection_sampling": "8f8cbffaf25d9dc7846d48a471288867fa97ab0783d8dadf31e3032afdafe1a8",
+        "c070_walk_layout_Dec04": "a885a0ba43faae78551da1479df3597a4cd3d1aa10f3b5fd8e7b938beeaa9adb",
+        "point_neighbor_diversity_Dec04": "2edb941d54e28df53f94f0a40da255a6f968d0136986f765b4d1211725360d9f",
+        "c058_centroid_order": "91e3709321827e19dc347f1bcededca2a98bb065b862cd1033bf116eace20bf6",
+        "vertex_reference_sampling": "fdfed2e268885c4a2992091d85c95d8105bd6982419cd38dafaa97d50299c998",
+        "question_description_cleanup": "8a599f1c9d70d0736491dcc066a589e6539bfa45afc9279babd737d2c70d6925",
+        "edge_declaration_readability": "55658771be113eb9d8d2e9605180ed817dc5d225234a20e2c204f916e8eb1891",
+        "centroid_readability": "d8abf3a0c7e51897a1375ab7ae839bfb68869ef15ace1100e99d809bddeabb9f",
+        "remaining_review_filters_Nov30": "e05d1847756b14f608039512576a2123e9649ead6ab9deea13d7d0db2868dd90",
+        "area_comparison_policy": "a2c6faa55088da48a805407be678c4558c8c37ecc4484f94fb9bf052b06e7e1f",
+        "boundary_target_sampling": "d4816d91f1b0b7225c92b7747a3bbee38f618c6a03c848e2fcbe8a6529808529",
+        "c081_sampling": "0547045acaae130394ff0c47dd071f70a6677d25aebf4bb95fd9026a4d8ac8e3",
+        "c079_layout_sampling": "0340b70971c82b25855315644c339550de895368384c4b55b3e61379d45ad9b9",
+        "c097_sampling": "b3aa7674d258764161000ed5adb4754ddba8d8e07bbd5552f2cae27eb4cc4d30",
+        "intersection_answer_sampling": "e43d0f47a240adf46a50e25b40aa6ae5a1937f24858ac6de0aa2b141f00f956d",
+        "rotation_direction_sampling": "6831c939b0ae36b6a730ba6757118b9c1ed5f7826272dd6f1cbaed41060fa052",
+        "c056_starting_region_wording": "d9ea1a906a5c2caef9b7671a1b031a99f3ffdeafb33298222c57974523914bb6",
+        "boundary_encounter_sequence": "40cb4d8669208c2cfcc07526331068c399c94fd1f351ed7bbcc69e516b50ff10",
+        "retired_question_types_Dec03": "8567aa7f1c9798d092db13df2a48909ad546135d4fad9622678403020595bec0",
+        "review_spec_overrides": "fff97e3d88a9c2343f5c0ae3da98a9910eb07ee8b1d6efd7b920f44fb40d49be",
+        "GraphCheck": "4af060fa8811da40cdd2cbec9ba8ecefe02c1354103dcae2657d55cc51e7ce82",
+        "Frame": "983dcf145643336f4a1aa9b07d415c9eaa85f7b0eb3bfc96955796c74f446e15",
+        "BuildRandomMap": "a852ee1db86e7b214ba7e3e22e008d2aed55fc350f768394057a003ead9f2c4d",
+        "later_question_filters": "8ddc5e24b10f196904693ca69dd6521e2fd37735725dd20391fb43fecc545d84",
+        "extension_direction_sampling": "4fb167d4de215b25b256cdc755a3a22e06f6eb7abe9b6c0f8d1eaf5636fc3197",
+        "selection_stage_filters": "1435eb1fdffab01f7e5b0733fb56ea38e7be5674e66dad4a18b9aca4e7fec5b2",
+        "validate_final_batch_Dec04": "10058426e176e0c84e1b0e3c45977680b39eedca84848cf889ac7112426b3171",
+        "validate_five_region_HK_dataset_Nov27": "5cb9142e8a89c3e22465c639b708cc9a1b5c461cc7d9b052a5c845638387ea8a",
+        "final_batch_selection_Dec04": "45b08708629903d596be8106e755fcbb354bc108b18967dc63e72d90ccb77894",
+        "batch_layout_sampling_Dec04": "bec5143a4d5fb9948384c705296b3dac422e042ffa96aaa376192534a9376d0f",
+        "native_batch_constructors_Dec04": "d0b40bc781611b373c41825a2db56dfb2b0fdc6f498e5f1fbe7e860b45a44093",
+        "constructive_C121_six_Dec04": "5e7e9d8d720fade345a06caae8d0951e76e452ceb680f05f62cf3083bab6f03e",
+        "constructive_HK_contact_examples_Nov27": "cb3a1061bdddc23e71afb31ac7fd2013fd8974a43d4b2134911ffb9c7cab5446",
+        "constructive_C100_six_Dec04": "536aa4563d5d72522c8695c74fbcea28072666f6324877480ba05d19ab67f508",
+        "constructive_C097_twelve_Dec04": "6bf5f2528845ff91e6121897faab15fd774b3b78b123058b5d543fa7a831be21",
+        "constructive_C098_interior_six_Dec03": "7ec513b2217b5144ee8c31004fcbf85c867823aebccd63a830c0119e8ec9bb3c",
+        "batch_candidate_guidance_Dec04": "903f66b94798693ddb06af5a36ae9fc141dbd92752e64065c0a37c3a63f2f00b"
+      },
+      "request": {
+        "condition_id": "C-057",
+        "property_level": 7,
+        "feature_level": 4,
+        "region_count": 16,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "\"none\""
+      },
+      "n": 16,
+      "tier": "simple",
+      "seed": 3594052273,
+      "map_index": 1440153
+    },
+    "Dec12_007230": {
+      "module": "constructive_native_coarsen_v95_Dec14",
+      "modules": {
+        "constructive_native_coarsen_v95_Dec14": "1c032148b5a9b47a47787979e6703a095fdca39d16c34c1604e029b235bd64a6",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d",
+        "certify_native_task_proposal_v95_Dec14": "08f8ed59c10678e88c57954e5b261ab98bd5d9dd9969338c3f5628a54f3f00a6",
+        "final_batch_selection_Dec04": "45b08708629903d596be8106e755fcbb354bc108b18967dc63e72d90ccb77894",
+        "intersection_answer_sampling": "e43d0f47a240adf46a50e25b40aa6ae5a1937f24858ac6de0aa2b141f00f956d",
+        "extension_direction_sampling": "4fb167d4de215b25b256cdc755a3a22e06f6eb7abe9b6c0f8d1eaf5636fc3197",
+        "rotation_direction_sampling": "6831c939b0ae36b6a730ba6757118b9c1ed5f7826272dd6f1cbaed41060fa052",
+        "c056_starting_region_wording": "d9ea1a906a5c2caef9b7671a1b031a99f3ffdeafb33298222c57974523914bb6",
+        "boundary_encounter_sequence": "40cb4d8669208c2cfcc07526331068c399c94fd1f351ed7bbcc69e516b50ff10",
+        "batch_layout_sampling_Dec04": "bec5143a4d5fb9948384c705296b3dac422e042ffa96aaa376192534a9376d0f",
+        "c038_edge_chain": "55ed00c08d8620f8cd014e12e46cc805a19a58b2d12a9e1026d4653ab2d9a31e",
+        "unique_diagram_policy_Dec03": "78fbd92e74666fd712d7147c0d6b37fb645ffdced9b2e940551aec9693e3c5df",
+        "review_answer_sampling": "534df11d8ded5c17eca1c8be254be5f6366166d44f8976f42990d038aa0148fc",
+        "c042_path_sampling": "3b6a7ff385a08fd40ab4c17bc2c2bab6398f853e45859158ba818f259c5acbf8",
+        "reference_label_numbering": "cba56c74376185eb8e5b25daa5beef93ce95e58e5602388bec2ef8104d4c2ebe",
+        "taxonomy_geometry_20261112": "a6d426906e4afb81142e7079955c4d344d8df52999ab28368bedc333d13d2492",
+        "taxonomy_identification_20261112": "7f16a5f9e05a330b70ed738adf972d7df8182e0a0b6963eebce615619d40b7af",
+        "angle_owner_wording": "6a116fff1842faf9d82a68f1595b939731e095e21704ff56ef4edaf21e40cacc",
+        "Questions": "24ce8312a5a109a5cf464fd708b3e948acc162d048df96dcd59c45a1c449563d",
+        "map_helpers": "4b86cb13f2531385cef57dca358f26736ce3209f5bb427d24bb8e0a6c3f857e9",
+        "extension_directions": "6f32be4771d907e3a754dcba0f940889971102269a95a2882837926cd7d43818",
+        "FinalizeFaces": "b0f24f02b43537e726cd1131a4773ef186e110021ad419f28de85eb7a701d442",
+        "region_label_policy": "3ee3a0519feef4d1fed6ea4f378dd6ada14d81e966ec38ca581cae66e5c277f4",
+        "reference_programs": "6779b22377520ba6b7ac050b477b0ae9171d2be8ba63f51dc23ed1eaa40efbd4",
+        "vertex_semantics": "2faeee41cac61de2a7bfb261822b3fc62067585c52042d8acf9800d26de28063",
+        "line_crossing_quality": "bafd54704f52c8e43c9c47bf0d0c5e063cdf8c8ad4669d03d93d27df2cf0fd20",
+        "distance_comparison_constraints": "4319ce8b27272d4c0e1c74b4807466b3237697715fcd521c8c1fa5b2b211f4b2",
+        "extremal_vertex_clarity": "58096d6232b0984ec3794b36914444c1f6247051c99246c8e339edef6af9bb4b"
+      },
+      "request": {
+        "condition_id": "C-039",
+        "property_level": 7,
+        "feature_level": null,
+        "region_count": 12,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "\"partial\"",
+        "_recipe_module": "constructive_native_coarsen_v95_Dec14",
+        "_source_graph": "parents/7db61e3cbc1661e2b09729dbd6bd5a04c7f486ac612e81df78350a6bcc31d1a9.json",
+        "_source_item_id": "adaptive_v6_4a731085d738c6d1e566fe6e78db",
+        "_source_inputs": {
+          "edges": [
+            [
+              17,
+              27
+            ],
+            [
+              7,
+              19
+            ],
+            [
+              21,
+              20
+            ],
+            [
+              13,
+              12
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              28,
+              21
+            ],
+            [
+              20,
+              28
+            ]
+          ]
+        },
+        "_source_evidence": {
+          "vertical_ranges": [
+            [
+              0.6328183173958687,
+              0.8090617633400041
+            ],
+            [
+              0.8803446182064727,
+              1.0
+            ],
+            [
+              0.0,
+              0.357592427810606
+            ],
+            [
+              0.0,
+              0.3329669241684902
+            ],
+            [
+              0.0,
+              0.42012206772391525
+            ],
+            [
+              0.06645813423246613,
+              0.357592427810606
+            ],
+            [
+              0.0,
+              0.06645813423246613
+            ]
+          ],
+          "reference_frame_edge_count": 1
+        },
+        "_reroute_source_signature": "3bcaa950828e0c682bb210c07deb0693d8db292744a915c356d3636269a79046",
+        "_source_context_signature": "87bedaaf6599ff00865c1beb",
+        "_source_N": 14,
+        "_simple_max_iv": 22,
+        "_complex_min_iv": 29,
+        "_exploratory_profile": false
+      },
+      "n": 12,
+      "tier": "complex",
+      "seed": 3652192293,
+      "map_index": 9580173
+    },
+    "Dec12_007387": {
+      "module": "constructive_native_coarsen_v95_Dec14",
+      "modules": {
+        "constructive_native_coarsen_v95_Dec14": "1c032148b5a9b47a47787979e6703a095fdca39d16c34c1604e029b235bd64a6",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d",
+        "certify_native_task_proposal_v95_Dec14": "08f8ed59c10678e88c57954e5b261ab98bd5d9dd9969338c3f5628a54f3f00a6",
+        "final_batch_selection_Dec04": "45b08708629903d596be8106e755fcbb354bc108b18967dc63e72d90ccb77894",
+        "intersection_answer_sampling": "e43d0f47a240adf46a50e25b40aa6ae5a1937f24858ac6de0aa2b141f00f956d",
+        "extension_direction_sampling": "4fb167d4de215b25b256cdc755a3a22e06f6eb7abe9b6c0f8d1eaf5636fc3197",
+        "rotation_direction_sampling": "6831c939b0ae36b6a730ba6757118b9c1ed5f7826272dd6f1cbaed41060fa052",
+        "c056_starting_region_wording": "d9ea1a906a5c2caef9b7671a1b031a99f3ffdeafb33298222c57974523914bb6",
+        "boundary_encounter_sequence": "40cb4d8669208c2cfcc07526331068c399c94fd1f351ed7bbcc69e516b50ff10",
+        "batch_layout_sampling_Dec04": "bec5143a4d5fb9948384c705296b3dac422e042ffa96aaa376192534a9376d0f",
+        "c038_edge_chain": "55ed00c08d8620f8cd014e12e46cc805a19a58b2d12a9e1026d4653ab2d9a31e",
+        "unique_diagram_policy_Dec03": "78fbd92e74666fd712d7147c0d6b37fb645ffdced9b2e940551aec9693e3c5df",
+        "review_answer_sampling": "534df11d8ded5c17eca1c8be254be5f6366166d44f8976f42990d038aa0148fc",
+        "c042_path_sampling": "3b6a7ff385a08fd40ab4c17bc2c2bab6398f853e45859158ba818f259c5acbf8",
+        "reference_label_numbering": "cba56c74376185eb8e5b25daa5beef93ce95e58e5602388bec2ef8104d4c2ebe",
+        "taxonomy_geometry_20261112": "a6d426906e4afb81142e7079955c4d344d8df52999ab28368bedc333d13d2492",
+        "taxonomy_identification_20261112": "7f16a5f9e05a330b70ed738adf972d7df8182e0a0b6963eebce615619d40b7af",
+        "angle_owner_wording": "6a116fff1842faf9d82a68f1595b939731e095e21704ff56ef4edaf21e40cacc",
+        "Questions": "24ce8312a5a109a5cf464fd708b3e948acc162d048df96dcd59c45a1c449563d",
+        "map_helpers": "4b86cb13f2531385cef57dca358f26736ce3209f5bb427d24bb8e0a6c3f857e9",
+        "extension_directions": "6f32be4771d907e3a754dcba0f940889971102269a95a2882837926cd7d43818",
+        "FinalizeFaces": "b0f24f02b43537e726cd1131a4773ef186e110021ad419f28de85eb7a701d442",
+        "region_label_policy": "3ee3a0519feef4d1fed6ea4f378dd6ada14d81e966ec38ca581cae66e5c277f4",
+        "reference_programs": "6779b22377520ba6b7ac050b477b0ae9171d2be8ba63f51dc23ed1eaa40efbd4",
+        "vertex_semantics": "2faeee41cac61de2a7bfb261822b3fc62067585c52042d8acf9800d26de28063",
+        "line_crossing_quality": "bafd54704f52c8e43c9c47bf0d0c5e063cdf8c8ad4669d03d93d27df2cf0fd20",
+        "distance_comparison_constraints": "4319ce8b27272d4c0e1c74b4807466b3237697715fcd521c8c1fa5b2b211f4b2",
+        "extremal_vertex_clarity": "58096d6232b0984ec3794b36914444c1f6247051c99246c8e339edef6af9bb4b"
+      },
+      "request": {
+        "condition_id": "C-043",
+        "property_level": 4,
+        "feature_level": null,
+        "region_count": 11,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": null,
+        "_recipe_module": "constructive_native_coarsen_v95_Dec14",
+        "_source_graph": "parents/c866ce95c5f2a5708f5374df718eb132ae71848a0a1c1173ed79740781ad085c.json",
+        "_source_item_id": "candidate_2790022143_0",
+        "_source_inputs": {
+          "target_region": "M",
+          "cut_edges": [
+            [
+              44,
+              43
+            ],
+            [
+              17,
+              11
+            ],
+            [
+              20,
+              43
+            ]
+          ]
+        },
+        "_source_evidence": {
+          "piece_areas": [
+            0.09238487812664808,
+            0.056210885592243076,
+            0.1517349943828206,
+            0.07966924189828825
+          ],
+          "piece_sides": [
+            [
+              "right",
+              "left",
+              "right"
+            ],
+            [
+              "right",
+              "left",
+              "left"
+            ],
+            [
+              "right",
+              "right",
+              "right"
+            ],
+            [
+              "left",
+              "left",
+              "left"
+            ]
+          ],
+          "partition_identifiers": {
+            "single_line_options": null,
+            "partitions": [
+              {
+                "polygon": [
+                  [
+                    0.3575792828698192,
+                    0.0
+                  ],
+                  [
+                    0.6006973832031037,
+                    0.0
+                  ],
+                  [
+                    0.6006973832031037,
+                    0.38
+                  ],
+                  [
+                    0.3575792828698193,
+                    0.38
+                  ]
+                ],
+                "area": 0.09238487812664808,
+                "centroid": [
+                  0.47913833303646153,
+                  0.19
+                ],
+                "boundary_lines": [
+                  "L2",
+                  "L3"
+                ]
+              },
+              {
+                "polygon": [
+                  [
+                    0.09392913017331248,
+                    0.0
+                  ],
+                  [
+                    0.3575792828698192,
+                    0.0
+                  ],
+                  [
+                    0.3575792828698193,
+                    0.38
+                  ],
+                  [
+                    0.3253826692913625,
+                    0.38
+                  ]
+                ],
+                "area": 0.056210885592243076,
+                "centroid": [
+                  0.2685279269666254,
+                  0.1404516330237013
+                ],
+                "boundary_lines": [
+                  "L1",
+                  "L3"
+                ]
+              },
+              {
+                "polygon": [
+                  [
+                    0.6006973832031037,
+                    0.0
+                  ],
+                  [
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    1.0,
+                    0.38
+                  ],
+                  [
+                    0.7747591067062908,
+                    0.38
+                  ],
+                  [
+                    0.6006973832031037,
+                    0.38
+                  ]
+                ],
+                "area": 0.1517349943828206,
+                "centroid": [
+                  0.8003486916015519,
+                  0.18999999999999997
+                ],
+                "boundary_lines": [
+                  "L2"
+                ]
+              },
+              {
+                "polygon": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.09392913017331248,
+                    0.0
+                  ],
+                  [
+                    0.3253826692913625,
+                    0.38
+                  ],
+                  [
+                    0.15688550717133692,
+                    0.38
+                  ],
+                  [
+                    0.0,
+                    0.38
+                  ]
+                ],
+                "area": 0.07966924189828825,
+                "centroid": [
+                  0.11547451026161178,
+                  0.22495900702736624
+                ],
+                "boundary_lines": [
+                  "L1"
+                ]
+              }
+            ],
+            "answer": "L2",
+            "unique_boundary_line_sets": true,
+            "largest_piece_index": 2
+          },
+          "acceptable": true,
+          "piece_fractions": [
+            0.24311810033328443,
+            0.14792338313748177,
+            0.39930261679689627,
+            0.2096558997323375
+          ],
+          "largest_runner_up_ratio": 1.6424224121918627,
+          "gap_band": "moderate",
+          "area_comparison_acceptable": true,
+          "area_comparison_ratios": [
+            1.6424224121918627
+          ],
+          "area_comparison_preferred": true
+        },
+        "_reroute_source_signature": "602ced08cf3ff0a77d9e6bd486347a91c5a31199fd9034c40f7d320e92aed753",
+        "_source_context_signature": "206504b6eb527ec9c2a2d8c8",
+        "_source_N": 13,
+        "_simple_max_iv": 19,
+        "_complex_min_iv": 27,
+        "_exploratory_profile": false
+      },
+      "n": 11,
+      "tier": "complex",
+      "seed": 3654162228,
+      "map_index": 11550108,
+      "numpy_seed": 3654162228
+    },
+    "Dec12_007510": {
+      "module": "constructive_native_junction_reroute_v119_Dec14",
+      "modules": {
+        "constructive_native_junction_reroute_v119_Dec14": "821bc4b3a1e1813fbfdc8ef1dd3a7808002e0927194ab14c555632b6dccc89d3",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d",
+        "native_collinear_cleanup_v73_Dec14": "d8c358c4cf49814f585ccf5f0ccc72db5df57f1fe3905047ee73d04593bb117e",
+        "GraphCheck": "4af060fa8811da40cdd2cbec9ba8ecefe02c1354103dcae2657d55cc51e7ce82",
+        "Frame": "983dcf145643336f4a1aa9b07d415c9eaa85f7b0eb3bfc96955796c74f446e15",
+        "FinalizeFaces": "b0f24f02b43537e726cd1131a4773ef186e110021ad419f28de85eb7a701d442",
+        "region_label_policy": "3ee3a0519feef4d1fed6ea4f378dd6ada14d81e966ec38ca581cae66e5c277f4",
+        "certify_native_task_proposal_v95_Dec14": "08f8ed59c10678e88c57954e5b261ab98bd5d9dd9969338c3f5628a54f3f00a6",
+        "physical_geometry_signature_Dec14": "0420a5b1c4d6537bd455866fc4d863f54646397ce4d7f1ab64827dcdece33fdb"
+      },
+      "request": {
+        "condition_id": "C-081",
+        "property_level": 12,
+        "feature_level": null,
+        "region_count": 9,
+        "global_tier": "complex",
+        "count": 1,
+        "_target_category": "\"v1\"",
+        "_recipe_module": "constructive_native_junction_reroute_v119_Dec14",
+        "_source_graph": "parents/a18e6e29f39b11707f93528d8028ed6ff98f499961e92c3e637ff34c761d7528.json",
+        "_source_item_id": "adaptive_v6_9bd119ce42b5da76718fe2e9c269",
+        "_source_inputs": {
+          "reference_regions": [
+            "H",
+            "F"
+          ],
+          "reference_vertex_ids": [
+            8,
+            4
+          ]
+        },
+        "_source_evidence": {
+          "incident_angle_counts": [
+            7,
+            5
+          ],
+          "reference_locations": [
+            "interior",
+            "frame"
+          ],
+          "count_gap": 2,
+          "reference_descriptions": [
+            "the bottommost vertex of A",
+            "the topmost vertex of E"
+          ],
+          "extremal_gap_preferred": true
+        },
+        "_reroute_source_signature": "cb48ac89ea1aa188df116910afad3919a88109990a71d9636990296bcca7e88b",
+        "_source_context_signature": "488620e233977fef247a8d44",
+        "_source_N": 9,
+        "_simple_max_iv": 16,
+        "_complex_min_iv": 22,
+        "_exploratory_profile": false
+      },
+      "n": 9,
+      "tier": "complex",
+      "seed": 3654652168,
+      "map_index": 12040048
+    },
+    "Dec12_007552": {
+      "module": "constructive_native_junction_reroute_v119_Dec14",
+      "modules": {
+        "constructive_native_junction_reroute_v119_Dec14": "821bc4b3a1e1813fbfdc8ef1dd3a7808002e0927194ab14c555632b6dccc89d3",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d",
+        "native_collinear_cleanup_v73_Dec14": "d8c358c4cf49814f585ccf5f0ccc72db5df57f1fe3905047ee73d04593bb117e",
+        "GraphCheck": "4af060fa8811da40cdd2cbec9ba8ecefe02c1354103dcae2657d55cc51e7ce82",
+        "Frame": "983dcf145643336f4a1aa9b07d415c9eaa85f7b0eb3bfc96955796c74f446e15",
+        "FinalizeFaces": "b0f24f02b43537e726cd1131a4773ef186e110021ad419f28de85eb7a701d442",
+        "region_label_policy": "3ee3a0519feef4d1fed6ea4f378dd6ada14d81e966ec38ca581cae66e5c277f4",
+        "certify_native_task_proposal_v95_Dec14": "08f8ed59c10678e88c57954e5b261ab98bd5d9dd9969338c3f5628a54f3f00a6",
+        "physical_geometry_signature_Dec14": "0420a5b1c4d6537bd455866fc4d863f54646397ce4d7f1ab64827dcdece33fdb"
+      },
+      "request": {
+        "condition_id": "C-081",
+        "property_level": 8,
+        "feature_level": null,
+        "region_count": 14,
+        "global_tier": "simple",
+        "count": 1,
+        "_target_category": "\"v1\"",
+        "_recipe_module": "constructive_native_junction_reroute_v119_Dec14",
+        "_source_graph": "parents/2887a5c20a6017e3079b8ee592be404cf998f76695d273b062912ba99d5c6bec.json",
+        "_source_item_id": "candidate_204612903_4",
+        "_source_inputs": {
+          "reference_regions": [
+            "B",
+            "E"
+          ],
+          "reference_vertex_ids": [
+            5,
+            13
+          ]
+        },
+        "_source_evidence": {
+          "incident_angle_counts": [
+            5,
+            3
+          ],
+          "reference_locations": [
+            "frame",
+            "frame"
+          ],
+          "count_gap": 2,
+          "reference_descriptions": [
+            "the leftmost vertex of M",
+            "the rightmost vertex of G"
+          ],
+          "extremal_gap_preferred": true
+        },
+        "_reroute_source_signature": "f4faf76c6a079945344bda3c67a223aeba92276e5d6058183f566787e0340fee",
+        "_source_context_signature": "cd0b73103b642b832193e669",
+        "_source_N": 14,
+        "_simple_max_iv": 24,
+        "_complex_min_iv": 34,
+        "_exploratory_profile": true
+      },
+      "n": 14,
+      "tier": "simple",
+      "seed": 3654712713,
+      "map_index": 12100593
+    },
+    "Dec12_007737": {
+      "module": "constructive_native_new_references_v135_Dec14",
+      "modules": {
+        "constructive_native_new_references_v135_Dec14": "8f3360d382c7c29ff93ffb1571d3c74faf9f5af7cc8c82f28f37d1bfafbc2e1d",
+        "load_native_graph_Dec04": "3acbce4bba9aee7d68e5e1b8e9d1cf48876ba7e7ebfbec4717fe562d21add149",
+        "trial_native_transactions_Dec11": "02a06cfbed483d1c41240a27d33c8491619b0036cca412e72dfbb927303d4020",
+        "constructive_native_straighten_v63_Dec14": "2577e5c74c3b65715fd728e3dd4f8ccd8748d69266a6b8a2bba985a9cafde30d",
+        "native_collinear_cleanup_v73_Dec14": "d8c358c4cf49814f585ccf5f0ccc72db5df57f1fe3905047ee73d04593bb117e",
+        "GraphCheck": "4af060fa8811da40cdd2cbec9ba8ecefe02c1354103dcae2657d55cc51e7ce82",
+        "Frame": "983dcf145643336f4a1aa9b07d415c9eaa85f7b0eb3bfc96955796c74f446e15",
+        "FinalizeFaces": "b0f24f02b43537e726cd1131a4773ef186e110021ad419f28de85eb7a701d442",
+        "region_label_policy": "3ee3a0519feef4d1fed6ea4f378dd6ada14d81e966ec38ca581cae66e5c277f4",
+        "certify_native_task_proposal_v95_Dec14": "08f8ed59c10678e88c57954e5b261ab98bd5d9dd9969338c3f5628a54f3f00a6",
+        "physical_geometry_signature_Dec14": "0420a5b1c4d6537bd455866fc4d863f54646397ce4d7f1ab64827dcdece33fdb"
+      },
+      "request": {
+        "condition_id": "C-098",
+        "property_level": 4,
+        "feature_level": null,
+        "region_count": 7,
+        "global_tier": "complex",
+        "count": 1,
+        "_source_graph": "parents/af56c9772ebfe0cdfc0db68e4f62f28f806ad30abee8abcda5ac710d4ab054e3.json",
+        "_source_inputs": {
+          "target_region": "F",
+          "start_vertex_id": 3,
+          "traversal_direction": "Clockwise"
+        },
+        "_source_evidence": {
+          "encounters": [
+            {
+              "region": "D",
+              "point": [
+                0.2010517252955425,
+                1.0
+              ],
+              "boundary_index": 1
+            },
+            {
+              "region": "A",
+              "point": [
+                0.2010517252955425,
+                1.0
+              ],
+              "boundary_index": 1
+            },
+            {
+              "region": "G",
+              "point": [
+                0.0,
+                0.416227227495941
+              ],
+              "boundary_index": 2
+            },
+            {
+              "region": "C",
+              "point": [
+                0.0,
+                0.416227227495941
+              ],
+              "boundary_index": 2
+            }
+          ],
+          "local_complexity_measure": "ordered_neighbors",
+          "ordered_neighbor_count": 4,
+          "boundary_vertex_count": 3,
+          "contact_groups": [
+            {
+              "point": [
+                0.0,
+                0.416227227495941
+              ],
+              "boundary_index": 1,
+              "regions": [
+                "C",
+                "G"
+              ],
+              "exterior_sector_order": [
+                "Outside",
+                "C",
+                "G",
+                "B"
+              ]
+            },
+            {
+              "point": [
+                0.2010517252955425,
+                1.0
+              ],
+              "boundary_index": 2,
+              "regions": [
+                "A",
+                "D"
+              ],
+              "exterior_sector_order": [
+                "B",
+                "A",
+                "D",
+                "Outside"
+              ]
+            }
+          ],
+          "traversal_direction": "Clockwise",
+          "target_location": "frame_edge",
+          "start_location": "frame"
+        },
+        "_source_item_id": "Dec12_004604",
+        "_target_category": null,
+        "_recipe_module": "constructive_native_new_references_v135_Dec14",
+        "_complex_min_iv": 8,
+        "_simple_max_iv": -4
+      },
+      "n": 7,
+      "tier": "complex",
+      "seed": 3660753258,
+      "map_index": 16141138
+    }
+  }
+}

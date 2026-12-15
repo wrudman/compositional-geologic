@@ -1,0 +1,304 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 1.0,
+      "y": 0.7065395524681304
+    },
+    {
+      "id": 5,
+      "x": 0.7071945548263383,
+      "y": 1.0
+    },
+    {
+      "id": 6,
+      "x": 0.5046217472582953,
+      "y": 1.0
+    },
+    {
+      "id": 7,
+      "x": 0.0,
+      "y": 0.6957616908707426
+    },
+    {
+      "id": 8,
+      "x": 0.0,
+      "y": 0.29599333545650863
+    },
+    {
+      "id": 9,
+      "x": 0.2973062188757467,
+      "y": 0.0
+    },
+    {
+      "id": 10,
+      "x": 0.6956452827216597,
+      "y": 0.0
+    },
+    {
+      "id": 11,
+      "x": 1.0,
+      "y": 0.27442504770123954
+    },
+    {
+      "id": 12,
+      "x": 1.0,
+      "y": 0.3992597222216596
+    },
+    {
+      "id": 13,
+      "x": 0.8594483942404577,
+      "y": 0.8474055705268286
+    },
+    {
+      "id": 14,
+      "x": 0.0,
+      "y": 0.48316152562636594
+    },
+    {
+      "id": 15,
+      "x": 0.18206948570519554,
+      "y": 0.8055320540703869
+    },
+    {
+      "id": 16,
+      "x": 0.21856802125867628,
+      "y": 0.8275371555207635
+    },
+    {
+      "id": 17,
+      "x": 0.16597199610502938,
+      "y": 1.0
+    },
+    {
+      "id": 18,
+      "x": 0.0,
+      "y": 0.8445015908374285
+    },
+    {
+      "id": 19,
+      "x": 0.19861966923107122,
+      "y": 0.8929479831128437
+    }
+  ],
+  "regions": [
+    {
+      "label": "B",
+      "vertex_ids": [
+        2,
+        5,
+        13,
+        4
+      ],
+      "corner_vertex_ids": [
+        2,
+        5,
+        4
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        0,
+        9,
+        8
+      ],
+      "corner_vertex_ids": [
+        0,
+        9,
+        8
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        1,
+        11,
+        10
+      ],
+      "corner_vertex_ids": [
+        1,
+        11,
+        10
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        4,
+        13,
+        12
+      ],
+      "corner_vertex_ids": [
+        4,
+        13,
+        12
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        5,
+        6,
+        16,
+        15,
+        14
+      ],
+      "corner_vertex_ids": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        5,
+        6,
+        15,
+        14
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        7,
+        14,
+        15
+      ],
+      "corner_vertex_ids": [
+        7,
+        14,
+        15
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        6,
+        17,
+        19,
+        16
+      ],
+      "corner_vertex_ids": [
+        6,
+        17,
+        16
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "I",
+      "vertex_ids": [
+        7,
+        15,
+        16,
+        19,
+        18
+      ],
+      "corner_vertex_ids": [
+        7,
+        16,
+        19,
+        18
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        17,
+        3,
+        18,
+        19
+      ],
+      "corner_vertex_ids": [
+        17,
+        3,
+        18,
+        19
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "native protected convex target with background proposals"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native protected convex target with background proposals"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native protected convex target with background proposals"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native protected convex target with background proposals"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native protected convex target with background proposals"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native protected convex target with background proposals"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native protected convex target with background proposals"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native protected convex target with background proposals"
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 215530891,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check"
+  }
+}

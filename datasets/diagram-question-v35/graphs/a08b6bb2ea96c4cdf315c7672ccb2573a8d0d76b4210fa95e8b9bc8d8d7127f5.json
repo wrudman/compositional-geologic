@@ -1,0 +1,417 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 1,
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": 3,
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": 4,
+      "x": 0.7,
+      "y": 1
+    },
+    {
+      "id": 5,
+      "x": 0.7,
+      "y": 0.75
+    },
+    {
+      "id": 6,
+      "x": 0.5800000000000001,
+      "y": 0.5
+    },
+    {
+      "id": 7,
+      "x": 0.7,
+      "y": 0.18000000000000005
+    },
+    {
+      "id": 8,
+      "x": 0.7,
+      "y": 0
+    },
+    {
+      "id": 9,
+      "x": 0.38,
+      "y": 1
+    },
+    {
+      "id": 10,
+      "x": 0.38,
+      "y": 0.92
+    },
+    {
+      "id": 11,
+      "x": 0.18000000000000005,
+      "y": 0.35
+    },
+    {
+      "id": 12,
+      "x": 0.38,
+      "y": 0.07999999999999996
+    },
+    {
+      "id": 13,
+      "x": 0.38,
+      "y": 0
+    },
+    {
+      "id": 14,
+      "x": 1,
+      "y": 0.75
+    },
+    {
+      "id": 15,
+      "x": 1,
+      "y": 0.18000000000000005
+    },
+    {
+      "id": 16,
+      "x": 0,
+      "y": 0.92
+    },
+    {
+      "id": 17,
+      "x": 0,
+      "y": 0.07999999999999996
+    },
+    {
+      "id": 18,
+      "x": 0.55,
+      "y": 0.88
+    },
+    {
+      "id": 19,
+      "x": 1,
+      "y": 0.6
+    },
+    {
+      "id": 20,
+      "x": 1,
+      "y": 0.4
+    },
+    {
+      "id": 21,
+      "x": 0,
+      "y": 0.44999999999999996
+    },
+    {
+      "id": 22,
+      "x": 0,
+      "y": 0.19999999999999996
+    },
+    {
+      "id": 23,
+      "x": 0.4433024403501358,
+      "y": 0.9051053081529092
+    },
+    {
+      "id": 24,
+      "x": 0.5258249541545298,
+      "y": 1.0
+    }
+  ],
+  "regions": [
+    {
+      "label": "H",
+      "vertex_ids": [
+        2,
+        4,
+        5,
+        14
+      ],
+      "corner_vertex_ids": [
+        2,
+        4,
+        5,
+        14
+      ]
+    },
+    {
+      "label": "N",
+      "vertex_ids": [
+        7,
+        8,
+        1,
+        15
+      ],
+      "corner_vertex_ids": [
+        7,
+        8,
+        1,
+        15
+      ]
+    },
+    {
+      "label": "I",
+      "vertex_ids": [
+        10,
+        9,
+        3,
+        16
+      ],
+      "corner_vertex_ids": [
+        10,
+        9,
+        3,
+        16
+      ]
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        0,
+        13,
+        12,
+        17
+      ],
+      "corner_vertex_ids": [
+        0,
+        13,
+        12,
+        17
+      ]
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        7,
+        6,
+        5,
+        18,
+        23,
+        10,
+        11,
+        12
+      ],
+      "corner_vertex_ids": [
+        7,
+        6,
+        5,
+        18,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "label": "L",
+      "vertex_ids": [
+        12,
+        13,
+        8,
+        7
+      ],
+      "corner_vertex_ids": [
+        12,
+        13,
+        8,
+        7
+      ]
+    },
+    {
+      "label": "M",
+      "vertex_ids": [
+        14,
+        5,
+        6,
+        19
+      ],
+      "corner_vertex_ids": [
+        14,
+        5,
+        6,
+        19
+      ]
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        19,
+        6,
+        20
+      ],
+      "corner_vertex_ids": [
+        19,
+        6,
+        20
+      ]
+    },
+    {
+      "label": "J",
+      "vertex_ids": [
+        6,
+        7,
+        15,
+        20
+      ],
+      "corner_vertex_ids": [
+        6,
+        7,
+        15,
+        20
+      ]
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        11,
+        10,
+        16,
+        21
+      ],
+      "corner_vertex_ids": [
+        11,
+        10,
+        16,
+        21
+      ]
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        17,
+        12,
+        11,
+        22
+      ],
+      "corner_vertex_ids": [
+        17,
+        12,
+        11,
+        22
+      ]
+    },
+    {
+      "label": "K",
+      "vertex_ids": [
+        11,
+        21,
+        22
+      ],
+      "corner_vertex_ids": [
+        11,
+        21,
+        22
+      ]
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        18,
+        5,
+        4,
+        24,
+        23
+      ],
+      "corner_vertex_ids": [
+        18,
+        5,
+        4,
+        24,
+        23
+      ]
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        9,
+        10,
+        23,
+        24
+      ],
+      "corner_vertex_ids": [
+        9,
+        10,
+        23,
+        24
+      ]
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "C100 six distinct separated contact heights",
+      "rotation": 2
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "C100 six distinct separated contact heights",
+      "rotation": 2
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C100 six distinct separated contact heights",
+      "rotation": 2
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C100 six distinct separated contact heights",
+      "rotation": 2
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C100 six distinct separated contact heights",
+      "rotation": 2
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C100 six distinct separated contact heights",
+      "rotation": 2
+    },
+    {
+      "split_type": "VVPath",
+      "sampling_policy": "C100 six distinct separated contact heights",
+      "rotation": 2
+    },
+    {
+      "split_type": "VV",
+      "sampling_policy": "C100 six distinct separated contact heights",
+      "rotation": 2
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C100 six distinct separated contact heights",
+      "rotation": 2
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C100 six distinct separated contact heights",
+      "rotation": 2
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C100 six distinct separated contact heights",
+      "rotation": 2
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C100 six distinct separated contact heights",
+      "rotation": 2
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C100 six distinct separated contact heights",
+      "rotation": 2
+    }
+  ]
+}

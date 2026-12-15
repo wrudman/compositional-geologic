@@ -1,0 +1,310 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.35,
+      "y": 0.0
+    },
+    {
+      "id": 5,
+      "x": 0.35,
+      "y": 1.0
+    },
+    {
+      "id": 6,
+      "x": 0.8386938891680031,
+      "y": 0.1
+    },
+    {
+      "id": 7,
+      "x": 0.7864814166258327,
+      "y": 0.2
+    },
+    {
+      "id": 8,
+      "x": 0.6297154351113597,
+      "y": 0.30000000000000004
+    },
+    {
+      "id": 9,
+      "x": 0.6346496823168669,
+      "y": 0.4
+    },
+    {
+      "id": 10,
+      "x": 0.5498927685781303,
+      "y": 0.5
+    },
+    {
+      "id": 11,
+      "x": 0.6346496823168668,
+      "y": 0.6
+    },
+    {
+      "id": 12,
+      "x": 0.6297154351113597,
+      "y": 0.7000000000000001
+    },
+    {
+      "id": 13,
+      "x": 0.7864814166258327,
+      "y": 0.8
+    },
+    {
+      "id": 14,
+      "x": 0.8386938891680031,
+      "y": 0.9
+    },
+    {
+      "id": 15,
+      "x": 0.0,
+      "y": 0.5423874901694913
+    },
+    {
+      "id": 16,
+      "x": 0.35,
+      "y": 0.5699927047335998
+    },
+    {
+      "id": 17,
+      "x": 0.35,
+      "y": 0.3746556408505885
+    },
+    {
+      "id": 18,
+      "x": 0.0,
+      "y": 0.4127935451724236
+    },
+    {
+      "id": 19,
+      "x": 0.35,
+      "y": 0.7482685944245783
+    },
+    {
+      "id": 20,
+      "x": 0.0,
+      "y": 0.8241958675672909
+    },
+    {
+      "id": 21,
+      "x": 0.28523265509233964,
+      "y": 0.0
+    },
+    {
+      "id": 22,
+      "x": 0.0,
+      "y": 0.28674802261434684
+    }
+  ],
+  "regions": [
+    {
+      "label": "A",
+      "vertex_ids": [
+        1,
+        2,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6
+      ],
+      "corner_vertex_ids": [
+        1,
+        2,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        2,
+        5,
+        19,
+        16,
+        17,
+        4,
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "corner_vertex_ids": [
+        2,
+        5,
+        4,
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        16,
+        15,
+        18,
+        17
+      ],
+      "corner_vertex_ids": [
+        16,
+        15,
+        18,
+        17
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        5,
+        3,
+        20,
+        19
+      ],
+      "corner_vertex_ids": [
+        5,
+        3,
+        20,
+        19
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        15,
+        16,
+        19,
+        20
+      ],
+      "corner_vertex_ids": [
+        15,
+        16,
+        19,
+        20
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        4,
+        17,
+        18,
+        22,
+        21
+      ],
+      "corner_vertex_ids": [
+        4,
+        17,
+        18,
+        22,
+        21
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        0,
+        21,
+        22
+      ],
+      "corner_vertex_ids": [
+        0,
+        21,
+        22
+      ],
+      "color_index": 2
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "two unequal boundary counts with reserved oblique background"
+    },
+    {
+      "split_type": "VVPath",
+      "sampling_policy": "two unequal boundary counts with reserved oblique background"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native front-loaded vertex budget with exact task preservation"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native front-loaded vertex budget with exact task preservation"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native front-loaded vertex budget with exact task preservation"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native front-loaded vertex budget with exact task preservation"
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3637290746,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check"
+  }
+}

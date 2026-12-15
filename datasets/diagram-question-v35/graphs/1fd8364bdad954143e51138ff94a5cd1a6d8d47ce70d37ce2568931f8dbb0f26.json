@@ -1,0 +1,182 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.4529053568915733,
+      "y": 1.0
+    },
+    {
+      "id": 5,
+      "x": 0.45604737086522007,
+      "y": 0.0
+    },
+    {
+      "id": 6,
+      "x": 1.0,
+      "y": 0.5015324408593101
+    },
+    {
+      "id": 7,
+      "x": 0.45447154892780295,
+      "y": 0.5015324408593101
+    },
+    {
+      "id": 8,
+      "x": 0.0,
+      "y": 0.39734328717465006
+    },
+    {
+      "id": 9,
+      "x": 0.4546600356370925,
+      "y": 0.4415433030418325
+    },
+    {
+      "id": 10,
+      "x": 0.0,
+      "y": 0.7083704100493654
+    },
+    {
+      "id": 11,
+      "x": 0.45379068819598684,
+      "y": 0.7182280817847604
+    }
+  ],
+  "regions": [
+    {
+      "label": "E",
+      "vertex_ids": [
+        2,
+        4,
+        11,
+        7,
+        6
+      ],
+      "corner_vertex_ids": [
+        2,
+        4,
+        7,
+        6
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        5,
+        1,
+        6,
+        7,
+        9
+      ],
+      "corner_vertex_ids": [
+        5,
+        1,
+        6,
+        7
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        0,
+        5,
+        9,
+        8
+      ],
+      "corner_vertex_ids": [
+        0,
+        5,
+        9,
+        8
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        8,
+        9,
+        7,
+        11,
+        10
+      ],
+      "corner_vertex_ids": [
+        8,
+        9,
+        11,
+        10
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        4,
+        3,
+        10,
+        11
+      ],
+      "corner_vertex_ids": [
+        4,
+        3,
+        10,
+        11
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 209530771,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32
+  }
+}

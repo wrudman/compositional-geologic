@@ -1,0 +1,264 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.22277801105434875,
+      "y": 0.0
+    },
+    {
+      "id": 5,
+      "x": 0.21834668249628642,
+      "y": 0.15864401418413968
+    },
+    {
+      "id": 6,
+      "x": 0.2879187660343931,
+      "y": 0.30128792432899554
+    },
+    {
+      "id": 7,
+      "x": 0.4156601534845419,
+      "y": 0.3954669975966699
+    },
+    {
+      "id": 8,
+      "x": 0.5724978194950016,
+      "y": 0.41974675108879783
+    },
+    {
+      "id": 9,
+      "x": 0.690416346234579,
+      "y": 0.4014919986800181
+    },
+    {
+      "id": 10,
+      "x": 0.7864588122757818,
+      "y": 0.3306833858517562
+    },
+    {
+      "id": 11,
+      "x": 0.8387666398640171,
+      "y": 0.22343644600293
+    },
+    {
+      "id": 12,
+      "x": 0.835434941883821,
+      "y": 0.1041598149199427
+    },
+    {
+      "id": 13,
+      "x": 0.7772219889456513,
+      "y": 0.0
+    },
+    {
+      "id": 14,
+      "x": 0.0,
+      "y": 0.07805903448236651
+    },
+    {
+      "id": 15,
+      "x": 0.21504911686759892,
+      "y": 0.5852382202986247
+    },
+    {
+      "id": 16,
+      "x": 0.5776087882180192,
+      "y": 1.0
+    },
+    {
+      "id": 17,
+      "x": 0.4561814135670134,
+      "y": 0.40174002008558657
+    },
+    {
+      "id": 18,
+      "x": 0.3545743825576456,
+      "y": 0.7448526288602952
+    },
+    {
+      "id": 19,
+      "x": 1.0,
+      "y": 0.3331328116727449
+    },
+    {
+      "id": 20,
+      "x": 0.7324947392506851,
+      "y": 0.37046913179283647
+    }
+  ],
+  "regions": [
+    {
+      "label": "A",
+      "vertex_ids": [
+        13,
+        12,
+        11,
+        10,
+        20,
+        9,
+        8,
+        17,
+        7,
+        6,
+        5,
+        4
+      ],
+      "corner_vertex_ids": [
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        3,
+        14,
+        15,
+        18,
+        16
+      ],
+      "corner_vertex_ids": [
+        3,
+        14,
+        15,
+        16
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        15,
+        14,
+        0,
+        4,
+        5,
+        6,
+        7,
+        17,
+        18
+      ],
+      "corner_vertex_ids": [
+        15,
+        14,
+        0,
+        4,
+        5,
+        6,
+        7,
+        17,
+        18
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        2,
+        16,
+        18,
+        17,
+        8,
+        9,
+        20,
+        19
+      ],
+      "corner_vertex_ids": [
+        2,
+        16,
+        18,
+        17,
+        8,
+        9,
+        20,
+        19
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        10,
+        11,
+        12,
+        13,
+        1,
+        19,
+        20
+      ],
+      "corner_vertex_ids": [
+        10,
+        11,
+        12,
+        13,
+        1,
+        19,
+        20
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "SameEdgePath",
+      "sampling_policy": "convex cap with unique widest turn and requested opening direction"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native front-loaded vertex budget with exact task preservation"
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "native front-loaded vertex budget with exact task preservation"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native front-loaded vertex budget with exact task preservation"
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3639470486,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check"
+  }
+}

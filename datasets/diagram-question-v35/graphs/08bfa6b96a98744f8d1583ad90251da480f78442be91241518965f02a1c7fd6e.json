@@ -1,0 +1,264 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 1,
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": 3,
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": 4,
+      "x": 0.68,
+      "y": 0
+    },
+    {
+      "id": 5,
+      "x": 0.68,
+      "y": 1
+    },
+    {
+      "id": 6,
+      "x": 0,
+      "y": 0.68
+    },
+    {
+      "id": 7,
+      "x": 0.68,
+      "y": 0.68
+    },
+    {
+      "id": 8,
+      "x": 0.0,
+      "y": 0.523222281672973
+    },
+    {
+      "id": 9,
+      "x": 0.33734803122648316,
+      "y": 0.0
+    },
+    {
+      "id": 10,
+      "x": 0.5428773457081345,
+      "y": 0.0
+    },
+    {
+      "id": 11,
+      "x": 0.68,
+      "y": 0.322265014070699
+    },
+    {
+      "id": 12,
+      "x": 0.68,
+      "y": 0.43995039313170625
+    },
+    {
+      "id": 13,
+      "x": 0.2869391558626885,
+      "y": 0.68
+    },
+    {
+      "id": 14,
+      "x": 0.68,
+      "y": 0.9027678232544074
+    },
+    {
+      "id": 15,
+      "x": 1.0,
+      "y": 0.2327904916105521
+    },
+    {
+      "id": 16,
+      "x": 0.6799999999999999,
+      "y": 0.261410573562882
+    },
+    {
+      "id": 17,
+      "x": 0.889898466008281,
+      "y": 0.4633077789657618
+    }
+  ],
+  "regions": [
+    {
+      "label": "D",
+      "vertex_ids": [
+        5,
+        3,
+        6,
+        13,
+        7,
+        14
+      ],
+      "corner_vertex_ids": [
+        5,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        0,
+        9,
+        8
+      ],
+      "corner_vertex_ids": [
+        0,
+        9,
+        8
+      ]
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        4,
+        16,
+        11,
+        10
+      ],
+      "corner_vertex_ids": [
+        4,
+        11,
+        10
+      ]
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        7,
+        13,
+        12
+      ],
+      "corner_vertex_ids": [
+        7,
+        13,
+        12
+      ]
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "corner_vertex_ids": [
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        2,
+        5,
+        14,
+        17,
+        15
+      ],
+      "corner_vertex_ids": [
+        2,
+        5,
+        14,
+        15
+      ]
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        4,
+        1,
+        15,
+        17,
+        16
+      ],
+      "corner_vertex_ids": [
+        4,
+        1,
+        15,
+        17,
+        16
+      ]
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        14,
+        7,
+        12,
+        11,
+        16,
+        17
+      ],
+      "corner_vertex_ids": [
+        14,
+        16,
+        17
+      ]
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "C107 native seven-sided target, protected from background splits",
+      "rotation": 0
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C107 native seven-sided target, protected from background splits",
+      "rotation": 0
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C107 native seven-sided target, protected from background splits",
+      "rotation": 0
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C107 native seven-sided target, protected from background splits",
+      "rotation": 0
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C107 native seven-sided target, protected from background splits",
+      "rotation": 0
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C107 native seven-sided target, protected from background splits",
+      "rotation": 0
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C107 native seven-sided target, protected from background splits",
+      "rotation": 0
+    }
+  ]
+}

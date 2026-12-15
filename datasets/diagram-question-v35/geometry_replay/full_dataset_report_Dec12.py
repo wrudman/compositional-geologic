@@ -1,0 +1,7 @@
+import html,json
+
+def render(out,report):
+ e=html.escape;parts=['<!doctype html><html lang="en"><meta charset="utf-8"><title>Full dataset generation report</title><style>body{font:15px system-ui;margin:25px;color:#20384a}td,th{padding:7px;border:1px solid #ccd}table{border-collapse:collapse}pre{white-space:pre-wrap}</style><h1>Full dataset generation report</h1>']
+ parts.append(f'<p>{report["accepted_items"]} / {report["requested_items"]} accepted examples; {report["complete_pairs"]} complete pairs. Release ready: {report["release_ready"]}.</p><p>Only final selected items count toward answer quotas. Quotas span N within each type/local/structure group. Missing cells and unavailable categories are not filled by relaxing task filters.</p><h2>Actual distributions</h2><table><tr><th>Type/local/structure</th><th>Accepted/requested</th><th>Answer targets</th><th>Answer counts</th><th>Macro layouts</th></tr>')
+ for r in report['distributions']:parts.append('<tr><td>'+e(str(r['group']))+'</td><td>'+str(r['accepted'])+'/'+str(r['requested'])+'</td><td>'+e(str(r['answer_targets']))+'</td><td>'+e(str(r['answer_counts']))+'</td><td>'+e(str(r['macro_layouts']))+'</td></tr>')
+ parts.append('</table><details><summary>Missing settings</summary><pre>'+e(json.dumps(report['missing'],indent=2))+'</pre></details><details><summary>Validation / diversity</summary><pre>'+e(json.dumps({k:report[k] for k in ['validation','layout_warnings','solver']},indent=2))+'</pre></details></html>');(out/'batch_report.html').write_text(''.join(parts))

@@ -1,0 +1,402 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.4564560666243953,
+      "y": 1.0
+    },
+    {
+      "id": 5,
+      "x": 0.4390015440144813,
+      "y": 0.0
+    },
+    {
+      "id": 6,
+      "x": 1.0,
+      "y": 0.4855539728131184
+    },
+    {
+      "id": 7,
+      "x": 0.44747665681128146,
+      "y": 0.4855539728131184
+    },
+    {
+      "id": 8,
+      "x": 0.0,
+      "y": 0.4509175634527173
+    },
+    {
+      "id": 9,
+      "x": 0.4459120683355049,
+      "y": 0.39591597406957674
+    },
+    {
+      "id": 10,
+      "x": 0.0,
+      "y": 0.6967510032528372
+    },
+    {
+      "id": 11,
+      "x": 0.45173851837212453,
+      "y": 0.7297234443071344
+    },
+    {
+      "id": 12,
+      "x": 0.25820846899304856,
+      "y": 0.4190685124956135
+    },
+    {
+      "id": 13,
+      "x": 0.21958247248014617,
+      "y": 0.7127783505698183
+    },
+    {
+      "id": 14,
+      "x": 0.0,
+      "y": 0.22213585963900204
+    },
+    {
+      "id": 15,
+      "x": 0.4422549965616401,
+      "y": 0.18639596280397935
+    },
+    {
+      "id": 16,
+      "x": 0.21437476605735709,
+      "y": 0.2048116189125229
+    },
+    {
+      "id": 17,
+      "x": 0.19618818342447406,
+      "y": 0.42671848324657613
+    },
+    {
+      "id": 18,
+      "x": 0.0,
+      "y": 0.5354646882835684
+    },
+    {
+      "id": 19,
+      "x": 0.23884301132852725,
+      "y": 0.5663223298302547
+    },
+    {
+      "id": 20,
+      "x": 0.24503678864853015,
+      "y": 0.5192252061840578
+    },
+    {
+      "id": 21,
+      "x": 0.4491230243578542,
+      "y": 0.5798772369531302
+    },
+    {
+      "id": 22,
+      "x": 0.0,
+      "y": 0.32729803503152444
+    },
+    {
+      "id": 23,
+      "x": 0.20316076119620724,
+      "y": 0.3416413194448932
+    },
+    {
+      "id": 24,
+      "x": 0.17126611000800396,
+      "y": 0.7092517342889847
+    },
+    {
+      "id": 25,
+      "x": 0.24290491772749764,
+      "y": 1.0
+    }
+  ],
+  "regions": [
+    {
+      "label": "A",
+      "vertex_ids": [
+        2,
+        4,
+        11,
+        21,
+        7,
+        6
+      ],
+      "corner_vertex_ids": [
+        2,
+        4,
+        7,
+        6
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        5,
+        1,
+        6,
+        7,
+        9,
+        15
+      ],
+      "corner_vertex_ids": [
+        5,
+        1,
+        6,
+        7
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        0,
+        5,
+        15,
+        16,
+        14
+      ],
+      "corner_vertex_ids": [
+        0,
+        5,
+        15,
+        14
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        15,
+        9,
+        12,
+        17,
+        23,
+        16
+      ],
+      "corner_vertex_ids": [
+        15,
+        9,
+        17,
+        16
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        8,
+        17,
+        12,
+        20,
+        19,
+        18
+      ],
+      "corner_vertex_ids": [
+        8,
+        12,
+        19,
+        18
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        13,
+        24,
+        10,
+        18,
+        19
+      ],
+      "corner_vertex_ids": [
+        13,
+        10,
+        18,
+        19
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        12,
+        9,
+        7,
+        21,
+        20
+      ],
+      "corner_vertex_ids": [
+        12,
+        9,
+        21,
+        20
+      ],
+      "color_index": 4
+    },
+    {
+      "label": "J",
+      "vertex_ids": [
+        11,
+        13,
+        19,
+        20,
+        21
+      ],
+      "corner_vertex_ids": [
+        11,
+        13,
+        20,
+        21
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        14,
+        16,
+        23,
+        22
+      ],
+      "corner_vertex_ids": [
+        14,
+        16,
+        23,
+        22
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "K",
+      "vertex_ids": [
+        17,
+        8,
+        22,
+        23
+      ],
+      "corner_vertex_ids": [
+        17,
+        8,
+        22,
+        23
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "I",
+      "vertex_ids": [
+        13,
+        11,
+        4,
+        25,
+        24
+      ],
+      "corner_vertex_ids": [
+        11,
+        4,
+        25,
+        24
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "L",
+      "vertex_ids": [
+        3,
+        10,
+        24,
+        25
+      ],
+      "corner_vertex_ids": [
+        3,
+        10,
+        24,
+        25
+      ],
+      "color_index": 3
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C059 controlled union boundary with native constituent and background splits"
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 221530851,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.0,
+      "y": 0.31030592492800646
+    },
+    {
+      "id": 6,
+      "x": 0.5115235807345814,
+      "y": 0.4336775200982458
+    },
+    {
+      "id": 8,
+      "x": 1.0,
+      "y": 0.11211492752158682
+    },
+    {
+      "id": 9,
+      "x": 0.34167885170199075,
+      "y": 0.3927135920581808
+    },
+    {
+      "id": 10,
+      "x": 0.05941374622730964,
+      "y": 0.32463560379946077
+    },
+    {
+      "id": 11,
+      "x": 0.157577124471363,
+      "y": 0.5439822097293474
+    },
+    {
+      "id": 12,
+      "x": 0.3757514580917476,
+      "y": 0.6251171958064201
+    },
+    {
+      "id": 13,
+      "x": 0.47391483633580095,
+      "y": 0.8444638017363066
+    },
+    {
+      "id": 14,
+      "x": 0.42866848959019405,
+      "y": 0.9260573684568527
+    },
+    {
+      "id": 15,
+      "x": 0.3427856199302708,
+      "y": 1.0
+    },
+    {
+      "id": 16,
+      "x": 0.5049420504647948,
+      "y": 0.5055651193849064
+    },
+    {
+      "id": 17,
+      "x": 0.5271841238917903,
+      "y": 0.5697358710830661
+    },
+    {
+      "id": 18,
+      "x": 0.4657760420583481,
+      "y": 0.626248194423874
+    },
+    {
+      "id": 19,
+      "x": 0.48801811548534363,
+      "y": 0.6904189461220338
+    },
+    {
+      "id": 20,
+      "x": 0.7317590186296272,
+      "y": 0.5952761681231067
+    },
+    {
+      "id": 21,
+      "x": 1.0,
+      "y": 0.6468954190063281
+    }
+  ],
+  "regions": [
+    {
+      "label": "C",
+      "vertex_ids": [
+        4,
+        0,
+        1,
+        8,
+        9,
+        10
+      ],
+      "corner_vertex_ids": [
+        4,
+        0,
+        1,
+        8,
+        9
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        3,
+        4,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "corner_vertex_ids": [
+        3,
+        4,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        13,
+        12,
+        11,
+        10,
+        9,
+        6,
+        16,
+        17,
+        18,
+        19
+      ],
+      "corner_vertex_ids": [
+        13,
+        12,
+        11,
+        10,
+        6,
+        16,
+        17,
+        18,
+        19
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        2,
+        15,
+        14,
+        13,
+        19,
+        18,
+        17,
+        16,
+        6,
+        20,
+        21
+      ],
+      "corner_vertex_ids": [
+        2,
+        15,
+        14,
+        13,
+        19,
+        18,
+        17,
+        16,
+        6,
+        20,
+        21
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        6,
+        9,
+        8,
+        21,
+        20
+      ],
+      "corner_vertex_ids": [
+        6,
+        9,
+        8,
+        21,
+        20
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "independent oblique native cuts; in-place transaction rollback"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "independent oblique native cuts; in-place transaction rollback"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "independent oblique native cuts; in-place transaction rollback"
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "independent oblique native cuts; in-place transaction rollback"
+    },
+    {
+      "split_type": "source_native_graph",
+      "source_graph": "/Users/xiaohui/Desktop/Research/compositional-geologic-main/data/outputs/full_dataset_Dec12/graphs/0df5130591649bf3a557e893.json",
+      "source_item": "candidate_208612435_4"
+    },
+    {
+      "split_type": "native_union_then_resplit",
+      "sampling_policy": "fixed-N native local retessellation",
+      "old_IV": 6,
+      "new_IV": 7,
+      "new_path_bends": 1,
+      "source_endpoints": [
+        [
+          0.4596750201911829,
+          1.0
+        ],
+        [
+          0.47391483633580095,
+          0.8444638017363066
+        ]
+      ],
+      "new_endpoints": [
+        [
+          0.3427856199302708,
+          1.0
+        ],
+        [
+          0.47391483633580095,
+          0.8444638017363066
+        ]
+      ]
+    },
+    {
+      "split_type": "native_union_then_resplit",
+      "sampling_policy": "fixed-N native local retessellation",
+      "old_IV": 7,
+      "new_IV": 11,
+      "new_path_bends": 4,
+      "source_endpoints": [
+        [
+          0.5115235807345814,
+          0.4336775200982458
+        ],
+        [
+          0.47391483633580095,
+          0.8444638017363066
+        ]
+      ],
+      "new_endpoints": [
+        [
+          0.5115235807345814,
+          0.4336775200982458
+        ],
+        [
+          0.47391483633580095,
+          0.8444638017363066
+        ]
+      ]
+    },
+    {
+      "split_type": "native_union_then_resplit",
+      "sampling_policy": "fixed-N native local retessellation",
+      "old_IV": 11,
+      "new_IV": 12,
+      "new_path_bends": 1,
+      "source_endpoints": [
+        [
+          1.0,
+          0.5514904955260416
+        ],
+        [
+          0.5115235807345814,
+          0.4336775200982458
+        ]
+      ],
+      "new_endpoints": [
+        [
+          1.0,
+          0.6468954190063281
+        ],
+        [
+          0.5115235807345814,
+          0.4336775200982458
+        ]
+      ]
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3652270926,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check"
+  }
+}

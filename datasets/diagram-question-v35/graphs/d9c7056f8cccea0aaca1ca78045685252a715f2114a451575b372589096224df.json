@@ -1,0 +1,250 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 1,
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": 3,
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": 4,
+      "x": 0.39608930491298344,
+      "y": 1.0
+    },
+    {
+      "id": 5,
+      "x": 0.0,
+      "y": 0.8503424236866637
+    },
+    {
+      "id": 6,
+      "x": 1.0,
+      "y": 0.6764689804762969
+    },
+    {
+      "id": 7,
+      "x": 1.0,
+      "y": 0.34711480564336716
+    },
+    {
+      "id": 8,
+      "x": 0.487359949950232,
+      "y": 0.0
+    },
+    {
+      "id": 9,
+      "x": 0.6029895287506162,
+      "y": 0.4235210850101775
+    },
+    {
+      "id": 10,
+      "x": 0.7678060208703801,
+      "y": 0.0
+    },
+    {
+      "id": 11,
+      "x": 0.7769131293425404,
+      "y": 0.3718879284709149
+    },
+    {
+      "id": 12,
+      "x": 0.5625148732874208,
+      "y": 0.27527294491465476
+    },
+    {
+      "id": 13,
+      "x": 0.6469123484566446,
+      "y": 0.17821513581240325
+    }
+  ],
+  "regions": [
+    {
+      "label": "G",
+      "vertex_ids": [
+        3,
+        5,
+        4
+      ],
+      "corner_vertex_ids": [
+        3,
+        5,
+        4
+      ]
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        2,
+        4,
+        6
+      ],
+      "corner_vertex_ids": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        6,
+        4,
+        7
+      ],
+      "corner_vertex_ids": [
+        6,
+        4,
+        7
+      ]
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        5,
+        0,
+        8
+      ],
+      "corner_vertex_ids": [
+        5,
+        0,
+        8
+      ]
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        4,
+        5,
+        8,
+        12,
+        9
+      ],
+      "corner_vertex_ids": [
+        4,
+        5,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        1,
+        7,
+        4,
+        9,
+        12,
+        11,
+        10
+      ],
+      "corner_vertex_ids": [
+        1,
+        7,
+        4,
+        9,
+        12,
+        11,
+        10
+      ]
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        12,
+        8,
+        10,
+        11,
+        13
+      ],
+      "corner_vertex_ids": [
+        12,
+        8,
+        10,
+        11,
+        13
+      ]
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        11,
+        12,
+        13
+      ],
+      "corner_vertex_ids": [
+        11,
+        12,
+        13
+      ]
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "three_bends",
+      "phase": "straight background"
+    },
+    {
+      "split_type": "VE",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "three_bends",
+      "phase": "straight background"
+    },
+    {
+      "split_type": "VE",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "three_bends",
+      "phase": "straight background"
+    },
+    {
+      "split_type": "VE",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "three_bends",
+      "phase": "straight background"
+    },
+    {
+      "split_type": "VVPath",
+      "is_path_split": true,
+      "internal_bend_count": 1,
+      "sampling_policy": "three_bends",
+      "phase": "local path"
+    },
+    {
+      "split_type": "EEPath",
+      "is_path_split": true,
+      "internal_bend_count": 1,
+      "sampling_policy": "three_bends",
+      "phase": "local path"
+    },
+    {
+      "split_type": "VVPath",
+      "is_path_split": true,
+      "internal_bend_count": 1,
+      "sampling_policy": "three_bends",
+      "phase": "local path"
+    }
+  ]
+}

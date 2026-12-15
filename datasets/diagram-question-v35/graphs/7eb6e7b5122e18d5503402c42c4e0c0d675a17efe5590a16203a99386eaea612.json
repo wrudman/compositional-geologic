@@ -1,0 +1,272 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.75,
+      "y": 1.0
+    },
+    {
+      "id": 5,
+      "x": 0.75,
+      "y": 0.0
+    },
+    {
+      "id": 6,
+      "x": 0.0,
+      "y": 0.5
+    },
+    {
+      "id": 7,
+      "x": 0.08333333333333337,
+      "y": 0.4431846855831575
+    },
+    {
+      "id": 8,
+      "x": 0.16666666666666663,
+      "y": 0.5872658525285748
+    },
+    {
+      "id": 9,
+      "x": 0.25,
+      "y": 0.42498154046707703
+    },
+    {
+      "id": 10,
+      "x": 0.33333333333333326,
+      "y": 0.556900729594221
+    },
+    {
+      "id": 11,
+      "x": 0.41666666666666674,
+      "y": 0.40551712569250387
+    },
+    {
+      "id": 12,
+      "x": 0.5,
+      "y": 0.5551958275604348
+    },
+    {
+      "id": 13,
+      "x": 0.5833333333333334,
+      "y": 0.40138639137408805
+    },
+    {
+      "id": 14,
+      "x": 0.6666666666666666,
+      "y": 0.5965582349267975
+    },
+    {
+      "id": 15,
+      "x": 0.75,
+      "y": 0.5
+    },
+    {
+      "id": 16,
+      "x": 0.75,
+      "y": 0.394139526848462
+    },
+    {
+      "id": 17,
+      "x": 0.8314245960603922,
+      "y": 0.4418594550056515
+    },
+    {
+      "id": 18,
+      "x": 0.9185754039396078,
+      "y": 0.3970479648546711
+    },
+    {
+      "id": 19,
+      "x": 1.0,
+      "y": 0.4447678930118606
+    },
+    {
+      "id": 20,
+      "x": 0.75,
+      "y": 0.7501984117865284
+    },
+    {
+      "id": 21,
+      "x": 1.0,
+      "y": 0.762265131633318
+    }
+  ],
+  "regions": [
+    {
+      "label": "E",
+      "vertex_ids": [
+        4,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        20
+      ],
+      "corner_vertex_ids": [
+        4,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        0,
+        5,
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6
+      ],
+      "corner_vertex_ids": [
+        0,
+        5,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        5,
+        1,
+        19,
+        18,
+        17,
+        16
+      ],
+      "corner_vertex_ids": [
+        5,
+        1,
+        19,
+        18,
+        17,
+        16
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        20
+      ],
+      "corner_vertex_ids": [
+        16,
+        17,
+        18,
+        19,
+        21,
+        20
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        2,
+        4,
+        20,
+        21
+      ],
+      "corner_vertex_ids": [
+        2,
+        4,
+        20,
+        21
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "controlled boundary-count targets with reserved background"
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 470540396,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32
+  }
+}

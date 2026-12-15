@@ -1,0 +1,277 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 1.0,
+      "y": 0.6126048406026403
+    },
+    {
+      "id": 5,
+      "x": 0.4117379446024336,
+      "y": 0.4934026205185919
+    },
+    {
+      "id": 6,
+      "x": 0.0,
+      "y": 0.7746900472682421
+    },
+    {
+      "id": 7,
+      "x": 0.253949735900856,
+      "y": 0.0
+    },
+    {
+      "id": 8,
+      "x": 0.6931836086270551,
+      "y": 0.0
+    },
+    {
+      "id": 9,
+      "x": 0.3340075504558321,
+      "y": 1.0
+    },
+    {
+      "id": 10,
+      "x": 0.776017564736144,
+      "y": 1.0
+    },
+    {
+      "id": 11,
+      "x": 0.0,
+      "y": 0.2590429634718351
+    },
+    {
+      "id": 12,
+      "x": 1.0,
+      "y": 0.32351150848868193
+    },
+    {
+      "id": 13,
+      "x": 0.7253638579406124,
+      "y": 0.5569540680457188
+    },
+    {
+      "id": 14,
+      "x": 0.7309084072847303,
+      "y": 0.6996311727395895
+    },
+    {
+      "id": 15,
+      "x": 0.5985565115037743,
+      "y": 0.7532079766237525
+    }
+  ],
+  "regions": [
+    {
+      "label": "G",
+      "vertex_ids": [
+        5,
+        7,
+        8
+      ],
+      "corner_vertex_ids": [
+        5,
+        7,
+        8
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        3,
+        6,
+        5,
+        9
+      ],
+      "corner_vertex_ids": [
+        3,
+        6,
+        5,
+        9
+      ],
+      "color_index": 5
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        9,
+        5,
+        15,
+        10
+      ],
+      "corner_vertex_ids": [
+        9,
+        5,
+        10
+      ],
+      "color_index": 4
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        0,
+        7,
+        5,
+        11
+      ],
+      "corner_vertex_ids": [
+        0,
+        7,
+        5,
+        11
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        5,
+        6,
+        11
+      ],
+      "corner_vertex_ids": [
+        5,
+        6,
+        11
+      ],
+      "color_index": 6
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        4,
+        13,
+        5,
+        12
+      ],
+      "corner_vertex_ids": [
+        4,
+        5,
+        12
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        5,
+        8,
+        1,
+        12
+      ],
+      "corner_vertex_ids": [
+        5,
+        8,
+        1,
+        12
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        5,
+        13,
+        14,
+        15
+      ],
+      "corner_vertex_ids": [
+        5,
+        13,
+        14,
+        15
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "I",
+      "vertex_ids": [
+        4,
+        2,
+        10,
+        15,
+        14,
+        13
+      ],
+      "corner_vertex_ids": [
+        4,
+        2,
+        10,
+        15,
+        14,
+        13
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "C098 shared-point angular fan"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C098 shared-point angular fan"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C098 shared-point angular fan"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C098 shared-point angular fan"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C098 shared-point angular fan"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C098 shared-point angular fan"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C098 shared-point angular fan"
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "C098 shared-point angular fan"
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 2373640396,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32
+  }
+}

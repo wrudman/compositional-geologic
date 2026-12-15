@@ -1,0 +1,466 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.0,
+      "y": 0.6184846204513237
+    },
+    {
+      "id": 5,
+      "x": 1.0,
+      "y": 0.6184846204513237
+    },
+    {
+      "id": 6,
+      "x": 0.23,
+      "y": 0.0
+    },
+    {
+      "id": 7,
+      "x": 0.23255636523313294,
+      "y": 0.6184846204513237
+    },
+    {
+      "id": 8,
+      "x": 0.364533018719999,
+      "y": 0.0
+    },
+    {
+      "id": 9,
+      "x": 0.37390326047776734,
+      "y": 0.6184846204513237
+    },
+    {
+      "id": 10,
+      "x": 0.507247797781534,
+      "y": 0.0
+    },
+    {
+      "id": 11,
+      "x": 0.5060820661243415,
+      "y": 0.6184846204513237
+    },
+    {
+      "id": 12,
+      "x": 0.6321012889173652,
+      "y": 0.0
+    },
+    {
+      "id": 13,
+      "x": 0.6217627496804202,
+      "y": 0.6184846204513237
+    },
+    {
+      "id": 14,
+      "x": 0.7504808710560854,
+      "y": 0.0
+    },
+    {
+      "id": 15,
+      "x": 0.7533048043361759,
+      "y": 0.6184846204513237
+    },
+    {
+      "id": 16,
+      "x": 0.8693565441958491,
+      "y": 0.0
+    },
+    {
+      "id": 17,
+      "x": 0.8673272804795853,
+      "y": 0.6184846204513237
+    },
+    {
+      "id": 18,
+      "x": 0.36584485256608656,
+      "y": 0.08658784686318532
+    },
+    {
+      "id": 19,
+      "x": 0.29310231656720626,
+      "y": 0.2361602996116096
+    },
+    {
+      "id": 20,
+      "x": 0.2953511745890706,
+      "y": 0.3845966085199273
+    },
+    {
+      "id": 21,
+      "x": 0.37259142663167977,
+      "y": 0.5318967735881384
+    },
+    {
+      "id": 22,
+      "x": 0.507084595349527,
+      "y": 0.08658784686318532
+    },
+    {
+      "id": 23,
+      "x": 0.401874950159255,
+      "y": 0.1977171728851081
+    },
+    {
+      "id": 24,
+      "x": 0.43166506517295394,
+      "y": 0.3091009490404365
+    },
+    {
+      "id": 25,
+      "x": 0.40145528676266573,
+      "y": 0.4203716362475846
+    },
+    {
+      "id": 26,
+      "x": 0.5062452685563484,
+      "y": 0.5318967735881384
+    },
+    {
+      "id": 27,
+      "x": 0.6306538934241929,
+      "y": 0.08658784686318532
+    },
+    {
+      "id": 28,
+      "x": 0.5531831201358312,
+      "y": 0.23377063691384808
+    },
+    {
+      "id": 29,
+      "x": 0.5507018707189644,
+      "y": 0.38220694582216574
+    },
+    {
+      "id": 30,
+      "x": 0.6232101451735925,
+      "y": 0.5318967735881384
+    }
+  ],
+  "regions": [
+    {
+      "label": "G",
+      "vertex_ids": [
+        2,
+        3,
+        4,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        5
+      ],
+      "corner_vertex_ids": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        4,
+        0,
+        6,
+        7
+      ],
+      "corner_vertex_ids": [
+        4,
+        0,
+        6,
+        7
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        1,
+        5,
+        17,
+        16
+      ],
+      "corner_vertex_ids": [
+        1,
+        5,
+        17,
+        16
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        15,
+        14,
+        16,
+        17
+      ],
+      "corner_vertex_ids": [
+        15,
+        14,
+        16,
+        17
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        9,
+        7,
+        6,
+        8,
+        18,
+        19,
+        20,
+        21
+      ],
+      "corner_vertex_ids": [
+        9,
+        7,
+        6,
+        8,
+        18,
+        19,
+        20,
+        21
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        11,
+        9,
+        21,
+        20,
+        19,
+        18,
+        8,
+        10,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "corner_vertex_ids": [
+        11,
+        9,
+        21,
+        20,
+        19,
+        18,
+        8,
+        10,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        13,
+        11,
+        26,
+        25,
+        24,
+        23,
+        22,
+        10,
+        12,
+        27,
+        28,
+        29,
+        30
+      ],
+      "corner_vertex_ids": [
+        13,
+        11,
+        26,
+        25,
+        24,
+        23,
+        22,
+        10,
+        12,
+        27,
+        28,
+        29,
+        30
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        30,
+        29,
+        28,
+        27,
+        12,
+        14,
+        15,
+        13
+      ],
+      "corner_vertex_ids": [
+        30,
+        29,
+        28,
+        27,
+        12,
+        14,
+        15,
+        13
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded oblique centroid-ray candidates with reserved background",
+      "core_step": 0
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded oblique centroid-ray candidates with reserved background",
+      "core_step": 1
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded oblique centroid-ray candidates with reserved background",
+      "core_step": 2
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded oblique centroid-ray candidates with reserved background",
+      "core_step": 3
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded oblique centroid-ray candidates with reserved background",
+      "core_step": 4
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded oblique centroid-ray candidates with reserved background",
+      "core_step": 5
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "graded oblique centroid-ray candidates with reserved background",
+      "core_step": 6
+    },
+    {
+      "split_type": "source_native_graph",
+      "source_graph": "/Users/xiaohui/Desktop/Research/compositional-geologic-main/data/outputs/full_dataset_Dec12/graphs/4506ffbc7c858fee85012305.json",
+      "source_item": "adaptive_v6_beb879521c6f2ee64248d678f0aa"
+    },
+    {
+      "split_type": "native_SameEdgePath_then_union",
+      "sampling_policy": "fixed-N native boundary rerouting with preserved junctions",
+      "old_edge": [
+        8,
+        9
+      ],
+      "new_bends": 4,
+      "path": [
+        [
+          0.29310231656720626,
+          0.2361602996116096
+        ],
+        [
+          0.2953511745890706,
+          0.3845966085199273
+        ]
+      ]
+    },
+    {
+      "split_type": "native_SameEdgePath_then_union",
+      "sampling_policy": "fixed-N native boundary rerouting with preserved junctions",
+      "old_edge": [
+        10,
+        11
+      ],
+      "new_bends": 5,
+      "path": [
+        [
+          0.401874950159255,
+          0.1977171728851081
+        ],
+        [
+          0.43166506517295394,
+          0.3091009490404365
+        ],
+        [
+          0.40145528676266573,
+          0.4203716362475846
+        ]
+      ]
+    },
+    {
+      "split_type": "native_SameEdgePath_then_union",
+      "sampling_policy": "fixed-N native boundary rerouting with preserved junctions",
+      "old_edge": [
+        12,
+        13
+      ],
+      "new_bends": 4,
+      "path": [
+        [
+          0.5531831201358312,
+          0.23377063691384808
+        ],
+        [
+          0.5507018707189644,
+          0.38220694582216574
+        ]
+      ]
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3642770746,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check"
+  }
+}

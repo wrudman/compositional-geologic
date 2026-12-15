@@ -1,0 +1,245 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.0,
+      "y": 0.420690997328808
+    },
+    {
+      "id": 5,
+      "x": 1.0,
+      "y": 0.4411576263590661
+    },
+    {
+      "id": 6,
+      "x": 1.0,
+      "y": 0.6578598771854137
+    },
+    {
+      "id": 7,
+      "x": 0.0,
+      "y": 0.7234328651183972
+    },
+    {
+      "id": 8,
+      "x": 1.0,
+      "y": 0.13287628086772163
+    },
+    {
+      "id": 9,
+      "x": 0.0,
+      "y": 0.19733931039894442
+    },
+    {
+      "id": 10,
+      "x": 0.5632637248371104,
+      "y": 0.68606871301768
+    },
+    {
+      "id": 11,
+      "x": 0.674453768592723,
+      "y": 1.0
+    },
+    {
+      "id": 12,
+      "x": 0.6633641930044979,
+      "y": 0.15276138284761245
+    },
+    {
+      "id": 13,
+      "x": 0.515744699831767,
+      "y": 0.43128858469616566
+    },
+    {
+      "id": 14,
+      "x": 0.0,
+      "y": 0.4865708753067811
+    },
+    {
+      "id": 15,
+      "x": 1.0,
+      "y": 0.5871666322295933
+    },
+    {
+      "id": 16,
+      "x": 0.8017638883961176,
+      "y": 0.4371176077080974
+    }
+  ],
+  "regions": [
+    {
+      "label": "A",
+      "vertex_ids": [
+        0,
+        1,
+        8,
+        12,
+        9
+      ],
+      "corner_vertex_ids": [
+        0,
+        1,
+        8,
+        12,
+        9
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        6,
+        2,
+        11,
+        10
+      ],
+      "corner_vertex_ids": [
+        6,
+        2,
+        11,
+        10
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        3,
+        7,
+        10,
+        11
+      ],
+      "corner_vertex_ids": [
+        3,
+        7,
+        10,
+        11
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        8,
+        5,
+        16,
+        13,
+        12
+      ],
+      "corner_vertex_ids": [
+        8,
+        5,
+        13,
+        12
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        4,
+        9,
+        12,
+        13
+      ],
+      "corner_vertex_ids": [
+        4,
+        9,
+        12,
+        13
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        6,
+        10,
+        7,
+        14,
+        15
+      ],
+      "corner_vertex_ids": [
+        6,
+        10,
+        7,
+        14,
+        15
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        5,
+        15,
+        16
+      ],
+      "corner_vertex_ids": [
+        5,
+        15,
+        16
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        15,
+        14,
+        4,
+        13,
+        16
+      ],
+      "corner_vertex_ids": [
+        15,
+        14,
+        4,
+        13,
+        16
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "source_native_graph",
+      "source_graph": "/Users/xiaohui/Desktop/Research/compositional-geologic-main/data/outputs/replay_spare_selection_v33_Dec14/graphs/57f19fa2f5c9ea023756b5bc9bc1d9d37271607a8d8d0d9a35c303da88ec3da3.json"
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3964914156,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32
+  }
+}

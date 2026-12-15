@@ -1,0 +1,373 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 1,
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": 3,
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": 4,
+      "x": 1.0,
+      "y": 0.7694028646928144
+    },
+    {
+      "id": 5,
+      "x": 0.0,
+      "y": 0.8063688890909366
+    },
+    {
+      "id": 6,
+      "x": 0.35526950061919493,
+      "y": 1.0
+    },
+    {
+      "id": 7,
+      "x": 0.4694979608978771,
+      "y": 0.0
+    },
+    {
+      "id": 8,
+      "x": 0.7237637273663724,
+      "y": 1.0
+    },
+    {
+      "id": 9,
+      "x": 0.6119129920609238,
+      "y": 0.20654874981747467
+    },
+    {
+      "id": 10,
+      "x": 0.6297061499607115,
+      "y": 0.7830911561878413
+    },
+    {
+      "id": 11,
+      "x": 0.5432094177317693,
+      "y": 0.3602986232726447
+    },
+    {
+      "id": 12,
+      "x": 0.5081806510333748,
+      "y": 0.7875834707461832
+    },
+    {
+      "id": 13,
+      "x": 0.0,
+      "y": 0.3782976022625301
+    },
+    {
+      "id": 14,
+      "x": 0.22658571523495516,
+      "y": 0.35116481444810504
+    },
+    {
+      "id": 15,
+      "x": 0.8261873104095412,
+      "y": 0.9144986115962486
+    }
+  ],
+  "regions": [
+    {
+      "label": "I",
+      "vertex_ids": [
+        3,
+        5,
+        6
+      ],
+      "corner_vertex_ids": [
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "label": "M",
+      "vertex_ids": [
+        4,
+        2,
+        8,
+        15
+      ],
+      "corner_vertex_ids": [
+        4,
+        2,
+        8
+      ]
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        7,
+        1,
+        9
+      ],
+      "corner_vertex_ids": [
+        7,
+        1,
+        9
+      ]
+    },
+    {
+      "label": "L",
+      "vertex_ids": [
+        1,
+        4,
+        9
+      ],
+      "corner_vertex_ids": [
+        1,
+        4,
+        9
+      ]
+    },
+    {
+      "label": "N",
+      "vertex_ids": [
+        7,
+        9,
+        4,
+        10,
+        11
+      ],
+      "corner_vertex_ids": [
+        7,
+        4,
+        10
+      ]
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        0,
+        7,
+        11
+      ],
+      "corner_vertex_ids": [
+        0,
+        7,
+        11
+      ]
+    },
+    {
+      "label": "K",
+      "vertex_ids": [
+        0,
+        11,
+        10,
+        12,
+        14
+      ],
+      "corner_vertex_ids": [
+        0,
+        11,
+        10,
+        12
+      ]
+    },
+    {
+      "label": "J",
+      "vertex_ids": [
+        12,
+        5,
+        13
+      ],
+      "corner_vertex_ids": [
+        12,
+        5,
+        13
+      ]
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        6,
+        5,
+        12
+      ],
+      "corner_vertex_ids": [
+        6,
+        5,
+        12
+      ]
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        12,
+        8,
+        6
+      ],
+      "corner_vertex_ids": [
+        12,
+        8,
+        6
+      ]
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        12,
+        13,
+        14
+      ],
+      "corner_vertex_ids": [
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        13,
+        0,
+        14
+      ],
+      "corner_vertex_ids": [
+        13,
+        0,
+        14
+      ]
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        8,
+        12,
+        10,
+        15
+      ],
+      "corner_vertex_ids": [
+        8,
+        12,
+        10,
+        15
+      ]
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        10,
+        4,
+        15
+      ],
+      "corner_vertex_ids": [
+        10,
+        4,
+        15
+      ]
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "straight",
+      "phase": "straight background"
+    },
+    {
+      "split_type": "VE",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "straight",
+      "phase": "straight background"
+    },
+    {
+      "split_type": "VE",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "straight",
+      "phase": "straight background"
+    },
+    {
+      "split_type": "VE",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "straight",
+      "phase": "straight background"
+    },
+    {
+      "split_type": "VE",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "straight",
+      "phase": "straight background"
+    },
+    {
+      "split_type": "VE",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "straight",
+      "phase": "straight background"
+    },
+    {
+      "split_type": "VE",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "straight",
+      "phase": "straight background"
+    },
+    {
+      "split_type": "VE",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "straight",
+      "phase": "straight background"
+    },
+    {
+      "split_type": "VE",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "straight",
+      "phase": "straight background"
+    },
+    {
+      "split_type": "VV",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "straight",
+      "phase": "straight background"
+    },
+    {
+      "split_type": "VV",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "straight",
+      "phase": "straight background"
+    },
+    {
+      "split_type": "VE",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "straight",
+      "phase": "straight background"
+    },
+    {
+      "split_type": "VE",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "straight",
+      "phase": "straight background"
+    }
+  ]
+}

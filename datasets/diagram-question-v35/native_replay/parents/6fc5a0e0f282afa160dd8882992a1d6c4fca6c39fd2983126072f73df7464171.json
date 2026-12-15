@@ -1,0 +1,501 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.3026265999080665,
+      "y": 0.0
+    },
+    {
+      "id": 5,
+      "x": 0.3026265999080665,
+      "y": 0.40215462095128357
+    },
+    {
+      "id": 6,
+      "x": 0.3826265999080665,
+      "y": 0.46221292141619824
+    },
+    {
+      "id": 7,
+      "x": 0.33762659990806654,
+      "y": 0.522271221881113
+    },
+    {
+      "id": 8,
+      "x": 0.3926265999080665,
+      "y": 0.5823295223460276
+    },
+    {
+      "id": 9,
+      "x": 0.2776265999080665,
+      "y": 0.6423878228109423
+    },
+    {
+      "id": 10,
+      "x": 0.2426265999080665,
+      "y": 0.6924364065317045
+    },
+    {
+      "id": 11,
+      "x": 0.3426265999080665,
+      "y": 0.7524947069966192
+    },
+    {
+      "id": 12,
+      "x": 0.3026265999080665,
+      "y": 0.8025432907173814
+    },
+    {
+      "id": 13,
+      "x": 0.3026265999080665,
+      "y": 1.0
+    },
+    {
+      "id": 14,
+      "x": 0.6983082204921451,
+      "y": 0.0
+    },
+    {
+      "id": 15,
+      "x": 0.6983082204921451,
+      "y": 0.20055220044281813
+    },
+    {
+      "id": 16,
+      "x": 0.8,
+      "y": 0.425
+    },
+    {
+      "id": 17,
+      "x": 0.6983082204921451,
+      "y": 0.6511948514002697
+    },
+    {
+      "id": 18,
+      "x": 0.6983082204921451,
+      "y": 1.0
+    },
+    {
+      "id": 19,
+      "x": 0.0,
+      "y": 0.40215462095128357
+    },
+    {
+      "id": 20,
+      "x": 0.0,
+      "y": 0.8025432907173814
+    },
+    {
+      "id": 21,
+      "x": 1.0,
+      "y": 0.20055220044281813
+    },
+    {
+      "id": 22,
+      "x": 1.0,
+      "y": 0.6511948514002697
+    },
+    {
+      "id": 23,
+      "x": 0.5,
+      "y": 0.25
+    },
+    {
+      "id": 24,
+      "x": 0.8491541102460726,
+      "y": 0.0
+    },
+    {
+      "id": 25,
+      "x": 0.15131329995403325,
+      "y": 0.0
+    },
+    {
+      "id": 26,
+      "x": 0.3026265999080665,
+      "y": 0.8771086017518346
+    },
+    {
+      "id": 27,
+      "x": 0.6983082204921451,
+      "y": 0.8313179689651757
+    },
+    {
+      "id": 28,
+      "x": 1.0,
+      "y": 0.3708989493789697
+    },
+    {
+      "id": 29,
+      "x": 0.9187616918968836,
+      "y": 0.379013437955027
+    },
+    {
+      "id": 30,
+      "x": 0.7203437370000233,
+      "y": 0.24918762816603138
+    }
+  ],
+  "regions": [
+    {
+      "label": "K",
+      "vertex_ids": [
+        19,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        20
+      ],
+      "corner_vertex_ids": [
+        19,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        20
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        12,
+        26,
+        13,
+        3,
+        20
+      ],
+      "corner_vertex_ids": [
+        12,
+        13,
+        3,
+        20
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "I",
+      "vertex_ids": [
+        2,
+        18,
+        27,
+        17,
+        22
+      ],
+      "corner_vertex_ids": [
+        2,
+        18,
+        17,
+        22
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        5,
+        4,
+        14,
+        15,
+        23
+      ],
+      "corner_vertex_ids": [
+        5,
+        4,
+        14,
+        15,
+        23
+      ],
+      "color_index": 5
+    },
+    {
+      "label": "L",
+      "vertex_ids": [
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        23,
+        15,
+        30,
+        16,
+        17
+      ],
+      "corner_vertex_ids": [
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        23,
+        15,
+        16,
+        17
+      ],
+      "color_index": 4
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        1,
+        21,
+        15,
+        24
+      ],
+      "corner_vertex_ids": [
+        1,
+        21,
+        15,
+        24
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "J",
+      "vertex_ids": [
+        15,
+        14,
+        24
+      ],
+      "corner_vertex_ids": [
+        15,
+        14,
+        24
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        4,
+        5,
+        25
+      ],
+      "corner_vertex_ids": [
+        4,
+        5,
+        25
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        5,
+        19,
+        0,
+        25
+      ],
+      "corner_vertex_ids": [
+        5,
+        19,
+        0,
+        25
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "M",
+      "vertex_ids": [
+        12,
+        17,
+        27,
+        26
+      ],
+      "corner_vertex_ids": [
+        12,
+        17,
+        27,
+        26
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        18,
+        13,
+        26,
+        27
+      ],
+      "corner_vertex_ids": [
+        18,
+        13,
+        26,
+        27
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        15,
+        21,
+        28,
+        29,
+        30
+      ],
+      "corner_vertex_ids": [
+        15,
+        21,
+        28,
+        29,
+        30
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        22,
+        17,
+        16,
+        30,
+        29,
+        28
+      ],
+      "corner_vertex_ids": [
+        22,
+        17,
+        16,
+        30,
+        29,
+        28
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EEPath",
+      "internal_bend_count": 4,
+      "is_path_split": true,
+      "sampling_policy": "directed contact construction",
+      "orientation": 0,
+      "pre_split_warp": null
+    },
+    {
+      "split_type": "EEPath",
+      "internal_bend_count": 3,
+      "is_path_split": true,
+      "sampling_policy": "directed contact construction",
+      "orientation": 0,
+      "pre_split_warp": null
+    },
+    {
+      "split_type": "VE",
+      "internal_bend_count": 0,
+      "is_path_split": false,
+      "sampling_policy": "directed contact construction",
+      "orientation": 0,
+      "pre_split_warp": null
+    },
+    {
+      "split_type": "VE",
+      "internal_bend_count": 0,
+      "is_path_split": false,
+      "sampling_policy": "directed contact construction",
+      "orientation": 0,
+      "pre_split_warp": null
+    },
+    {
+      "split_type": "VE",
+      "internal_bend_count": 0,
+      "is_path_split": false,
+      "sampling_policy": "directed contact construction",
+      "orientation": 0,
+      "pre_split_warp": null
+    },
+    {
+      "split_type": "VE",
+      "internal_bend_count": 0,
+      "is_path_split": false,
+      "sampling_policy": "directed contact construction",
+      "orientation": 0,
+      "pre_split_warp": null
+    },
+    {
+      "split_type": "VVPath",
+      "internal_bend_count": 1,
+      "is_path_split": true,
+      "sampling_policy": "directed contact construction",
+      "orientation": 0,
+      "pre_split_warp": null
+    },
+    {
+      "split_type": "VV",
+      "internal_bend_count": 0,
+      "is_path_split": false,
+      "sampling_policy": "directed contact construction",
+      "orientation": 0,
+      "pre_split_warp": null
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C098 interior target with distributed contacts"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C098 interior target with distributed contacts"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C098 interior target with distributed contacts"
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "C098 interior target with distributed contacts"
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 223530446,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32
+  }
+}

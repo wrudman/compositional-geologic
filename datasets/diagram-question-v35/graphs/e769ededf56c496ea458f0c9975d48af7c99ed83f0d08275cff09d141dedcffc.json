@@ -1,0 +1,311 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 1.0,
+      "y": 0.6383826899806453
+    },
+    {
+      "id": 5,
+      "x": 0.7889707396523142,
+      "y": 0.572892157419947
+    },
+    {
+      "id": 6,
+      "x": 0.6110292603476858,
+      "y": 0.7774016248592487
+    },
+    {
+      "id": 7,
+      "x": 0.38897073965231416,
+      "y": 0.6219110922985506
+    },
+    {
+      "id": 8,
+      "x": 0.21102926034768574,
+      "y": 0.8264205597378522
+    },
+    {
+      "id": 9,
+      "x": 0.0,
+      "y": 0.760930027177154
+    },
+    {
+      "id": 10,
+      "x": 0.5547132044760886,
+      "y": 0.39546734131588407
+    },
+    {
+      "id": 11,
+      "x": 0.23425753517622563,
+      "y": 0.4310646249179459
+    },
+    {
+      "id": 12,
+      "x": 0.0,
+      "y": 0.2536398088138829
+    },
+    {
+      "id": 13,
+      "x": 0.5950603307217872,
+      "y": 0.0
+    },
+    {
+      "id": 17,
+      "x": 0.5517978298924077,
+      "y": 0.7359264018550493
+    },
+    {
+      "id": 18,
+      "x": 0.48986668272896056,
+      "y": 0.8136465132708245
+    },
+    {
+      "id": 19,
+      "x": 0.49923540706465025,
+      "y": 0.9222798885842248
+    },
+    {
+      "id": 20,
+      "x": 0.43730425990120314,
+      "y": 1.0
+    },
+    {
+      "id": 24,
+      "x": 0.0,
+      "y": 0.17092015896754725
+    },
+    {
+      "id": 25,
+      "x": 0.33098180619259443,
+      "y": 0.42032017057861415
+    },
+    {
+      "id": 26,
+      "x": 0.49610491130975126,
+      "y": 0.5840381283410334
+    },
+    {
+      "id": 27,
+      "x": 0.7175465092563944,
+      "y": 0.6549805573681405
+    }
+  ],
+  "regions": [
+    {
+      "label": "C",
+      "vertex_ids": [
+        3,
+        9,
+        8,
+        7,
+        17,
+        18,
+        19,
+        20
+      ],
+      "corner_vertex_ids": [
+        3,
+        9,
+        8,
+        7,
+        17,
+        18,
+        19,
+        20
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        5,
+        4,
+        2,
+        20,
+        19,
+        18,
+        17,
+        6,
+        27
+      ],
+      "corner_vertex_ids": [
+        5,
+        4,
+        2,
+        20,
+        19,
+        18,
+        17,
+        6
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        6,
+        17,
+        7,
+        8,
+        9,
+        12,
+        11,
+        25,
+        26,
+        27
+      ],
+      "corner_vertex_ids": [
+        6,
+        7,
+        8,
+        9,
+        12,
+        11,
+        25,
+        26,
+        27
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        10,
+        5,
+        27,
+        26,
+        25
+      ],
+      "corner_vertex_ids": [
+        10,
+        5,
+        27,
+        26,
+        25
+      ],
+      "color_index": 4
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        4,
+        5,
+        10,
+        25,
+        11,
+        12,
+        24,
+        0,
+        13,
+        1
+      ],
+      "corner_vertex_ids": [
+        4,
+        5,
+        10,
+        11,
+        12,
+        0,
+        1
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "native adaptive vertex budget; independent cut angles and junction proposals",
+      "proposed_bends": 4,
+      "internal_vertices_before": 0,
+      "internal_vertices_after": 4.0,
+      "requested_vertex_goal": 18
+    },
+    {
+      "split_type": "VEPath",
+      "sampling_policy": "native adaptive vertex budget; independent cut angles and junction proposals",
+      "proposed_bends": 2,
+      "internal_vertices_before": 4.0,
+      "internal_vertices_after": 6.0,
+      "requested_vertex_goal": 18
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "native adaptive vertex budget; independent cut angles and junction proposals",
+      "proposed_bends": 2,
+      "internal_vertices_before": 6.0,
+      "internal_vertices_after": 9.0,
+      "requested_vertex_goal": 18
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "native adaptive vertex budget; independent cut angles and junction proposals",
+      "proposed_bends": 2,
+      "internal_vertices_before": 9.0,
+      "internal_vertices_after": 12.0,
+      "requested_vertex_goal": 18
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "native adaptive vertex budget; independent cut angles and junction proposals",
+      "proposed_bends": 2,
+      "internal_vertices_before": 12.0,
+      "internal_vertices_after": 15.0,
+      "requested_vertex_goal": 18
+    },
+    {
+      "split_type": "EEPath",
+      "sampling_policy": "native adaptive vertex budget; independent cut angles and junction proposals",
+      "proposed_bends": 1.0,
+      "internal_vertices_before": 15.0,
+      "internal_vertices_after": 18.0,
+      "requested_vertex_goal": 18
+    },
+    {
+      "split_type": "source_native_graph",
+      "source_graph": "/Users/xiaohui/Desktop/Research/compositional-geologic-main/data/outputs/full_dataset_Dec12/graphs/fb51258aa88c062ff0331280.json",
+      "source_item": "adaptive_v6_3da2c1bde79df600e1f821368d82"
+    },
+    {
+      "split_type": "native_background_unions",
+      "sampling_policy": "multi-N coarsening with protected task core",
+      "target_N": 5
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3655090481,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check"
+  }
+}

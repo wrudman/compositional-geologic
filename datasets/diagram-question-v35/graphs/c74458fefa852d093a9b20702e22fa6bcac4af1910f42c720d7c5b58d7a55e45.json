@@ -1,0 +1,180 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 1,
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": 3,
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": 4,
+      "x": 0,
+      "y": 0.5
+    },
+    {
+      "id": 5,
+      "x": 1,
+      "y": 0.5
+    },
+    {
+      "id": 6,
+      "x": 0.5,
+      "y": 1
+    },
+    {
+      "id": 7,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "id": 8,
+      "x": 1,
+      "y": 0.8
+    },
+    {
+      "id": 9,
+      "x": 0.5,
+      "y": 0
+    },
+    {
+      "id": 10,
+      "x": 0,
+      "y": 0.72
+    },
+    {
+      "id": 11,
+      "x": 0.28,
+      "y": 1
+    }
+  ],
+  "regions": [
+    {
+      "label": "E",
+      "vertex_ids": [
+        2,
+        6,
+        7,
+        8
+      ],
+      "corner_vertex_ids": [
+        2,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        7,
+        5,
+        8
+      ],
+      "corner_vertex_ids": [
+        7,
+        5,
+        8
+      ]
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        1,
+        5,
+        7,
+        9
+      ],
+      "corner_vertex_ids": [
+        1,
+        5,
+        7,
+        9
+      ]
+    },
+    {
+      "label": "F",
+      "vertex_ids": [
+        7,
+        4,
+        0,
+        9
+      ],
+      "corner_vertex_ids": [
+        7,
+        4,
+        0,
+        9
+      ]
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        4,
+        7,
+        6,
+        11,
+        10
+      ],
+      "corner_vertex_ids": [
+        4,
+        7,
+        6,
+        11,
+        10
+      ]
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        3,
+        10,
+        11
+      ],
+      "corner_vertex_ids": [
+        3,
+        10,
+        11
+      ]
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "C079 nonincident distractor"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C079 nonincident distractor"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C079 nonincident distractor"
+    },
+    {
+      "split_type": "VE",
+      "sampling_policy": "C079 nonincident distractor"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "C079 nonincident distractor"
+    }
+  ]
+}

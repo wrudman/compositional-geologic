@@ -1,0 +1,272 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 4,
+      "x": 0.0,
+      "y": 0.28309076484792284
+    },
+    {
+      "id": 5,
+      "x": 0.2750987583529066,
+      "y": 0.0
+    },
+    {
+      "id": 6,
+      "x": 0.5153407399235624,
+      "y": 0.0
+    },
+    {
+      "id": 7,
+      "x": 1.0,
+      "y": 0.29414851028649824
+    },
+    {
+      "id": 8,
+      "x": 1.0,
+      "y": 0.7261261429310393
+    },
+    {
+      "id": 9,
+      "x": 0.7136947336893604,
+      "y": 1.0
+    },
+    {
+      "id": 10,
+      "x": 0.29281765510991575,
+      "y": 1.0
+    },
+    {
+      "id": 11,
+      "x": 0.0,
+      "y": 0.696102317320324
+    },
+    {
+      "id": 12,
+      "x": 0.0,
+      "y": 0.591469364899014
+    },
+    {
+      "id": 13,
+      "x": 0.1402083822823422,
+      "y": 0.13880913153178745
+    },
+    {
+      "id": 14,
+      "x": 1.0,
+      "y": 0.5086047965151879
+    },
+    {
+      "id": 15,
+      "x": 0.8166671726223687,
+      "y": 0.18288048653876884
+    },
+    {
+      "id": 16,
+      "x": 1.0,
+      "y": 0.8641686759598401
+    },
+    {
+      "id": 17,
+      "x": 0.7655606172784664,
+      "y": 0.9503861393404265
+    }
+  ],
+  "regions": [
+    {
+      "label": "F",
+      "vertex_ids": [
+        0,
+        5,
+        13,
+        4
+      ],
+      "corner_vertex_ids": [
+        0,
+        5,
+        4
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        1,
+        7,
+        15,
+        6
+      ],
+      "corner_vertex_ids": [
+        1,
+        7,
+        6
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        3,
+        11,
+        10
+      ],
+      "corner_vertex_ids": [
+        3,
+        11,
+        10
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "H",
+      "vertex_ids": [
+        4,
+        13,
+        12
+      ],
+      "corner_vertex_ids": [
+        4,
+        13,
+        12
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        8,
+        17,
+        9,
+        10,
+        11,
+        12,
+        13,
+        5,
+        6,
+        15,
+        14
+      ],
+      "corner_vertex_ids": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        5,
+        6,
+        15,
+        14
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        7,
+        14,
+        15
+      ],
+      "corner_vertex_ids": [
+        7,
+        14,
+        15
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "G",
+      "vertex_ids": [
+        2,
+        9,
+        17,
+        16
+      ],
+      "corner_vertex_ids": [
+        2,
+        9,
+        17,
+        16
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        8,
+        16,
+        17
+      ],
+      "corner_vertex_ids": [
+        8,
+        16,
+        17
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "native convex decagon via six corner cuts"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native convex decagon via six corner cuts"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native convex decagon via six corner cuts"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native convex decagon via six corner cuts"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native convex decagon via six corner cuts"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native convex decagon via six corner cuts"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "targeted native background; independent angles"
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3983565401,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32
+  }
+}

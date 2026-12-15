@@ -1,0 +1,374 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "coordinate_system": "origin_bottom_left",
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 1,
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 1.0,
+      "y": 1.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 1.0
+    },
+    {
+      "id": 8,
+      "x": 0.0,
+      "y": 0.3972172876376511
+    },
+    {
+      "id": 9,
+      "x": 0.13,
+      "y": 0.5572172876376511
+    },
+    {
+      "id": 10,
+      "x": 0.25,
+      "y": 0.49721728763765105
+    },
+    {
+      "id": 11,
+      "x": 0.0,
+      "y": 0.29721728763765104
+    },
+    {
+      "id": 12,
+      "x": 0.18,
+      "y": 0.847217287637651
+    },
+    {
+      "id": 13,
+      "x": 0.38,
+      "y": 0.337217287637651
+    },
+    {
+      "id": 14,
+      "x": 0.46,
+      "y": 1.0
+    },
+    {
+      "id": 15,
+      "x": 0.442,
+      "y": 0.7975
+    },
+    {
+      "id": 16,
+      "x": 0.47800000000000004,
+      "y": 0.6785
+    },
+    {
+      "id": 17,
+      "x": 0.442,
+      "y": 0.5595000000000001
+    },
+    {
+      "id": 18,
+      "x": 0.47800000000000004,
+      "y": 0.4405000000000001
+    },
+    {
+      "id": 19,
+      "x": 0.442,
+      "y": 0.3215000000000001
+    },
+    {
+      "id": 20,
+      "x": 0.47800000000000004,
+      "y": 0.20250000000000012
+    },
+    {
+      "id": 21,
+      "x": 0.46,
+      "y": 0.0
+    },
+    {
+      "id": 27,
+      "x": 0.6830269253923502,
+      "y": 1.0
+    },
+    {
+      "id": 28,
+      "x": 0.681788595762014,
+      "y": 0.7309641305195288
+    },
+    {
+      "id": 29,
+      "x": 0.7608837369613302,
+      "y": 0.5027858694804714
+    },
+    {
+      "id": 30,
+      "x": 0.728534619000273,
+      "y": 0.26346413051952877
+    },
+    {
+      "id": 31,
+      "x": 0.7830184189501236,
+      "y": 0.0
+    }
+  ],
+  "regions": [
+    {
+      "label": "C",
+      "vertex_ids": [
+        11,
+        10,
+        9,
+        8
+      ],
+      "corner_vertex_ids": [
+        11,
+        10,
+        9,
+        8
+      ],
+      "color_index": 1
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        9,
+        10,
+        13,
+        12
+      ],
+      "corner_vertex_ids": [
+        9,
+        10,
+        13,
+        12
+      ],
+      "color_index": 3
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        3,
+        8,
+        9,
+        12,
+        13,
+        10,
+        11,
+        0,
+        21,
+        20,
+        19,
+        18,
+        17,
+        16,
+        15,
+        14
+      ],
+      "corner_vertex_ids": [
+        3,
+        8,
+        9,
+        12,
+        13,
+        10,
+        11,
+        0,
+        21,
+        20,
+        19,
+        18,
+        17,
+        16,
+        15,
+        14
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        1,
+        2,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "corner_vertex_ids": [
+        1,
+        2,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "color_index": 2
+    },
+    {
+      "label": "A",
+      "vertex_ids": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        31,
+        30,
+        29,
+        28,
+        27
+      ],
+      "corner_vertex_ids": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        31,
+        30,
+        29,
+        28,
+        27
+      ],
+      "color_index": 1
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EE",
+      "sampling_policy": "native concave two-neighbor extension target"
+    },
+    {
+      "split_type": "EE",
+      "sampling_policy": "native concave two-neighbor extension target"
+    },
+    {
+      "split_type": "SameEdgePath",
+      "sampling_policy": "native concave two-neighbor extension target"
+    },
+    {
+      "split_type": "VVPath",
+      "sampling_policy": "native concave two-neighbor extension target"
+    },
+    {
+      "split_type": "source_native_graph",
+      "source_graph": "/Users/xiaohui/Desktop/Research/compositional-geologic-main/data/outputs/full_dataset_Dec12/graphs/f2776ebf973948ea9d411b13.json",
+      "source_item": "candidate_668722143_0"
+    },
+    {
+      "split_type": "native_union_then_resplit",
+      "sampling_policy": "fixed-N native local retessellation",
+      "old_IV": 4,
+      "new_IV": 10,
+      "new_path_bends": 6,
+      "source_endpoints": [
+        [
+          0.46,
+          1.0
+        ],
+        [
+          0.46,
+          0.0
+        ]
+      ],
+      "new_endpoints": [
+        [
+          0.46,
+          1.0
+        ],
+        [
+          0.46,
+          0.0
+        ]
+      ]
+    },
+    {
+      "split_type": "native_union_then_resplit",
+      "sampling_policy": "fixed-N native local retessellation",
+      "old_IV": 10,
+      "new_IV": 13,
+      "new_path_bends": 3,
+      "source_endpoints": [
+        [
+          0.73,
+          1.0
+        ],
+        [
+          0.73,
+          0.0
+        ]
+      ],
+      "new_endpoints": [
+        [
+          0.682642915029833,
+          1.0
+        ],
+        [
+          0.7974596246288406,
+          0.0
+        ]
+      ]
+    },
+    {
+      "split_type": "source_native_graph",
+      "source_graph": "/Users/xiaohui/Desktop/Research/compositional-geologic-main/data/outputs/full_dataset_Dec12/graphs/59beb54a82c6a9b3b88f4e9d.json",
+      "source_item": "adaptive_v6_bb4d8ee3f3ee0f8dd5657e915961"
+    },
+    {
+      "split_type": "native_union_then_resplit",
+      "sampling_policy": "fixed-N native local retessellation",
+      "old_IV": 13,
+      "new_IV": 13,
+      "new_path_bends": 3,
+      "source_endpoints": [
+        [
+          0.682642915029833,
+          1.0
+        ],
+        [
+          0.7974596246288406,
+          0.0
+        ]
+      ],
+      "new_endpoints": [
+        [
+          0.6830269253923502,
+          1.0
+        ],
+        [
+          0.7830184189501236,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "rendering": {
+    "renderer": "DrawGraph.DrawGraph",
+    "render_seed": 3652450991,
+    "platform": "Darwin",
+    "image_size": [
+      1000,
+      1000
+    ],
+    "minimum_label_font_size": 32,
+    "label_placement": "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check"
+  }
+}
