@@ -23,6 +23,8 @@ def InitColors(alpha=153):
 
 def GetSystemFont(size):
     """ Helper to load Arial or a similar bold font on Windows/Mac """
+    if font := os.environ.get("DIAGRAM_RENDER_FONT"):
+        return ImageFont.truetype(font, size)
     system = platform.system()
     if system == "Windows":
         # Standard Windows font names
