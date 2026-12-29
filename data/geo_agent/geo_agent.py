@@ -128,7 +128,7 @@ TOOLS = [
                 "    \"all\", \"top_left\", \"top_right\", \"bottom_left\", \"bottom_right\"\n"
                 "TWO OR MORE REGIONS   -> the single point where they all meet\n"
                 "                         (set on_frame=True if it lies on the frame).\n\n"
-                "With object=\"edge\": return the unique edge of the first region that "
+                "With object=\"edge\": return one whole edge uniquely identified by the regions that "
                 "meets the supplied regions. Use the string \"Outside\" for the outside "
                 "of the frame. A returned edge can contain several collinear topology "
                 "segments but behaves as one question-level edge.\n\n"
@@ -206,14 +206,15 @@ TOOLS = [
                                        "a shared edge, e.g. ['A','B'].",
                     },
                     "kind": {
-                        "type": "string", "enum": ["edge", "vertex", "ordered"],
+                        "type": "string", "enum": ["edge", "vertex", "both", "ordered"],
                         "description": "Default \"edge\". Applies when obj is a region.",
                     },
                     "start": {
                         "type": "string",
-                        "description": "A labeled vertex name, e.g. 'v1'. Required for "
+                        "description": "Starting region for order around a vertex, or a boundary vertex for order around a region. Required for "
                                        "kind=\"ordered\".",
                     },
+                    "contact": {"type": "string", "enum": ["edge", "vertex", "both"], "description": "Contact type for an ordered region boundary walk."},
                     "go_counterclockwise": {
                         "type": "boolean",
                         "description": "Default true.",
@@ -249,6 +250,7 @@ TOOLS = [
                         "type": "string", "enum": ["segment", "full"],
                         "description": "Default \"segment\".",
                     },
+                    "edges": {"type":"array","items":{"type":"string"},"minItems":1,"uniqueItems":True,"description":"Named edges to extend in input order."},
                     "extension_direction": {"type":"string","enum":["left","right","up","down"],"description":"With edge input, extend along the edge beyond the selected endpoint to the frame. Creates the whole extended edge. Measure original and added lengths with measure(line=L1, what=extension)."},
                     "direction": {
                         "type": "string", "enum": ["up", "down", "left", "right"],
@@ -263,15 +265,9 @@ TOOLS = [
         "function": {
             "name": "intersect",
             "description": (
-                "Ask a line what it hits.\n\n"
-                "target = \"faces\"       -> regions the line passes through, in travel order\n"
-                "                          (a full/infinite line returns them unordered).\n"
-                "target = edges -> edges crossed by a ray only; excludes edges at the start and frame edges.\n"
-                "target = vertices -> distinct vertices; automatically excludes the original endpoints of an edge-derived line.\n"
-                "target = another line  -> True/False: do the two lines cross?\n\n"
-                "Examples:\n"
-                "    intersect(line, \"faces\")\n"
-                "    intersect(draw(p, q), draw(u, v))"
+                "Find the regions or vertices on a drawn path, or count proper edge crossings. "
+                "Frame edges, endpoint touches, and overlaps do not count as crossings. "
+                "For edge extensions the vertex query excludes the entire original edge."
             ),
             "parameters": {
                 "type": "object",
@@ -279,8 +275,8 @@ TOOLS = [
                     "line": {"type": "string", "description": "Line name, e.g. 'L1'."},
                     "target": {
                         "type": "string",
-                        "description": "\"faces\", \"vertices\", \"edges\" (ray crossings), or the name of a second drawn line "
-                                       "(e.g. 'L2'). Default \"faces\".",
+                        "enum": ["faces", "vertices", "edges"],
+                        "description": "Default faces.",
                     },
                 },
                 "required": ["line"],
@@ -292,16 +288,17 @@ TOOLS = [
         "function": {
             "name": "merge",
             "description": (
-                "Join two regions that share a border into one combined region. The result "
+                "Join edge-connected regions into a labeled union, or expand one existing union. The result "
                 "behaves like any region: measure its area or sides, ask for its neighbors."
             ),
             "parameters": {
                 "type": "object",
                 "properties": {
+                    "regions": {"type":"array","items":{"type":"string"},"minItems":2,"uniqueItems":True,"description":"Edge-connected regions; may include one existing union to expand."},
                     "region_a": {"type": "string"},
                     "region_b": {"type": "string"},
                 },
-                "required": ["region_a", "region_b"],
+                "anyOf": [{"required": ["regions"]}, {"required": ["region_a", "region_b"]}],
             },
         },
     },
@@ -310,7 +307,7 @@ TOOLS = [
         "function": {
             "name": "measure",
             "description": (
-                "Measure geometry or trace a region boundary.\n\n"
+                "Measure geometry or trace a region boundary. Distance uses the first point or region as reference, returning one value for two objects or a list for more. One point with regions measures to their centers. For point/edge distances either side may have multiple objects when the other has one. Area, angle and region counts of edges or angles support batches. Length measures named edges and drawn segments. For cut areas pass one region and lines. Orientation accepts ordered regions or vertices.\n\n"
                 "what:\n"
                 "    \"distance\" a drawn line -> its length\n"
                 "               (or two points -> the straight-line distance between them)\n"
@@ -343,7 +340,7 @@ TOOLS = [
                     "what": {
                         "type": "string",
                         "enum": ["distance", "angle", "area", "angle_count", "edge_count",
-                                 "frame_edge_count", "incident_edge_count", "convexity", "regions", "orientation", "extension", "partial_cycle"],
+                                 "frame_edge_count", "incident_edge_count", "convexity", "regions", "orientation", "extension", "partial_cycle", "length"],
                     },
                     "regions": {"type": "array", "items": {"type": "string"}},
                     "vertices": {
@@ -352,6 +349,11 @@ TOOLS = [
                     },
                     "direction": {"type": "string", "enum": ["clockwise", "counterclockwise", "left", "right"], "description": "For partial_cycle. Left or right specifies the first edge."},
                     "output": {"type": "string", "enum": ["directions", "vertices", "angles"], "description": "For partial_cycle. Return the Left/Right sequence, vertex count, or interior angle count."},
+                    "edges": {"type":"array","items":{"type":"string"},"description":"Named edges for length or point-to-edge distances."},
+                    "lines": {"type":"array","items":{"type":"string"},"description":"Cutting lines for area, or drawn segments for length."},
+                    "angles": {"type":"array","items":{"type":"array","items":{"type":"string"},"minItems":2,"maxItems":2},"description":"Ordered [region, vertex] pairs for angle measurement."},
+                    "edge_distance": {"type":"string","enum":["closest","midpoint"]},
+                    "region_distance": {"type":"string","enum":["closest","center_distance"]},
                     "area_sides": {"type":"string","enum":["above_below","left_right"],"description":"For area with a line: which two sides to measure. Default above_below."},
                     "edge": {"type": "string", "description": "A found edge label (e1, etc.). With what=distance, supply exactly one vertex/center in vertices to measure shortest distance to this finite edge."},
                     "line": {
@@ -389,7 +391,7 @@ TOOLS = [
                 "properties": {
                     "by": {
                         "type": "string",
-                        "enum": ["angle", "area", "edge_length", "left_right", "bottom_top", "distance"],
+                        "enum": ["angle", "area", "edge_length", "left_right", "bottom_top", "top_bottom", "distance", "edge_count", "center_left_right", "center_right_left", "center_bottom_top", "center_top_bottom"],
                     },
                     "edges": {"type": "array", "items": {"type": "string"}, "minItems": 2, "description": "Two or more edge labels for by=edge_length, ordered shortest to longest."},
                     "regions": {"type": "array", "items": {"type": "string"}},
@@ -416,6 +418,27 @@ TOOLS = [
     },
 ]
 
+# Cycle is a separate tool in the survey. Keep the existing Measure operations
+# callable so that saved agent programs can still be replayed.
+TOOLS.append({
+    "type": "function",
+    "function": {
+        "name": "cycle",
+        "description": "Check orientation through ordered points or region centers, or trace a region boundary between two vertices.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "operation": {"type": "string", "enum": ["orientation", "trace_boundary"]},
+                "vertices": {"type": "array", "items": {"type": "string"}},
+                "regions": {"type": "array", "items": {"type": "string"}},
+                "direction": {"type": "string", "enum": ["clockwise", "counterclockwise", "left", "right"]},
+                "output": {"type": "string", "enum": ["directions", "vertices", "angles"]},
+            },
+            "required": ["operation"],
+        },
+    },
+})
+
 
 # ============================================================
 # DISPATCH — model arguments -> selection + env.run()
@@ -439,6 +462,10 @@ def _line_by_name(env, name):
 def dispatch(env, name, args):
     """Execute one model-issued tool call. Returns participant-facing text."""
     env.clear_selection()
+    if name == "cycle":
+        operation = {"orientation": "orientation", "trace_boundary": "partial_cycle"}[args["operation"]]
+        args = {**args, "what": operation}
+        name = "measure"
 
     if name == "find":
         objs = args.get("objs", [])
@@ -452,14 +479,14 @@ def dispatch(env, name, args):
             if len(objs) < 2:
                 raise ValueError("Finding an edge requires two or more regions.")
             env.select_edge(env.edge_among(*objs))
-            return env.run("find edge", {})
+            return env.run("find edge", {"letters": objs})
         if objs == ["frame"]:
             env.select_frame()
             return env.run("vertex", {"which": args.get("which", "all")})
         for r in objs:
             env.select_region(r)
         if len(objs) >= 2:
-            return env.run("vertex", {"on_frame": args.get("on_frame", False)})
+            return env.run("vertex", {"on_frame": args.get("on_frame")})
         return env.run("vertex", {"which": args.get("which", "all")})
 
     if name == "neighbors":
@@ -470,6 +497,9 @@ def dispatch(env, name, args):
         obj = args.get("obj", "")
         if obj.startswith("v"):
             env.select_vertex(_vertex_by_name(env, obj))
+            if args.get("kind") == "ordered":
+                return env.run("neighbors", {"vertex_start": env.region(args["start"]),
+                                              "ccw": args.get("go_counterclockwise", True)})
             return env.run("neighbors", {})
         if obj.startswith("e"):
             env.select_edge(_edge_by_name(env, obj))
@@ -478,13 +508,17 @@ def dispatch(env, name, args):
         if args.get("kind") == "ordered" or args.get("start"):
             env.select_vertex(_vertex_by_name(env, args["start"]))
             return env.run("neighbors",
-                           {"kind": "ordered",
+                           {"kind": "ordered", "contact": args.get("contact", "edge"),
                             "ccw": args.get("go_counterclockwise", True)})
         return env.run("neighbors", {"kind": args.get("kind", "edge")})
 
     if name == "draw":
         kind = args.get("kind", "segment")
         style = "full line" if kind == "full" else "segment"
+        if args.get("edges"):
+            for label in args["edges"]:
+                env.select_edge(_edge_by_name(env, label))
+            return env.run("draw line", {"style": "full line", "extension_direction": args.get("extension_direction")})
         if args.get("direction"):
             env.select_vertex(_vertex_by_name(env, args["vertices"][0]))
             return env.run("draw line",
@@ -510,8 +544,9 @@ def dispatch(env, name, args):
         return env.run("intersect", {"line": line, "target": "faces"})
 
     if name == "merge":
-        env.select_region(args["region_a"])
-        env.select_region(args["region_b"])
+        regions = args["regions"] if "regions" in args else [args["region_a"], args["region_b"]]
+        for region in regions:
+            env.select_region(region)
         return env.run("merge", {})
 
     if name == "measure":
@@ -527,6 +562,23 @@ def dispatch(env, name, args):
             for vertex in vertices:
                 env.select_vertex(_vertex_by_name(env, vertex))
             return env.run("measure", {"what": what, "direction": args.get("direction"), "output": args["output"]})
+        if what == "area" and args.get("lines"):
+            region, = args["regions"]
+            env.select_region(region)
+            lines = dict(_line_by_name(env, name) for name in args["lines"])
+            if len(lines) == 1:
+                return env.run("measure", {"what": what, "line": next(iter(lines.items())),
+                                           "area_sides": args.get("area_sides", "above_below")})
+            return env.run("measure", {"what": what, "lines": lines})
+        if what == "length":
+            for label in args.get("edges", []):
+                env.select_edge(_edge_by_name(env, label))
+            return env.run("measure", {"what": what, "lines": dict(_line_by_name(env, label)
+                            for label in args.get("lines", []))})
+        if what == "angle" and args.get("angles"):
+            for region, vertex in args["angles"]:
+                env.select_angle(_vertex_by_name(env, vertex), env.region(region))
+            return env.run("measure", {"what": what})
         if what == "area" and args.get("line"):
             if len(args.get("regions",[]))!=1 or args.get("vertices") or args.get("edge") or args.get("edges"):
                 raise ValueError("Area by line requires one region and one full line.")
@@ -536,19 +588,22 @@ def dispatch(env, name, args):
             return env.run("measure",{"what":what,"line":_line_by_name(env,args["line"])})
         if what == "parallel":
             raise ValueError("Parallel measurement is temporarily disabled.")
-        if what == "distance" and args.get("edge"):
-            if len(args.get("vertices", [])) != 1 or args.get("regions") or args.get("line"):
-                raise ValueError("Point-to-edge distance requires one point and one edge.")
-            env.select_vertex(_vertex_by_name(env, args["vertices"][0]))
-            env.select_edge(_edge_by_name(env, args["edge"]))
-            return env.run("measure", {"what": what})
+        if what == "distance" and (args.get("edge") or args.get("edges")):
+            edges = args.get("edges") or [args["edge"]]
+            vertices = args.get("vertices", [])
+            if (not vertices or min(len(vertices), len(edges)) != 1 or args.get("regions") or args.get("line")
+                    or len(set(vertices)) != len(vertices) or len(set(edges)) != len(edges)):
+                raise ValueError("Choose one point and one or more edges, or one edge and one or more points.")
+            for label in vertices:
+                env.select_vertex(_vertex_by_name(env, label))
+            for label in edges:
+                env.select_edge(_edge_by_name(env, label))
+            return env.run("measure", {"what": what, "edge_distance": args.get("edge_distance", "closest")})
         if what == "convexity":
             if len(args.get("regions", [])) != 1 or args.get("vertices") or args.get("line"):
                 raise ValueError("Convexity requires exactly one region or union.")
             env.select_region(args["regions"][0])
             return env.run("measure", {"what": what})
-        if what == "angle_count" and (len(args.get("regions", [])) != 1 or args.get("vertices") or args.get("edge") or args.get("line")):
-            raise ValueError("Angle count requires exactly one region.")
         if what == "incident_edge_count":
             if len(args.get("vertices", [])) != 1 or args.get("regions") or args.get("line"):
                 raise ValueError("Incident edge count requires exactly one diagram vertex.")
@@ -567,7 +622,7 @@ def dispatch(env, name, args):
                 env.select_region(r)
             for vname in args.get("vertices", []):
                 env.select_vertex(_vertex_by_name(env, vname))
-        return env.run("measure", {"what": what})
+        return env.run("measure", {"what": what, "region_distance": args.get("region_distance", "closest")})
 
     if name == "sort":
         by = args["by"]
@@ -585,7 +640,7 @@ def dispatch(env, name, args):
             for label in args["edges"]:
                 env.select_edge(_edge_by_name(env, label))
             return env.run("sort", {"by": by})
-        if by == "area":
+        if by in ("area", "edge_count", "center_left_right", "center_right_left", "center_bottom_top", "center_top_bottom"):
             for r in args["regions"]:
                 env.select_region(r)
             return env.run("sort", {"by": by})

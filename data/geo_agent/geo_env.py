@@ -39,6 +39,7 @@ import BuildRandomMap
 import DrawGraph
 import map_helpers
 import tools_human as T
+import survey_union_helpers as union_helpers
 from sel_types import AngleSel, EdgeSel
 
 # The "high" complexity generator rejects far more candidate splits, and
@@ -160,6 +161,8 @@ class Env:
         return out
 
     def region(self, letter):
+        if letter == "U" and len(self.unions) == 1:
+            return self.unions[0]["face"]
         try:
             return self.faces[letter]
         except KeyError:
@@ -174,8 +177,6 @@ class Env:
         self.counters.setdefault(prefix, 1)
         n = self.counters[prefix]
         self.counters[prefix] += 1
-        if prefix == "U":
-            return prefix
         return f"{prefix}{n}"
 
     def point_name(self, v, create=True):
@@ -693,7 +694,7 @@ class Env:
             self.annotations.append(
                 {"kind": "region", "obj": result, "color": GRAY_SOLID})
 
-    def _finish(self, tool, call_str, result, assign_prefix="r", visualize=True):
+    def _finish(self, tool, call_str, result, assign_prefix="r", visualize=True, message=None):
         if visualize:
             self.visualize_result(result)
         if assign_prefix:
@@ -702,7 +703,7 @@ class Env:
         else:
             self.program.append(call_str)
         output_text = self.answer_like_text(result)
-        message = participant_output_for_tool(self, tool, call_str, result, output_text)
+        message = message or participant_output_for_tool(self, tool, call_str, result, output_text)
         self.log.append(message)
         self.tool_calls.append({"tool": tool, "input": call_str,
                                 "output_text": output_text, "display_text": message})
@@ -756,22 +757,75 @@ class Env:
                                 "output_text": output_text, "display_text": message})
         return message
 
-    def _ranking_finish(self, call_str, result, by):
+    def _ranking_finish(self, call_str, result, by, reference=None):
         self.program.append(call_str + "   # smallest -> largest")
         ordered = self.answer_like_text(result)
-        edge_groups = None
-        if by == "edge_length":
-            edge_groups = [[self.code_name(item) for item in group]
-                           for group in T.sort(result, by=by, grouped=True)]
-            ordered = ", ".join(" = ".join(group) for group in edge_groups)
+        edge_groups = [[self.code_name(item) for item in group]
+                       for group in T.sort(result, by=by, reference=reference, grouped=True)]
+        ordered = ", ".join(" = ".join(group) for group in edge_groups)
         message = participant_output_for_tool(self, "sort", call_str, result, ordered)
         self.log.append(message)
         self.tool_calls.append({"tool": "sort", "input": call_str,
                                 "output_text": ordered, "display_text": message})
-        if edge_groups is not None:
-            self.tool_calls[-1].update(sort_by=by, tie_groups=edge_groups,
+        self.tool_calls[-1].update(sort_by=by, tie_groups=edge_groups,
                                       has_ties=any(len(group)>1 for group in edge_groups))
         self.clear_selection()
+        return message
+
+    def _measured_values(self, mode, labels, values):
+        if not values:
+            raise ValueError("Select at least one measurement target.")
+        result = values[0] if len(values) == 1 else values
+        call = f'measure({", ".join(labels)}, what="{mode}")'
+        display = ", ".join(f"{name} = {self.answer_like_text(value)}" for name, value in zip(labels, values))
+        return self._finish("measure", call, result, visualize=False, message=f"{mode.capitalize()}: {display}.")
+
+    def _draw_one(self, sel, s, modes):
+        style = modes["style"]
+        va = vb = None
+        if style == "ray":
+            d = modes["ray_direction"]
+            line = T.draw(sel[0], d)
+            call = f'draw({self.code_name(sel[0])}, "{d}")'
+        elif s["edges"]:
+            va, vb = self.edgesel_endpoints(s["edges"][0])
+            kind = "full" if style == "full line" else "segment"
+            line = T.draw(va, vb, kind=kind, extension_direction=modes.get("extension_direction"))
+            call = f'draw({self.code_name(s["edges"][0])}, kind="{kind}")'
+            if modes.get("extension_direction"):
+                call = call[:-1] + f', extension_direction="{modes["extension_direction"]}")'
+        else:
+            kind = "full" if style == "full line" else "segment"
+            line = T.draw(sel[0], sel[1], kind=kind)
+            call = (f'draw({self.code_name(sel[0])}, '
+                    f'{self.code_name(sel[1])}, kind="{kind}")')
+        if s["edges"]:
+            line['source_edge_endpoints'] = (va.p, vb.p)
+            line["source_edge_label"] = self.code_name(s["edges"][0])
+        name = self.next_name("L")
+        self.lines.append((name, line))
+        self.annotations.append({"kind": "line", "line": line, "label": name})
+        self.program.append(f"{name} = {call}")
+        if style == "ray":
+            article = "an" if modes["ray_direction"] == "up" else "a"
+            message = (f"Drew **{name}**, {article} {modes['ray_direction']}ward "
+                       f"ray from {self.code_name(sel[0])}.")
+        elif modes.get("extension_direction"):
+            message = f'Extended **{self.code_name(s["edges"][0])}** {modes["extension_direction"]} to the frame. Extended edge: **{name}**.'
+        elif style == "full line":
+            if s["edges"]:
+                message = (f"Extended **{self.code_name(s['edges'][0])}** in both "
+                           f"directions as **{name}**.")
+            else:
+                message = (f"Drew **{name}**, a full line through "
+                           f"{self.code_name(sel[0])} and {self.code_name(sel[1])}.")
+        else:
+            a_nm = self.code_name(va) if s["edges"] else self.code_name(sel[0])
+            b_nm = self.code_name(vb) if s["edges"] else self.code_name(sel[1])
+            message = f"Drew **{name}**, a segment between {a_nm} and {b_nm}."
+        self.log.append(message)
+        self.tool_calls.append({"tool": "draw line", "input": call,
+                                "output_text": name, "display_text": message})
         return message
 
     def run(self, tool, modes=None):
@@ -800,7 +854,7 @@ class Env:
                     result = T.vertex("frame", which=which)
                     return self._finish_vertex(f'vertex("frame", which="{which}")', result)
                 elif len(s["regions"]) >= 2:
-                    onf = modes.get("on_frame", False)
+                    onf = modes.get("on_frame")
                     result = T.vertex(*s["regions"], on_frame=onf)
                     args = ", ".join(o.letter for o in s["regions"])
                     return self._finish_vertex(f"vertex({args}, on_frame={onf})", result)
@@ -837,8 +891,13 @@ class Env:
 
                 elif s["vertices"] and not s["regions"]:
                     seen, result = set(), []
+                    cmap = {id(f): u["face"] for u in self.unions for f in u["pair"]}
                     for v in s["vertices"]:
-                        for face in T.neighbors(v):
+                        ordered = modes.get("vertex_start")
+                        faces = (T.neighbors(v, "ordered", start=ordered, go_counterclockwise=modes["ccw"])
+                                 if ordered is not None else T.neighbors(v))
+                        for face in faces:
+                            face = cmap.get(id(face), face)
                             if id(face) not in seen:
                                 seen.add(id(face))
                                 result.append(face)
@@ -850,7 +909,7 @@ class Env:
                 elif s["regions"] and s["vertices"]:
                     reg, vtx = s["regions"][0], s["vertices"][0]
                     ccw = modes.get("ccw", True)
-                    result = T.neighbors(reg, "ordered", start=vtx, go_counterclockwise=ccw)
+                    result = T.neighbors(reg, "ordered", start=vtx, go_counterclockwise=ccw, contact=modes.get("contact", "edge"))
                     return self._finish(tool,
                                         f'neighbors({reg.letter}, "ordered", '
                                         f"start={self.code_name(vtx)}, "
@@ -863,51 +922,11 @@ class Env:
 
             # ---- DRAW LINE ----
             elif tool == "draw line":
-                style = modes["style"]
-                va = vb = None
-                if style == "ray":
-                    d = modes["ray_direction"]
-                    line = T.draw(sel[0], d)
-                    call = f'draw({self.code_name(sel[0])}, "{d}")'
-                elif s["edges"]:
-                    va, vb = self.edgesel_endpoints(s["edges"][0])
-                    kind = "full" if style == "full line" else "segment"
-                    line = T.draw(va, vb, kind=kind, extension_direction=modes.get("extension_direction"))
-                    call = f'draw({self.code_name(s["edges"][0])}, kind="{kind}")'
-                    if modes.get("extension_direction"):
-                        call = call[:-1] + f', extension_direction="{modes["extension_direction"]}")' 
+                if len(s["edges"]) > 1:
+                    messages = [self._draw_one([edge], {"edges": [edge]}, modes) for edge in s["edges"]]
+                    message = "\n".join(messages)
                 else:
-                    kind = "full" if style == "full line" else "segment"
-                    line = T.draw(sel[0], sel[1], kind=kind)
-                    call = (f'draw({self.code_name(sel[0])}, '
-                            f'{self.code_name(sel[1])}, kind="{kind}")')
-                if s["edges"]:
-                    line['source_edge_endpoints'] = (va.p, vb.p)
-                    line["source_edge_label"] = self.code_name(s["edges"][0])
-                name = self.next_name("L")
-                self.lines.append((name, line))
-                self.annotations.append({"kind": "line", "line": line, "label": name})
-                self.program.append(f"{name} = {call}")
-                if style == "ray":
-                    article = "an" if modes["ray_direction"] == "up" else "a"
-                    message = (f"Drew **{name}**, {article} {modes['ray_direction']}ward "
-                               f"ray from {self.code_name(sel[0])}.")
-                elif modes.get("extension_direction"):
-                    message = f'Extended **{self.code_name(s["edges"][0])}** {modes["extension_direction"]} to the frame. Extended edge: **{name}**.'
-                elif style == "full line":
-                    if s["edges"]:
-                        message = (f"Extended **{self.code_name(s['edges'][0])}** in both "
-                                   f"directions as **{name}**.")
-                    else:
-                        message = (f"Drew **{name}**, a full line through "
-                                   f"{self.code_name(sel[0])} and {self.code_name(sel[1])}.")
-                else:
-                    a_nm = self.code_name(va) if s["edges"] else self.code_name(sel[0])
-                    b_nm = self.code_name(vb) if s["edges"] else self.code_name(sel[1])
-                    message = f"Drew **{name}**, a segment between {a_nm} and {b_nm}."
-                self.log.append(message)
-                self.tool_calls.append({"tool": tool, "input": call,
-                                        "output_text": name, "display_text": message})
+                    message = self._draw_one(sel, s, modes)
                 self.clear_selection()
                 return message
 
@@ -923,7 +942,10 @@ class Env:
                 if modes.get("target") == "vertices":
                     T.setup(self.res_map)
                     result=T.intersect(line,"vertices")
-                    return self._finish_vertex(f'intersect({lname}, "vertices")',result,trace_tool="intersect")
+                    self.annotations = [a for a in self.annotations if not a.get("intersection_marker")]
+                    self.annotations.extend({"kind": "point", "p": v.p, "intersection_marker": True} for v in result)
+                    return self._finish(tool, f'intersect({lname}, "vertices")', len(result), visualize=False,
+                                        message=f"Number of vertices on {lname}: {len(result)}.")
                 if modes.get("target") == "faces":
                     result = T.intersect(line, "faces")
                     return self._finish(tool, f'intersect({lname}, "faces")',
@@ -935,37 +957,22 @@ class Env:
 
             # ---- MERGE ----
             elif tool == "merge":
-                fa, fb = s["regions"][0], s["regions"][1]
-                fu = T.merge(fa, fb)
-                uname = self.next_name("U")
+                selected = tuple(s["regions"])
+                fu, sources, existing = union_helpers.prepare_merge(selected, self.unions)
+                uname = existing["name"] if existing else self.next_name("U")
                 fu.letter = uname
-
-                pair_vertices, seen = [], set()
-                for source in (fa, fb):
-                    for vertex in source.vertices:
-                        if id(vertex) not in seen:
-                            seen.add(id(vertex))
-                            pair_vertices.append(vertex)
-                label_point = Graph.Vector(
-                    sum(v.p.x for v in pair_vertices) / len(pair_vertices),
-                    sum(v.p.y for v in pair_vertices) / len(pair_vertices))
-
-                # G and H are absorbed: they stop being selectable, U takes over.
-                self.consumed_ids = set(self.consumed_ids) | {id(fa), id(fb)}
+                label_point, clearance = Graph.LetterPointFace(fu)
                 fu._cache_idx = id(fu)
                 self.face_label_cache = dict(self.face_label_cache)
-                self.face_label_cache[id(fu)] = (label_point, 0.07)
-
-                self.unions.append({"name": uname, "face": fu, "pair": (fa, fb),
-                                    "label_xy": DrawGraph.V2P(label_point)})
-                self.union_consumed += [fa, fb]
-                self.program.append(f"{uname} = merge({fa.letter}, {fb.letter})")
-                message = (f"Created merged Region **{uname}** from Regions "
-                           f"{fa.letter} and {fb.letter}.")
+                self.face_label_cache[id(fu)] = (label_point, clearance)
+                record = {"name": uname, "face": fu, "pair": sources, "label_xy": DrawGraph.V2P(label_point)}
+                union_helpers.replace_union(vars(self), record, existing)
+                self.consumed_ids = {id(f) for f in self.union_consumed}
+                call = f"merge({', '.join(f.letter for f in selected)})"
+                self.program.append(f"{uname} = {call}")
+                message = f"Region **{uname}** contains {', '.join(f.letter for f in sources)}."
                 self.log.append(message)
-                self.tool_calls.append({"tool": tool,
-                                        "input": f"merge({fa.letter}, {fb.letter})",
-                                        "output_text": uname, "display_text": message})
+                self.tool_calls.append({"tool": tool, "input": call, "output_text": uname, "display_text": message})
                 self.clear_selection()
                 return message
 
@@ -973,6 +980,25 @@ class Env:
             elif tool == "measure":
                 w = modes["what"]
 
+                if w == "area" and modes.get("lines"):
+                    region, = s["regions"]
+                    lines = modes["lines"]
+                    result = T.measure(region, what=w, lines=lines)
+                    call = f'measure({region.letter}, what="area", lines=[{", ".join(lines)}])'
+                    return self._finish(tool, call, result, visualize=False)
+                if w == "length":
+                    values = [T.edge_length(edge) for edge in s["edges"]]
+                    names = [self.code_name(edge) for edge in s["edges"]]
+                    for label, line in modes.get("lines", {}).items():
+                        if line["type"] != "segment":
+                            raise ValueError("Choose a drawn segment or use extension for its added portion.")
+                        values.append(T.measure(line, what="length"))
+                        names.append(label)
+                    return self._measured_values(w, names, values)
+                if w in ("area", "edge_count", "angle_count", "sides") and len(s["regions"]) > 1:
+                    return self._measured_values(w, [f.letter for f in s["regions"]], T.measure(s["regions"], what=w))
+                if w == "angle" and len(s["angles"]) > 1:
+                    return self._measured_values(w, [self.angle_name(a) for a in s["angles"]], T.measure(s["angles"], what=w))
                 if w == "partial_cycle":
                     face, = s["regions"]
                     start, end = s["vertices"]
@@ -1002,12 +1028,35 @@ class Env:
                     return message
 
                 elif w == "distance":
-                    if len(s["vertices"]) == 1 and len(s["edges"]) == 1 and s["n"] == 2:
-                        point, edge = s["vertices"][0], s["edges"][0]
-                        value = T.measure(point, edge, what="distance")
-                        return self._finish(tool,
-                            f'measure({self.code_name(point)}, {self.edge_name(edge)}, what="distance")',
-                            value, visualize=False)
+                    vertices, edges, regions = s["vertices"], s["edges"], s["regions"]
+                    if edges:
+                        if not vertices or min(len(edges), len(vertices)) != 1:
+                            raise ValueError("Select one reference point or edge.")
+                        pairs = [(v, edge) for v in vertices for edge in edges]
+                        midpoint = modes.get("edge_distance") == "midpoint"
+                        values = []
+                        for v, edge in pairs:
+                            if midpoint:
+                                a, b = self.edgesel_endpoints(edge)
+                                values.append(math.hypot(v.p.x-(a.p.x+b.p.x)/2, v.p.y-(a.p.y+b.p.y)/2))
+                            else:
+                                values.append(T.measure(v, edge, what=w))
+                        names = [f"{self.code_name(v)} to {self.code_name(e)}" for v, e in pairs]
+                        return self._measured_values("midpoint distance" if midpoint else w, names, values)
+                    if vertices and regions:
+                        if len(vertices) != 1:
+                            raise ValueError("Select one point and one or more regions.")
+                        values = T.measure(regions, what="vertex_to_centers", reference=vertices[0])
+                        return self._measured_values(w, [f"{self.code_name(vertices[0])} to center of {f.letter}" for f in regions], values)
+                    if regions and modes.get("region_distance") == "center_distance":
+                        ref, *targets = regions
+                        values = T.measure(targets, what="center_distance", reference=ref)
+                        return self._measured_values(w, [f"{ref.letter} to {f.letter} (centers)" for f in targets], values)
+                    if len(vertices) > 2 or len(regions) > 2:
+                        ref, *targets = vertices or regions
+                        values = T.measure(targets, what=w, reference=ref)
+                        names = [f"{self.code_name(ref)} to {self.code_name(obj)}" for obj in targets]
+                        return self._measured_values(w, names, values)
                     if modes.get("line"):
                         lname, line = modes["line"]
                         val = T.measure(line, what="distance")
@@ -1074,7 +1123,7 @@ class Env:
                                         val, visualize=False)
 
                 elif w == "orientation":
-                    points = s["vertices"]
+                    points = s["vertices"] or s["regions"]
                     if len(points) < 3 or s["n"] != len(points):
                         raise ValueError("Select at least three points in cycle order.")
                     names = ", ".join(self.code_name(v) for v in points)
@@ -1097,17 +1146,17 @@ class Env:
                     result = T.sort(angles, by="angle")
                     arg = ", ".join(self.angle_name(a) for a in angles)
                     return self._ranking_finish(f'sort([{arg}], by="angle")', result, "angle")
-                elif by == "area":
+                elif by in ("area", "edge_count", "center_left_right", "center_right_left", "center_top_bottom", "center_bottom_top"):
                     regs = list(s["regions"])
-                    result = T.sort(regs, by="area")
+                    result = T.sort(regs, by=by)
                     arg = ", ".join(o.letter for o in regs)
-                    return self._ranking_finish(f'sort([{arg}], by="area")', result, "area")
+                    return self._ranking_finish(f'sort([{arg}], by="{by}")', result, by)
                 elif by == "edge_length":
                     edges = list(s["edges"])
                     result = T.sort(edges, by="edge_length")
                     arg = ", ".join(self.code_name(e) for e in edges)
                     return self._ranking_finish(f'sort([{arg}], by="edge_length")', result, "edge_length")
-                elif by in ("left_right", "bottom_top"):
+                elif by in ("left_right", "bottom_top", "top_bottom"):
                     pts = list(s["vertices"])
                     result = T.sort(pts, by=by)
                     arg = ", ".join(self.code_name(o) for o in pts)
@@ -1118,11 +1167,12 @@ class Env:
                     arg = ", ".join(self.code_name(o) for o in rest)
                     return self._ranking_finish(
                         f'sort([{arg}], by="distance", reference={self.code_name(ref)})',
-                        result, "distance")
+                        result, "distance", ref)
 
             raise ValueError(f"Unknown tool {tool!r}. One of: {TOOLS}")
 
         except Exception as ex:
+            self.undo()
             message = (f"This tool could not complete this operation. "
                        f"Check your selection and settings, then try again.")
             self.log.append(message)
@@ -1264,7 +1314,7 @@ def participant_output_for_tool(env, tool, call_str, result, output_text=None):
             direction = "counterclockwise" if ordered_match.group(3) == "True" else "clockwise"
             if no_result:
                 return (f"The {direction} order from {ordered_match.group(2).strip()} "
-                        "could not be determined. Try a different starting vertex.")
+                        "contains no matching regions.")
             return (f"Regions around Region {ordered_match.group(1)}, starting at "
                     f"{ordered_match.group(2).strip()} and moving {direction}: {emphasized}.")
         single_match = re.match(r"neighbors\(([^\)]+)\)", call_str)
@@ -1322,6 +1372,9 @@ def participant_output_for_tool(env, tool, call_str, result, output_text=None):
             return f"Is Region {args} convex? **{'Yes' if result else 'No'}**."
         if what == "incident_edge_count":
             return f"The number of edges incident to {args}, including frame edges: {emphasized}."
+        if what == "area" and isinstance(result, dict) and "pieces" in result:
+            return " ".join(f"Piece {i} ({', '.join(piece['boundary_lines'])}): {piece['area']:.4f}."
+                            for i, piece in enumerate(result["pieces"], 1))
         if what == "area" and isinstance(result,dict) and ('above' in result or 'left' in result):
             line_name=re.search(r'line=([^,)]+)',call_str).group(1)
             labels=('above','below') if 'above' in result else ('left','right')
