@@ -65,6 +65,9 @@ The baseline planning output uses the initial exclusions. [plan.json](plan.json)
 
 For tool-assisted Qwen or OpenAI runs, use [tools/tools_human.py](tools/tools_human.py) **with the sibling modules in this release’s `tools/` directory**. Initialize each diagram with `tools_human.setup(diagram)`. The seven public operations are `find`, `neighbors`, `draw`, `intersect`, `merge`, `measure` and `sort`. Their modes cover tasks such as finding area centroids, counting incident edges, checking convexity, measuring vertex-to-edge distance, determining cycle orientation and ordering vertices from left to right.
 
+The survey’s **Cycle → Trace boundary** operation is available through `measure(region, start_vertex, end_vertex, what="partial_cycle", direction="clockwise", output="angles")`. Direction accepts `clockwise`, `counterclockwise`, `left`, or `right`. Outputs are `directions` (one Left or Right per side), `vertices`, `angles`, or `regions` (distinct regions along the path). To order regions around a vertex, call `neighbors(vertex, kind="ordered", start=region, go_counterclockwise=False)` for clockwise order.
+
+
 **Parallel measurement is disabled in v35.** A call to `measure(..., what="parallel")` raises `ValueError`. Leave that mode out of the operations offered to the model. The public wrapper defines the available operations, including when the underlying geometry helper implements additional functions.
 
 | Repository path | Intended use |

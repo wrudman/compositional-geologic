@@ -168,6 +168,19 @@ def cut_region_areas(region, line, sides="above_below"):
     contact alone does not cut a region; multi-piece cuts remain unsupported.
     """
     import math
+    if _is_directional_cut(line):
+        pieces = _drawn_cut_pieces(region, {"cut": line})
+        if len(pieces) != 2:
+            raise ValueError("The drawn extension must split the region into two pieces.")
+        a, b = line["a"], line["b"]
+        dx, dy = b.x - a.x, b.y - a.y
+        if sides == "above_below" and abs(dx) > 1e-9:
+            labels = ("above", "below") if dx > 0 else ("below", "above")
+        elif sides == "left_right" and abs(dy) > 1e-9:
+            labels = ("left", "right") if dy > 0 else ("right", "left")
+        else:
+            raise ValueError("Choose Left/Right for a vertical cut or Above/Below for a horizontal cut.")
+        return {labels[0 if piece["positive"] else 1]: piece["area"] for piece in pieces}
     if line.get('type')!='extend':raise ValueError("Select a full line drawn with extend edge.")
     if not getattr(region,'bounded',False):raise ValueError("Select one region or union.")
     if sides not in ('above_below','left_right'):raise ValueError("Choose Above/Below or Left/Right.")
@@ -223,8 +236,178 @@ def cut_region_areas(region, line, sides="above_below"):
     return dict(zip(labels,map(float,areas)))
 
 
+def _is_directional_cut(line):
+    return line.get("type") == "segment" and bool(line.get("extension_direction"))
+
+
+def area_cutting_lines(named_lines):
+    """Keep each extension's drawn extent and direction."""
+    return {name: line for name, line in named_lines
+            if line.get("type") == "extend" or _is_directional_cut(line)}
+
+
+def _drawn_cut_pieces(region, lines):
+    """Partition into cells, then reconnect across portions beyond the drawn cuts."""
+    import math
+    from collections import defaultdict
+    from taxonomy_geometry_20261112 import clip, poly_area, xy
+
+    boundary = [xy(v) for v in dict.fromkeys(region.vertices)]
+    points, triangles = _cut_polygon_triangles(boundary)
+    cells = [([points[i] for i in triangle], ()) for triangle in triangles]
+    cuts = []
+    for name, line in lines.items():
+        a, b = line["a"], line["b"]
+        dx, dy = b.x-a.x, b.y-a.y
+        length = math.hypot(dx, dy)
+        if length <= 1e-10 or not (_is_directional_cut(line) or line.get("type") == "extend"):
+            raise ValueError("Choose a drawn edge extension with distinct endpoints.")
+        ux, uy = dx/length, dy/length
+        origin, end = (a.x, a.y), (a.x+ux, a.y+uy)
+        cuts.append((name, origin, ux, uy, length if _is_directional_cut(line) else None))
+        cells = [(part, signs + (positive,)) for poly, signs in cells
+                 for positive in (True, False)
+                 for part in [clip(poly, origin, end, positive)] if poly_area(part) > 1e-12]
+
+    owners = defaultdict(list)
+    for i, (poly, _) in enumerate(cells):
+        for u, v in zip(poly, poly[1:] + poly[:1]):
+            if math.dist(u, v) > 1e-9:
+                owners[tuple(sorted((tuple(round(x, 9) for x in u),
+                                     tuple(round(x, 9) for x in v))))].append(i)
+    neighbors = [set() for _ in cells]
+    barriers = []
+    for (u, v), adjacent in owners.items():
+        if len(adjacent) != 2:
+            continue
+        i, j = adjacent
+        covered = []
+        for k, (name, origin, ux, uy, extent) in enumerate(cuts):
+            if cells[i][1][k] == cells[j][1][k]:
+                continue
+            lo, hi = sorted((x-origin[0])*ux + (y-origin[1])*uy for x, y in (u,v))
+            if extent is None:
+                covered.append((0., 1., name))
+            elif hi-lo > 1e-10:
+                covered.append((max(0., -lo/(hi-lo)), min(1., (extent-lo)/(hi-lo)), name))
+        reach = 0.
+        for low, high, _ in sorted(covered):
+            if low > reach + 1e-8:
+                break
+            reach = max(reach, high)
+        if reach < 1.-1e-8:
+            neighbors[i].add(j)
+            neighbors[j].add(i)
+        else:
+            barriers.append((i,j,[name for low,high,name in covered if high > low]))
+    groups = {}
+    pieces = []
+    for i in range(len(cells)):
+        if i in groups:
+            continue
+        stack = [i]
+        members = []
+        while stack:
+            current = stack.pop()
+            if current in groups:
+                continue
+            groups[current] = len(pieces)
+            members.append(current)
+            stack.extend(neighbors[current])
+        pieces.append({"area": math.fsum(poly_area(cells[n][0]) for n in members),
+                       "positive": cells[i][1][0], "labels": set()})
+    for i,j,names in barriers:
+        if groups[i] != groups[j]:
+            for n in (i,j):
+                pieces[groups[n]]["labels"].update(names)
+                pieces[groups[n]]["positive"] = cells[n][1][0]
+    for name in lines:
+        if not any(name in piece["labels"] for piece in pieces):
+            raise ValueError(f"{name} does not divide the region along its drawn path.")
+    return pieces
+
+
+def partition_region_areas(region, lines):
+    """Clip triangles, then rejoin adjacent fragments belonging to the same piece."""
+    import math
+    from taxonomy_geometry_20261112 import clip, poly_area, xy
+
+    if not getattr(region, "bounded", False) or len(lines) < 2:
+        raise ValueError("Select one region and at least two full lines.")
+    if any(_is_directional_cut(line) for line in lines.values()):
+        return {"pieces": [{"boundary_lines": [name for name in lines if name in p["labels"]],
+                            "area": p["area"]} for p in _drawn_cut_pieces(region, lines)]}
+    cuts = []
+    for label, line in lines.items():
+        if line.get("type") != "extend":
+            raise ValueError("Select full lines drawn in both directions.")
+        a, b = line["a"], line["b"]
+        length = math.hypot(b.x - a.x, b.y - a.y)
+        if not math.isfinite(length) or length <= 1e-10:
+            raise ValueError(f"{label} needs two distinct endpoints.")
+        # Normalize so clipping tolerances are independent of the original edge length.
+        origin = (a.x, a.y)
+        end = (a.x + (b.x-a.x)/length, a.y + (b.y-a.y)/length)
+        cuts.append((label, origin, end))
+
+    boundary = [xy(v) for v in dict.fromkeys(region.vertices)]
+    points, triangles = _cut_polygon_triangles(boundary)
+    cells = {(): [[points[i] for i in triangle] for triangle in triangles]}
+    for label, a, b in cuts:
+        next_cells = {}
+        divided = False
+        for sides, polygons in cells.items():
+            occupied = 0
+            for positive in (True, False):
+                fragments = [clip(poly, a, b, positive) for poly in polygons]
+                fragments = [poly for poly in fragments if poly_area(poly) > 1e-12]
+                if fragments:
+                    next_cells[sides + (positive,)] = fragments
+                    occupied += 1
+            divided |= occupied == 2
+        if not divided:
+            raise ValueError(f"{label} adds no cut through the region. Choose distinct lines that cross its interior.")
+        cells = next_cells
+
+    pieces = []
+    for polygons in cells.values():
+        neighbors = [set() for poly in polygons]
+        owners = {}
+        boundaries = [set() for poly in polygons]
+        for i, poly in enumerate(polygons):
+            for u, v in zip(poly, poly[1:] + poly[:1]):
+                if math.dist(u, v) <= 1e-9:
+                    continue
+                # The same triangulation edge is clipped identically on either side.
+                key = tuple(sorted((round(x, 9), round(y, 9)) for x, y in (u, v)))
+                if key in owners:
+                    j = owners[key]
+                    neighbors[i].add(j)
+                    neighbors[j].add(i)
+                owners[key] = i
+                for label, a, b in cuts:
+                    if all(abs((b[0]-a[0])*(y-a[1]) - (b[1]-a[1])*(x-a[0])) < 1e-8 for x, y in (u, v)):
+                        boundaries[i].add(label)
+        remaining = set(range(len(polygons)))
+        while remaining:
+            stack = [remaining.pop()]
+            component = []
+            while stack:
+                i = stack.pop()
+                component.append(i)
+                adjacent = neighbors[i] & remaining
+                remaining.difference_update(adjacent)
+                stack.extend(adjacent)
+            labels = set().union(*(boundaries[i] for i in component))
+            pieces.append({"boundary_lines": [name for name in lines if name in labels],
+                           "area": math.fsum(poly_area(polygons[i]) for i in component)})
+    if not math.isclose(sum(p["area"] for p in pieces), poly_area(boundary), abs_tol=1e-9):
+        raise ValueError("Could not verify the total area of the pieces.")
+    return {"pieces": pieces}
+
+
 def crossed_edges(line):
-    """Proper interior-edge crossings for a ray only.
+    """Proper interior-edge crossings along the drawn path.
 
     Ignore frame edges, defining/source endpoints, and boundary-only overlap.
     Other vertex hits are ambiguous and should be avoided by generation.
@@ -232,7 +415,6 @@ def crossed_edges(line):
     if _MAP is None:raise RuntimeError("Call use_map(map) first.")
     import math
     kind=line.get('type')
-    if kind != 'ray':raise ValueError("Select a ray.")
     if kind not in ('ray','segment','extend'):raise ValueError("Choose a drawn line.")
     a=line['a'];eps=1e-9
     if kind=='ray':dx,dy=[(1,0),(0,1),(-1,0),(0,-1)][line['direction']];length=1.
