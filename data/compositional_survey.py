@@ -113,14 +113,15 @@ CODE_VERSION = (
     or os.environ.get("GIT_COMMIT")
     or "local"
 )
-NEW_TOOLS_PREVIEW = os.environ.get("GEOMETRY_NEW_TOOLS_PREVIEW") == "1"
+FIXED_PRACTICE = os.environ.get("GEOMETRY_PRACTICE_SET") == "high81"
+NEW_TOOLS_PREVIEW = FIXED_PRACTICE or os.environ.get("GEOMETRY_NEW_TOOLS_PREVIEW") == "1"
 if NEW_TOOLS_PREVIEW:
     import survey_new_tools_preview as tool_preview
 
 SURVEY_QUESTION_COUNT = 12
 RESULTS_DIR = os.path.join(os.getcwd(), "survey_results")
 DATABASE_URL = os.environ.get("DATABASE_URL")
-IS_INTERNAL_PREVIEW = str(st.query_params.get("preview", "")).lower() in {
+IS_INTERNAL_PREVIEW = FIXED_PRACTICE or str(st.query_params.get("preview", "")).lower() in {
     "1", "true", "yes"
 }
 MIN_FORMAL_SURVEY_RECORDING_SECONDS = int(
@@ -1136,7 +1137,9 @@ HIGH_LOCAL_PREVIEW = NEW_TOOLS_PREVIEW and os.environ.get("GEOMETRY_HIGH_LOCAL_P
 preview_version = "high-local-v7" if HIGH_LOCAL_PREVIEW else "20-cases-v6"
 REMAINING_REVIEW = NEW_TOOLS_PREVIEW and st.query_params.get("review_set") == "remaining"
 ALL_TYPES_REVIEW = NEW_TOOLS_PREVIEW and st.query_params.get("review_set") == "all"
-if ALL_TYPES_REVIEW:
+if FIXED_PRACTICE:
+    preview_version = "fixed-high81-v1"
+elif ALL_TYPES_REVIEW:
     preview_version = f"all-types-v7-{(tool_preview.RELEASE / 'dataset.json').stat().st_mtime_ns}"
 elif REMAINING_REVIEW:
     preview_version = "remaining-types-high-v2"
@@ -1157,7 +1160,8 @@ if "question_bank" not in st.session_state or "dataset_path" not in st.session_s
         or SAVED_SURVEY.get("questions")
     )
     if NEW_TOOLS_PREVIEW:
-        st.session_state.question_bank = (tool_preview.remaining_question_bank(include_reviewed=ALL_TYPES_REVIEW, sample_seed=PARTICIPANT_ID) if REMAINING_REVIEW or ALL_TYPES_REVIEW
+        st.session_state.question_bank = (tool_preview.fixed_practice_bank() if FIXED_PRACTICE else
+                                          tool_preview.remaining_question_bank(include_reviewed=ALL_TYPES_REVIEW, sample_seed=PARTICIPANT_ID) if REMAINING_REVIEW or ALL_TYPES_REVIEW
                                           else tool_preview.question_bank(HIGH_LOCAL_PREVIEW))
         st.session_state.dataset_path = str(tool_preview.RELEASE / "dataset.json")
     elif isinstance(saved_questions, list) and saved_questions:

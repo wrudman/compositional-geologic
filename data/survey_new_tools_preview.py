@@ -114,7 +114,7 @@ def question_bank(high_local=False):
 def released_map(question):
     graph = json.loads((RELEASE / question["graph_path"]).read_text())
     result = load(graph)
-    if question["question_id"].startswith("practice-c092-"):
+    if question["question_id"].startswith("practice-c092-") or any("color_index" not in r for r in graph["regions"]):
         import networkx as nx
         adjacency = nx.Graph()
         owners = {}
@@ -270,11 +270,26 @@ def remaining_question_bank(include_reviewed=False, sample_seed=0):
         else:
             row = next(compatible)
         name, guide = guides[kind]
-        bank.append(dict(question_id=row["item_id"], pair_id=row["pair_id"], condition_id=kind,
+        bank.append(released_question(row, name, guide))
+    return bank
+
+
+def released_question(row, name, guide):
+    kind = row["condition_id"]
+    return dict(question_id=row["item_id"], pair_id=row["pair_id"], condition_id=kind,
                          tool_name=name, guide=guide, question_text=row["display_question"],
                          preview_edges=row["question_inputs"].get("edges", []) if kind == "C-107" else [],
                          answer=row["display_answer"], answer_placeholder=row["answer_format"],
                          answer_type="fill_in_the_blank", choices=[], seed=row["diagram_seed"],
                          num_regions=row["region_count"], graph_path=row["graph_path"],
-                         structure_complexity=row["global_tier"]))
-    return bank
+                         structure_complexity=row["global_tier"])
+
+
+def fixed_practice_bank():
+    ordered_ids = json.loads((RELEASE / "practice_81.json").read_text())
+    rows = json.loads((RELEASE / "dataset.json").read_text())["items"]
+    by_id = {row["item_id"]: row for row in rows}
+    guides = {"C-" + code: (name, hint) for codes, name, hint in REVIEW_GUIDES for code in codes.split()}
+    guides.update(GUIDE)
+    return [released_question(row, *guides[row["condition_id"]])
+            for row in (by_id[item_id] for item_id in ordered_ids)]

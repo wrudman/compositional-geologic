@@ -2,6 +2,17 @@
 
 This release contains 8,176 unique diagrams and their questions across 80 question types. The 4,088 pairs each contain one simple and one complex diagram with the same region count, question type and local workload. Region counts range from 5 to 20. The complex target is 2.5 times the region count (within one internal vertex), with at least ceil(0.75 × region count) more internal vertices than the paired simple diagram.
 
+## Try the 81-question practice survey
+
+From the repository root, run the following commands on macOS or Linux. Streamlit opens the survey in your browser. Select a question from the sidebar to try the diagram tools or enter an answer and check it.
+
+```sh
+python3 -m pip install -r requirements.txt
+GEOMETRY_PRACTICE_SET=high81 python3 -m streamlit run data/compositional_survey.py
+```
+
+The [fixed practice set](practice_81.json) covers all 80 question types at high local complexity, with a second boundary-tracing example. The survey loads each diagram from the released graph data. No PNG generation is required.
+
 ## Start a vision-model run
 
 Run the following commands from this directory. Install the packages listed under **Reproduce an item from its seeds** first. The repository stores graph geometry and seeds. Generate the PNGs locally before exporting model inputs.
