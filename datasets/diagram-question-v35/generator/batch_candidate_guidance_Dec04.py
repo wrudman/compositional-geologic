@@ -26,12 +26,14 @@ def targets_for_pool(candidates,requests,seed=0,multiplier=4,exploration_seed=No
 
 def apply_targets(V,requests,targets):
  """Only requests candidate categories; never records a final acceptance."""
+ V.c092_answer_targets={}
  V.review_answer_targets={};V.intersection_answer_category_targets={};V.c099_answer_count_targets={};V.c060_answer_position_targets={};V.c091_answer_target=None
  for request in requests:
   key=request_key(request);cat=targets.get(key)
   if cat is None:continue
   cid,p,f=key[:3];value=primary_target_to_generator(cid,cat)
   if cid in {'C-057','C-120'}:V.intersection_answer_category_targets[cid,p,f]=value
+  elif cid=='C-092':V.c092_answer_targets[p]=value
   elif cid=='C-099':V.c099_answer_count_targets[p,f]=value
   elif cid=='C-060':V.c060_answer_position_targets[p,f]=value
   elif cid in {'C-014','C-028','C-091'}:

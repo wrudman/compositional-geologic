@@ -227,7 +227,7 @@ def intersect(line, target="faces"):
     """
     target = "faces"       -> regions the line passes through, in travel order
                               (a full/infinite line returns them unordered).
-    target = "vertices"    -> distinct vertices; original edge endpoints are automatically excluded for edge-derived lines
+    target = "vertices"    -> distinct vertices; edge extensions report only vertices outside the original edge
     target = another line  -> True/False: do the two lines cross?
 
     Examples:

@@ -34,3 +34,11 @@ def rewrite(cid,question,inputs,points,regions,bounds):
   old=matches[0][2];question=re.sub(pattern,lambda m:m[1]+text+m[3],question,count=1)
   records.append({'angle':f'a{i+1}','owner':a['region'],'vertex_id':a['vertex_id'],'previous':old,'description':text,'unique':True})
  return question,records
+
+def shared_region_angle_prompt(question, owner):
+    heading, definitions = question.split("\n\n", 1)
+    definitions = re.sub(
+        rf"Let (a[0-9]+) be the interior angle of region {owner} at ",
+        r"\1 is at ", definitions)
+    definitions = definitions.replace(" is at its ", " is at the ")
+    return f"{heading} All the angles are interior angles of region {owner}.\n\n{definitions}"

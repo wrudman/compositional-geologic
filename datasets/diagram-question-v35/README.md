@@ -65,8 +65,7 @@ The baseline planning output uses the initial exclusions. [plan.json](plan.json)
 
 For tool-assisted Qwen or OpenAI runs, use [tools/tools_human.py](tools/tools_human.py) **with the sibling modules in this release’s `tools/` directory**. Initialize each diagram with `tools_human.setup(diagram)`. The seven public operations are `find`, `neighbors`, `draw`, `intersect`, `merge`, `measure` and `sort`. Their modes cover tasks such as finding area centroids, counting incident edges, checking convexity, measuring vertex-to-edge distance, determining cycle orientation and ordering vertices from left to right.
 
-The survey’s **Cycle → Trace boundary** operation is available through `measure(region, start_vertex, end_vertex, what="partial_cycle", direction="clockwise", output="angles")`. Direction accepts `clockwise`, `counterclockwise`, `left`, or `right`. Outputs are `directions` (one Left or Right per side), `vertices`, `angles`, or `regions` (distinct regions along the path). To order regions around a vertex, call `neighbors(vertex, kind="ordered", start=region, go_counterclockwise=False)` for clockwise order.
-
+The survey’s **Cycle → Trace boundary** operation is available through `measure(region, start_vertex, end_vertex, what="partial_cycle", direction="clockwise", output="angles")`. Direction accepts `clockwise`, `counterclockwise`, `left`, or `right`. Outputs are `directions` (one Left or Right per side), `vertices`, or `angles`. To order regions around a vertex, call `neighbors(vertex, kind="ordered", start=region, go_counterclockwise=False)` for clockwise order.
 
 **Parallel measurement is disabled in v35.** A call to `measure(..., what="parallel")` raises `ValueError`. Leave that mode out of the operations offered to the model. The public wrapper defines the available operations, including when the underlying geometry helper implements additional functions.
 
@@ -83,6 +82,14 @@ python tools/check_neighbors.py
 ```
 
 The script imports the release-local tools, loads each C-012 graph, initializes the diagram and recomputes the answer. A successful run prints `Verified 92 C-012 edge-neighbor answers.`
+
+## C-092 sampling
+
+Each combination of candidate count (3, 5, or 7) and global tier contains four items for each answer from 0 through 3. Every vertex on the extended line outside the source endpoints appears among the candidates. The [native replay results](c092_balanced_geometry_replay.json) cover all 72 replacement diagrams.
+
+## C-057 high-complexity answer coverage
+
+Item `Dec12_007733` fills the one-hit case for a line crossing seven region interiors and a target touching seven neighbors. The two sets intersect at B. The 26 upper/upper items now have 6 zero-hit, 1 one-hit, 4 two-hit and 15 three-or-more-hit answers. The matched pair retains 15 regions per diagram. Verify the replacement with `python3 examples/replay_geometry.py Dec12_007733` and `python3 render_replay/render_item.py Dec12_007733`. Historical selection and quota reports describe the original batch. The current tool-review draw weights are in [answer_sampling.json](answer_sampling.json).
 
 ## Quality checks
 

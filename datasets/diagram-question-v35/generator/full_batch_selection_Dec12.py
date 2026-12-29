@@ -26,7 +26,7 @@ def select(items,requests,root,seed,time_limit=90,infeasible=()):
  for k in req:
   if tok(k) not in forbidden:plans[group(k)].append(k)
  for i,x in enumerate(xs):exact[cell(x)].append(i);geoms[x['diagram_signature']].append(i);groups[group(cell(x))].append(i)
- costs=[-100000.0 for x in xs];lb=[0.]*len(xs);ub=[1.]*len(xs);integrality=[1]*len(xs);rows=[]
+ costs=[-100000.0 - float(x['condition_id']=='C-055' and x.get('evidence',{}).get('mixed_contact_layout_preferred',False)) for x in xs];lb=[0.]*len(xs);ub=[1.]*len(xs);integrality=[1]*len(xs);rows=[]
  def add(row,upper):rows.append((row,float(upper)))
  def cap(inds,upper):add(dict.fromkeys(inds,1.),upper)
  def soft(inds,upper,weight):

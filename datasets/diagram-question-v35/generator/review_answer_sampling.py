@@ -27,6 +27,7 @@ class AnswerQuotaSampler:
  def report(self):return [{'setting':list(k),'accepted':v,'unfilled':[a for a,n in v.items() if n==0]} for k,v in self.counts.items()]
 
 def categories(cid,p):
+ if cid=='C-092':return tuple(range(min(int(p),3)+1))
  if cid in {'C-101','C-122'}:return ('one',) if int(p)==1 else ('multiple',)
  if cid=='C-042':return ('start','last') if int(p)==2 else ('start','middle','last')
  if cid=='C-066':return tuple(range(int(p)+1))
@@ -48,6 +49,7 @@ def classify(cid,item):
  from reference_label_numbering import internal as internal_labels
  item=internal_labels(item)
  a=item['answer'];inp=item['question_inputs']
+ if cid=='C-092':return int(a)
  if cid=='C-042':
   from c042_path_sampling import category
   return category(item['evidence']['crossed_regions'],a)
@@ -59,7 +61,7 @@ def classify(cid,item):
  if cid in BOOLEAN_IDS or cid=='C-021':return a
  if cid in {'C-063','C-105'}:return 'none' if a=='None' else 'found'
  if cid=='C-045':
-  rank=a.split(', ').index('U');return 'smallest' if rank==0 else 'largest' if rank==len(a.split(', '))-1 else 'middle'
+  rank=next(i for i,label in enumerate(a.split(', ')) if label in ('U','U1'));return 'smallest' if rank==0 else 'largest' if rank==len(a.split(', '))-1 else 'middle'
  if cid=='C-104':return 'edge' if a=='e1' else 'vertex_pair'
  if cid=='C-106':return 'original_edge' if a=='e1' else 'added_segment'
  if cid in SET_IDS:return 'none' if a=='None' else 'one' if len(a.split(', '))==1 else 'multiple'

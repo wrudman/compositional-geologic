@@ -9874,12 +9874,12 @@
       },
       "answer_shortfalls": {},
       "raw_answers": {
-        "v2, v3, v1": 5,
-        "v3, v2, v1": 4,
+        "v2, v3, v1": 7,
         "v1, v3, v2": 2,
-        "v2, v1, v3": 1,
+        "v2, v1, v3": 3,
+        "v3, v2, v1": 2,
         "v1, v2, v3": 1,
-        "v3, v1, v2": 3
+        "v3, v1, v2": 1
       },
       "region_counts": {
         "14": 1,
@@ -9927,8 +9927,8 @@
       },
       "answer_shortfalls": {},
       "raw_answers": {
-        "v2, v3, v1": 8,
-        "v3, v2, v1": 2,
+        "v2, v3, v1": 7,
+        "v3, v2, v1": 3,
         "v2, v1, v3": 2,
         "v1, v2, v3": 2,
         "v3, v1, v2": 2
@@ -11601,8 +11601,8 @@
         "v1, v3, v2": 5,
         "v2, v3, v1": 4,
         "v1, v2, v3": 2,
-        "v2, v1, v3": 4,
-        "v3, v1, v2": 1
+        "v3, v1, v2": 2,
+        "v2, v1, v3": 3
       },
       "region_counts": {
         "10": 1,
@@ -11702,12 +11702,12 @@
       },
       "answer_shortfalls": {},
       "raw_answers": {
-        "e1: v2, v3, v1; e2: v2, v3, v1": 3,
+        "e1: v2, v3, v1; e2: v2, v3, v1": 2,
         "e1: v2, v1, v3; e2: v2, v3, v1": 1,
-        "e1: v2, v1, v3; e2: v3, v1, v2": 1,
+        "e1: v3, v1, v2; e2: v2, v1, v3": 2,
+        "e1: v3, v2, v1; e2: v3, v2, v1": 1,
         "e1: v2, v3, v1; e2: v3, v2, v1": 2,
         "e1: v1, v2, v3; e2: v3, v2, v1": 1,
-        "e1: v3, v1, v2; e2: v2, v1, v3": 1,
         "e1: v2, v1, v3; e2: v2, v1, v3": 1,
         "e1: v3, v2, v1; e2: v2, v3, v1": 1,
         "e1: v3, v1, v2; e2: v2, v3, v1": 1,
@@ -11820,7 +11820,7 @@
       "raw_answers": {
         "e1: v3, v1, v2; e2: v3, v2, v1; e3: v3, v2, v1": 1,
         "e1: v1, v2, v3; e2: v3, v2, v1; e3: v1, v3, v2": 1,
-        "e1: v1, v3, v2; e2: v2, v3, v1; e3: v2, v3, v1": 1,
+        "e1: v1, v2, v3; e2: v3, v2, v1; e3: v3, v2, v1": 1,
         "e1: v2, v3, v1; e2: v3, v2, v1; e3: v3, v2, v1": 1,
         "e1: v2, v3, v1; e2: v1, v3, v2; e3: v3, v2, v1": 1,
         "e1: v1, v2, v3; e2: v2, v3, v1; e3: v2, v3, v1": 1,
@@ -24142,13 +24142,24 @@
       ],
       "requested": 16,
       "accepted": 16,
-      "answer_targets": {},
+      "answer_targets": {
+        "2": 4,
+        "1": 4,
+        "3": 4,
+        "0": 4
+      },
       "answer_counts": {
-        "null": 16
+        "2": 4,
+        "1": 4,
+        "3": 4,
+        "0": 4
       },
       "answer_shortfalls": {},
       "raw_answers": {
-        "0": 16
+        "2": 4,
+        "1": 4,
+        "3": 4,
+        "0": 4
       },
       "region_counts": {
         "5": 1,
@@ -24170,8 +24181,9 @@
       },
       "layouts": {
         "distributed_bends": 4,
-        "straight_partition": 8,
-        "irregular_path": 4
+        "irregular_path": 10,
+        "high_order_contacts": 1,
+        "straight_partition": 1
       },
       "macro_layouts": {
         "oblique_irregular": 16
@@ -24187,13 +24199,24 @@
       ],
       "requested": 16,
       "accepted": 16,
-      "answer_targets": {},
+      "answer_targets": {
+        "3": 4,
+        "1": 4,
+        "2": 4,
+        "0": 4
+      },
       "answer_counts": {
-        "null": 16
+        "3": 4,
+        "1": 4,
+        "2": 4,
+        "0": 4
       },
       "answer_shortfalls": {},
       "raw_answers": {
-        "0": 16
+        "3": 4,
+        "1": 4,
+        "2": 4,
+        "0": 4
       },
       "region_counts": {
         "10": 1,
@@ -24230,13 +24253,24 @@
       ],
       "requested": 16,
       "accepted": 16,
-      "answer_targets": {},
+      "answer_targets": {
+        "3": 4,
+        "2": 4,
+        "0": 4,
+        "1": 4
+      },
       "answer_counts": {
-        "null": 16
+        "3": 4,
+        "2": 4,
+        "0": 4,
+        "1": 4
       },
       "answer_shortfalls": {},
       "raw_answers": {
-        "0": 16
+        "3": 4,
+        "2": 4,
+        "0": 4,
+        "1": 4
       },
       "region_counts": {
         "17": 1,
@@ -24257,10 +24291,9 @@
         "14": 1
       },
       "layouts": {
-        "high_order_contacts": 2,
-        "irregular_path": 4,
-        "distributed_bends": 4,
-        "straight_partition": 6
+        "irregular_path": 10,
+        "distributed_bends": 2,
+        "straight_partition": 4
       },
       "macro_layouts": {
         "oblique_irregular": 16
@@ -24276,13 +24309,24 @@
       ],
       "requested": 16,
       "accepted": 16,
-      "answer_targets": {},
+      "answer_targets": {
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "0": 4
+      },
       "answer_counts": {
-        "null": 16
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "0": 4
       },
       "answer_shortfalls": {},
       "raw_answers": {
-        "0": 16
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "0": 4
       },
       "region_counts": {
         "16": 1,
@@ -24319,13 +24363,24 @@
       ],
       "requested": 16,
       "accepted": 16,
-      "answer_targets": {},
+      "answer_targets": {
+        "3": 4,
+        "1": 4,
+        "2": 4,
+        "0": 4
+      },
       "answer_counts": {
-        "null": 16
+        "3": 4,
+        "1": 4,
+        "2": 4,
+        "0": 4
       },
       "answer_shortfalls": {},
       "raw_answers": {
-        "0": 16
+        "3": 4,
+        "1": 4,
+        "2": 4,
+        "0": 4
       },
       "region_counts": {
         "20": 1,
@@ -24346,9 +24401,9 @@
         "17": 1
       },
       "layouts": {
-        "straight_partition": 7,
-        "high_order_contacts": 1,
-        "irregular_path": 4,
+        "irregular_path": 7,
+        "high_order_contacts": 3,
+        "straight_partition": 2,
         "distributed_bends": 4
       },
       "macro_layouts": {
@@ -24365,13 +24420,24 @@
       ],
       "requested": 16,
       "accepted": 16,
-      "answer_targets": {},
+      "answer_targets": {
+        "2": 4,
+        "1": 4,
+        "3": 4,
+        "0": 4
+      },
       "answer_counts": {
-        "null": 16
+        "2": 4,
+        "1": 4,
+        "3": 4,
+        "0": 4
       },
       "answer_shortfalls": {},
       "raw_answers": {
-        "0": 16
+        "2": 4,
+        "1": 4,
+        "3": 4,
+        "0": 4
       },
       "region_counts": {
         "10": 1,
@@ -28806,8 +28872,8 @@
       },
       "answer_shortfalls": {},
       "raw_answers": {
-        "e0": 8,
-        "s1": 8
+        "e1": 8,
+        "s2": 8
       },
       "region_counts": {
         "12": 1,
@@ -28857,8 +28923,8 @@
       },
       "answer_shortfalls": {},
       "raw_answers": {
-        "s1": 8,
-        "e0": 8
+        "s2": 8,
+        "e1": 8
       },
       "region_counts": {
         "8": 1,
@@ -28905,10 +28971,10 @@
       },
       "answer_shortfalls": {},
       "raw_answers": {
-        "e0": 8,
-        "s3": 2,
-        "s1": 4,
-        "s2": 2
+        "e1": 8,
+        "s3": 3,
+        "s2": 1,
+        "s4": 4
       },
       "region_counts": {
         "5": 1,
@@ -28958,10 +29024,10 @@
       },
       "answer_shortfalls": {},
       "raw_answers": {
-        "s1": 4,
-        "s2": 2,
-        "s3": 2,
-        "e0": 8
+        "s2": 1,
+        "s4": 4,
+        "s3": 3,
+        "e1": 8
       },
       "region_counts": {
         "7": 1,
@@ -29008,10 +29074,11 @@
       },
       "answer_shortfalls": {},
       "raw_answers": {
-        "s3": 3,
-        "e0": 8,
+        "s6": 1,
+        "e1": 8,
+        "s2": 2,
         "s5": 1,
-        "s1": 2,
+        "s3": 2,
         "s4": 2
       },
       "region_counts": {
@@ -29060,11 +29127,12 @@
       },
       "answer_shortfalls": {},
       "raw_answers": {
-        "s2": 4,
-        "e0": 8,
-        "s5": 1,
+        "s6": 2,
+        "s2": 2,
+        "e1": 8,
         "s3": 2,
-        "s1": 1
+        "s4": 1,
+        "s5": 1
       },
       "region_counts": {
         "20": 1,

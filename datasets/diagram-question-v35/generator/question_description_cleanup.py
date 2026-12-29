@@ -1,23 +1,30 @@
 """Geometry-checked prose cleanup; never remove task candidate definitions."""
 import copy,re
 POLICY='Prefer uniquely identifying region names alone, then an exact region-set locator without frame qualifiers. Remove redundant meeting-point qualifiers only when the shorter locator identifies the same unique original vertex. Reuse duplicate auxiliary endpoint definitions, and inline short endpoint locators instead of introducing extra labels. Preserve task candidate labels and necessary disambiguation.'
-MEETING=re.compile(r'the vertex (?P<where>not on the frame |on the (?:top|bottom|left|right) edge of the frame )?where regions (?P<names>[A-Z](?:(?:, (?:and )?| and )[A-Z])*) meet(?P<exclusive> and no other labeled region meets)?(?![a-z])')
+MEETING=re.compile(r'the vertex (?P<where>not on the frame |inside the frame |on the (?:top|bottom|left|right) edge of the frame )?where (?P<only>only )?regions (?P<names>[A-Z](?:(?:, (?:and )?| and )[A-Z])*) meet(?P<exclusive> and no other labeled region meets)?(?![a-z])')
 def cleanup(question,records,points,regions,bounds):
  records=copy.deepcopy(records);changes=[]
  def locate(qualifier,vs):
   w,h=bounds
   if not qualifier:return vs
-  if qualifier.startswith('not'):return {v for v in vs if 1e-8<points[v][0]<w-1e-8 and 1e-8<points[v][1]<h-1e-8}
+  if qualifier.startswith(('not','inside')):return {v for v in vs if 1e-8<points[v][0]<w-1e-8 and 1e-8<points[v][1]<h-1e-8}
   axis,side={'top':(1,h),'bottom':(1,0),'left':(0,0),'right':(0,w)}[qualifier.split()[2]]
   return {v for v in vs if abs(points[v][axis]-side)<1e-8}
  def short(match):
   names=set(re.findall(r'\b[A-Z]\b',match['names']));common=set.intersection(*(set(regions[n]) for n in names));qualifier=match['where'] or ''
   exact={v for v in common if {n for n,vs in regions.items() if v in vs}==names}
-  expected=locate(qualifier,exact if match['exclusive'] else common)
+  expected=locate(qualifier,exact if match['exclusive'] or match['only'] else common)
   if len(expected)!=1:return match[0]
   # Drop all qualifiers when possible. Otherwise prefer an exact region-set
   # locator without a frame clause; retain frame information only if needed.
   variants=[('',False),('',True),(qualifier,False),(qualifier,True)]
+  preserve_exact = match['only'] or (qualifier in ('not on the frame ', 'inside the frame ') and match['exclusive'])
+  if preserve_exact:
+   kept = '' if exact == expected else qualifier
+   replacement='the vertex '+kept+'where only regions '+match['names']+' meet'
+   if replacement!=match[0]:
+    changes.append({'kind':'shorter_unique_meeting_locator','before':match[0],'after':replacement,'vertex_id':next(iter(expected))})
+   return replacement
   kept,exclusive=next((q,e) for q,e in variants if locate(q,exact if e else common)==expected)
   replacement='the vertex '+kept+'where regions '+match['names']+' meet'+(' and no other labeled region meets' if exclusive else '')
   if replacement==match[0]:return match[0]

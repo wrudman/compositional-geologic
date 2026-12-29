@@ -116,6 +116,9 @@ def import_sources(state,requests):
 
 def directed(seed,n,tier,r,i):
  cid,p,f=r['condition_id'],r['property_level'],r['feature_level']
+ if cid=='C-092':
+  from constructive_C092_split_Nov27 import make_map
+  return make_map(seed,'balanced_'+tier,n,1+seed%3),'directed_line_hits'
  if cid=='C-100':
   from constructive_C100_ratio25_Dec11 import make_map
   return make_map(seed,n,int(p)),'protected_contacts'

@@ -152,7 +152,9 @@ def run(dataset_name='dataset.json'):
    if cid in {'C-065','C-067','C-025'}:
     group=inp['angles'];vals=[intangle(regions[a['region']],a['vertex_id']) for a in group];good(len(vals)==p,'angle input count')
     if cid=='C-065':good(', '.join(f'a{i+1}' for i in sorted(range(len(vals)),key=lambda i:vals[i]))==x['answer'],'angle size ranking')
-    elif cid=='C-067':good(f'a{max(range(len(vals)),key=lambda i:vals[i])+1}'==x['answer'],'largest angle')
+    elif cid=='C-067':
+     good(len({a['region'] for a in group})==1,'single angle owner')
+     good(f'a{max(range(len(vals)),key=lambda i:vals[i])+1}'==x['answer'],'largest angle')
     else:
      ds=[angle_direction(a['region'],a['vertex_id']) for a in group];good(all(v<=math.radians(15)+EPS for a,v in ds) and x['answer']==('Yes' if len({a for a,v in ds})==1 else 'No'),'angle opening directions')
    if cid=='C-021':

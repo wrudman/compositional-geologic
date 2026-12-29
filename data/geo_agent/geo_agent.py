@@ -40,7 +40,6 @@ import base64
 import json
 from io import BytesIO
 
-from openai import OpenAI
 
 import geo_env
 import copy
@@ -311,7 +310,7 @@ TOOLS = [
         "function": {
             "name": "measure",
             "description": (
-                "Measure a single thing and get back a single number.\n\n"
+                "Measure geometry or trace a region boundary.\n\n"
                 "what:\n"
                 "    \"distance\" a drawn line -> its length\n"
                 "               (or two points -> the straight-line distance between them)\n"
@@ -321,11 +320,12 @@ TOOLS = [
                 "    \"area\"    a region -> its area\n"
                 "    \"incident_edge_count\" one diagram vertex -> edges leaving the point, including frame edges, counting each edge once. Not for center points.\n"
                 "    \"convexity\" one region or merged union -> whether it is convex.\n"
+                "    \"angle_count\" one region -> number of interior angles\n"
                 "    \"edge_count\" a region -> how many boundary edges it has\n"
                 "    \"frame_edge_count\" a region -> how many of its edges lie on the frame\n"
                 "    \"regions\" the frame -> how many bounded regions are in the diagram\n"
+                "    \"partial_cycle\" trace one region from the first vertex to the second. Choose a direction and output. Counts exclude the endpoints and straight-through points. Left/right describes horizontal movement along each side.\n"
                 "    \"orientation\" three or more ordered vertices forming a simple closed cycle -> clockwise or counterclockwise\n\n"
-                "    Parallel: supply edges=[e1,e2] and what=parallel. Collinear edges are not parallel.\n"
                 "Examples:\n"
                 "    measure(L1, what=\"distance\")\n"
                 "    measure(p, edge, what=\"distance\") # shortest distance to a finite edge\n"
@@ -342,15 +342,16 @@ TOOLS = [
                 "properties": {
                     "what": {
                         "type": "string",
-                        "enum": ["distance", "angle", "area", "edge_count",
-                                 "frame_edge_count", "incident_edge_count", "convexity", "parallel", "regions", "orientation", "extension"],
+                        "enum": ["distance", "angle", "area", "angle_count", "edge_count",
+                                 "frame_edge_count", "incident_edge_count", "convexity", "regions", "orientation", "extension", "partial_cycle"],
                     },
                     "regions": {"type": "array", "items": {"type": "string"}},
                     "vertices": {
                         "type": "array", "items": {"type": "string"},
                         "description": "Labeled point names (v1 or centroid c1). Centroids support distance and orientation, not interior-angle measurement or incident edge count.",
                     },
-                    "edges": {"type": "array", "items": {"type": "string"}, "description": "For what=parallel, exactly two found edge labels."},
+                    "direction": {"type": "string", "enum": ["clockwise", "counterclockwise", "left", "right"], "description": "For partial_cycle. Left or right specifies the first edge."},
+                    "output": {"type": "string", "enum": ["directions", "vertices", "angles"], "description": "For partial_cycle. Return the Left/Right sequence, vertex count, or interior angle count."},
                     "area_sides": {"type":"string","enum":["above_below","left_right"],"description":"For area with a line: which two sides to measure. Default above_below."},
                     "edge": {"type": "string", "description": "A found edge label (e1, etc.). With what=distance, supply exactly one vertex/center in vertices to measure shortest distance to this finite edge."},
                     "line": {
@@ -515,6 +516,17 @@ def dispatch(env, name, args):
 
     if name == "measure":
         what = args["what"]
+        if what == "partial_cycle":
+            regions = args.get("regions", [])
+            vertices = args.get("vertices", [])
+            if len(regions) != 1 or len(vertices) != 2 or vertices[0] == vertices[1]:
+                raise ValueError("Choose one region and two distinct boundary vertices in start-to-end order.")
+            if args.get("output") not in ("directions", "angles", "vertices"):
+                raise ValueError("Choose directions, angles, or vertices as the trace output.")
+            env.select_region(regions[0])
+            for vertex in vertices:
+                env.select_vertex(_vertex_by_name(env, vertex))
+            return env.run("measure", {"what": what, "direction": args.get("direction"), "output": args["output"]})
         if what == "area" and args.get("line"):
             if len(args.get("regions",[]))!=1 or args.get("vertices") or args.get("edge") or args.get("edges"):
                 raise ValueError("Area by line requires one region and one full line.")
@@ -523,11 +535,7 @@ def dispatch(env, name, args):
         if what == "extension":
             return env.run("measure",{"what":what,"line":_line_by_name(env,args["line"])})
         if what == "parallel":
-            if len(args.get("edges", [])) != 2 or any(args.get(k) for k in ("vertices", "regions", "line", "edge")):
-                raise ValueError("Parallel requires exactly two edge labels.")
-            for label in args["edges"]:
-                env.select_edge(_edge_by_name(env, label))
-            return env.run("measure", {"what": what})
+            raise ValueError("Parallel measurement is temporarily disabled.")
         if what == "distance" and args.get("edge"):
             if len(args.get("vertices", [])) != 1 or args.get("regions") or args.get("line"):
                 raise ValueError("Point-to-edge distance requires one point and one edge.")
@@ -539,6 +547,8 @@ def dispatch(env, name, args):
                 raise ValueError("Convexity requires exactly one region or union.")
             env.select_region(args["regions"][0])
             return env.run("measure", {"what": what})
+        if what == "angle_count" and (len(args.get("regions", [])) != 1 or args.get("vertices") or args.get("edge") or args.get("line")):
+            raise ValueError("Angle count requires exactly one region.")
         if what == "incident_edge_count":
             if len(args.get("vertices", [])) != 1 or args.get("regions") or args.get("line"):
                 raise ValueError("Incident edge count requires exactly one diagram vertex.")
@@ -707,7 +717,9 @@ def run_episode(env, question, max_turns=8, client=None,
         raise ValueError(f"tool_mode must be one of {TOOL_MODES}, got {tool_mode!r}")
 
     env.question_text = question
-    client = client or OpenAI()
+    if client is None:
+        from openai import OpenAI
+        client = OpenAI()
     verbose = int(verbose)
     if show_images is None:
         show_images = verbose >= 1
@@ -833,7 +845,9 @@ def run_dataset(dataset_items, max_turns=8, client=None, verbose=False,
     own to run AnnotationEnv, a different addressing scheme, etc. A fresh env per
     item is mandatory: merge and draw mutate state.
     """
-    client = client or OpenAI()
+    if client is None:
+        from openai import OpenAI
+        client = OpenAI()
     env_factory = env_factory or (
         lambda item: geo_env.Env(num_regions=item["region_count"], seed=item["seed"]))
     results = []

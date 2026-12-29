@@ -57,6 +57,9 @@ def apportion(weights,count,seed):
 def prepare(item,root,graph=None):
  x=copy.deepcopy(item)
  if graph is None:graph=json.loads((Path(root)/x['graph_path']).read_text())
+ if x['condition_id']=='C-106':
+  from c106_edge_locators import apply_edge_descriptions
+  apply_edge_descriptions(x,graph)
  x['diagram_signature']=signature(graph);x['layout_metadata']=describe(graph,x)
  if x['layout_metadata']['region_count']!=x['region_count']:raise ValueError('Recorded region count does not match graph')
  x['answer_quota_category']=primary(x)

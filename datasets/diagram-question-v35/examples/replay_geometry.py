@@ -41,6 +41,29 @@ RECIPES = {
 def read(path):
     return json.loads(path.read_text())
 
+def replay_balanced_c092(item):
+    """Rebuild the native map from its accepted seed and verify the archived geometry."""
+    import contextlib
+    import io
+    from unittest.mock import patch
+    sys.path.insert(0, str(ROOT / 'generator'))
+    import DrawGraph
+    import Graph
+    import Split
+    from constructive_C092_split_Nov27 import make_map
+    from generate_full_dataset_Dec12 import graph_of
+    from trial_native_transactions_Dec11 import transactions
+
+    source = item['source_provenance']
+    with contextlib.redirect_stdout(io.StringIO()), patch.object(DrawGraph, 'DrawGraph', lambda *args: None), patch.object(Graph, 'smallDist', .04), patch.object(Split, 'MIN_AREA_THRESHOLD', .008), transactions():
+        model = make_map(source['seed'], source['mode'], item['region_count'], source['hit_count'])
+        archived = read(ROOT / item['graph_path'])
+        generated = graph_of(model)
+    for field in ('bounds', 'vertices', 'regions'):
+        if generated[field] != archived[field]:
+            raise ValueError(f"{item['item_id']} has a replay mismatch in {field}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('item_id')
@@ -50,6 +73,45 @@ def main():
     if key not in coverage:
         parser.error('Unknown item ID')
     item = next(x for x in read(ROOT / 'dataset.json')['items'] if x['item_id'] == key)
+    source = item.get('source_provenance', {})
+    if source.get('kind') in ('pair_boundary_bends', 'pair_frame_pockets', 'c121_background_bends'):
+        sys.path.insert(0, str(ROOT / 'generator'))
+        from count_pair_sampling import add_boundary_bends, small_equal_pair
+        if source['kind'] == 'pair_frame_pockets':
+            graph = small_equal_pair(source['seed'], item['region_count'])
+        else:
+            graph = add_boundary_bends(read(ROOT / source['base_graph_path']), source['offsets'])
+        saved = read(ROOT / item['graph_path'])
+        if any(graph[k] != saved[k] for k in ('bounds', 'vertices', 'regions')):
+            raise ValueError(f'{key}: geometry replay mismatch')
+        print(f'{key} geometry verified')
+        return
+    if source.get('kind') == 'balanced_c057':
+        graph = read(ROOT / source['base_graph_path'])
+        operation = source['operation']
+        vertices = {v['id']: v for v in graph['vertices']}
+        bend, anchor = vertices[operation['vertex']], vertices[operation['anchor']]
+        for axis in ('x', 'y'):
+            bend[axis] = anchor[axis] + operation['scale'] * (bend[axis] - anchor[axis])
+        for region in graph['regions']:
+            ring = region['vertex_ids']
+            corners = []
+            for i, vertex in enumerate(ring):
+                a, b, c = (vertices[j] for j in (ring[i-1], vertex, ring[(i+1) % len(ring)]))
+                turn = (b['x']-a['x'])*(c['y']-b['y']) - (b['y']-a['y'])*(c['x']-b['x'])
+                if abs(turn) > 1e-9:
+                    corners.append(vertex)
+            region['corner_vertex_ids'] = corners
+        archived = read(ROOT / item['graph_path'])
+        for field in ('vertices', 'regions', 'bounds'):
+            if graph[field] != archived[field]:
+                raise ValueError(f'{key}: replay mismatch in {field}')
+        print(f'{key} geometry verified')
+        return
+    if item.get('source_provenance', {}).get('kind') == 'balanced_c092':
+        replay_balanced_c092(item)
+        print(f'{key} geometry verified')
+        return
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         for folder in ('geometry_replay','native_replay','adaptive_replay','portfolio_replay','replay_inputs','archived_generator'):

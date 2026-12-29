@@ -973,6 +973,14 @@ class Env:
             elif tool == "measure":
                 w = modes["what"]
 
+                if w == "partial_cycle":
+                    face, = s["regions"]
+                    start, end = s["vertices"]
+                    direction, output = modes["direction"], modes["output"]
+                    value = T.measure(face, start, end, what=w, direction=direction, output=output)
+                    names = ", ".join(self.code_name(obj) for obj in (face, start, end))
+                    call = f'measure({names}, what="partial_cycle", direction={direction!r}, output={output!r})'
+                    return self._finish(tool, call, value, visualize=False)
                 if w == "extension" and modes.get("line"):
                     lname,line=modes["line"]
                     from extension_directions import question_extension_direction
@@ -1320,6 +1328,8 @@ def participant_output_for_tool(env, tool, call_str, result, output_text=None):
             return " ".join(f"Area {label} of {line_name}: **{result[label]:.4f}**." if label in ('left','right') else f"Area {label} {line_name}: **{result[label]:.4f}**." for label in labels)
         if what == "area":
             return f"Area of Region {args}: {emphasized}."
+        if what == "angle_count":
+            return f"Interior angles in region {args}: {emphasized}"
         if what in ("sides", "edge_count"):
             return f"The number of edges of Region {args}: {emphasized}."
         if what == "frame_edge_count":

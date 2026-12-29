@@ -613,15 +613,15 @@
   },
   {
     "item_id": "Dec12_000052",
-    "expected": "869f72cd5c22ab3671decf948f4b15f10e795e44e47dc4ef78bafad9215eaebd",
+    "expected": "9c04a9a7d498d4d29e45b449c3742d787b085f4cb0dcbdf6b38e531934a4f091",
     "mode": [
-      "new_oblique",
+      "directed_union_complex",
       null,
       true
     ],
     "match": true,
-    "actual": "869f72cd5c22ab3671decf948f4b15f10e795e44e47dc4ef78bafad9215eaebd",
-    "recipe": "recorded"
+    "actual": "9c04a9a7d498d4d29e45b449c3742d787b085f4cb0dcbdf6b38e531934a4f091",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_000053",
@@ -1669,14 +1669,14 @@
   },
   {
     "item_id": "Dec12_000140",
-    "expected": "c42883b2bb70c64f805cc4146eff51e6f50fd14d8a014bfd4d67e7565ba7b386",
+    "expected": "163e7c82dc991b1d65ed6b4f64b69a2f3403022ef75303609dca0dfb837ce959",
     "mode": [
-      "decagon_background",
+      "protected_widest_simple",
       null,
       false
     ],
     "match": true,
-    "actual": "c42883b2bb70c64f805cc4146eff51e6f50fd14d8a014bfd4d67e7565ba7b386",
+    "actual": "163e7c82dc991b1d65ed6b4f64b69a2f3403022ef75303609dca0dfb837ce959",
     "recipe": "clear"
   },
   {
@@ -2305,27 +2305,27 @@
   },
   {
     "item_id": "Dec12_000193",
-    "expected": "4c9f3cf4f67bcf9570f7c4c0d8db1519fe3c89029103cf8484c4c030cef9d3a8",
+    "expected": "5434f51233ea3381d72f67abf2d0a10c3865e0f7bb4209989fca8a28e3c034b5",
     "mode": [
-      "straight",
+      "protected_widest_complex",
       null,
       true
     ],
     "match": true,
-    "actual": "4c9f3cf4f67bcf9570f7c4c0d8db1519fe3c89029103cf8484c4c030cef9d3a8",
-    "recipe": "recorded"
+    "actual": "5434f51233ea3381d72f67abf2d0a10c3865e0f7bb4209989fca8a28e3c034b5",
+    "recipe": "exhaustive_glyph"
   },
   {
     "item_id": "Dec12_000194",
-    "expected": "e580b1cac6abd295a70a13b83ee0cd615a3740f62b073fdef134ef3558986d51",
+    "expected": "94932a5d0853911f6bf82b23ee4964ccc50476a4e502e5a63f095d09e7c6af65",
     "mode": [
-      "straight",
+      "independent_oblique",
       null,
       true
     ],
     "match": true,
-    "actual": "e580b1cac6abd295a70a13b83ee0cd615a3740f62b073fdef134ef3558986d51",
-    "recipe": "recorded"
+    "actual": "94932a5d0853911f6bf82b23ee4964ccc50476a4e502e5a63f095d09e7c6af65",
+    "recipe": "native"
   },
   {
     "item_id": "Dec12_000195",
@@ -2629,15 +2629,15 @@
   },
   {
     "item_id": "Dec12_000220",
-    "expected": "8bb7940632044752bf847fbd07fa8e2fa4cba0bbcd7e290c8a427615fb1a0496",
-    "mode": [
-      null,
-      null,
-      true
-    ],
+    "expected": "aa558faf5809b4e2cc06bd2d0ee6a160938dc4c82c77096b5b216dacac80a610",
+    "actual": "aa558faf5809b4e2cc06bd2d0ee6a160938dc4c82c77096b5b216dacac80a610",
     "match": true,
-    "actual": "8bb7940632044752bf847fbd07fa8e2fa4cba0bbcd7e290c8a427615fb1a0496",
-    "recipe": "recorded"
+    "recipe": "clear",
+    "mode": [
+      "balanced_simple",
+      null,
+      false
+    ]
   },
   {
     "item_id": "Dec12_000221",
@@ -3493,15 +3493,15 @@
   },
   {
     "item_id": "Dec12_000292",
-    "expected": "d0f609d9a57f19aec8a7b50b6fcafb1ffd86c63a1f6a0dfb31267a264194ca24",
-    "mode": [
-      null,
-      null,
-      true
-    ],
+    "expected": "4b0faaf246a44d3ea8f9393d2a95909accce4b5c9b5da9219a35f42a7b0cda49",
+    "actual": "4b0faaf246a44d3ea8f9393d2a95909accce4b5c9b5da9219a35f42a7b0cda49",
     "match": true,
-    "actual": "d0f609d9a57f19aec8a7b50b6fcafb1ffd86c63a1f6a0dfb31267a264194ca24",
-    "recipe": "recorded"
+    "recipe": "clear",
+    "mode": [
+      "balanced_simple",
+      null,
+      false
+    ]
   },
   {
     "item_id": "Dec12_000293",
@@ -4465,15 +4465,15 @@
   },
   {
     "item_id": "Dec12_000373",
-    "expected": "29e6c587d9f1a0052aa8e2b3c717b28a79f2dca674e33ad7ef9bddfdb4db9198",
+    "expected": "9aac0552e4db216477a972672ff9014593194697f13a2270ad97efcd1e8eafce",
+    "actual": "9aac0552e4db216477a972672ff9014593194697f13a2270ad97efcd1e8eafce",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "29e6c587d9f1a0052aa8e2b3c717b28a79f2dca674e33ad7ef9bddfdb4db9198",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_000374",
@@ -4489,15 +4489,15 @@
   },
   {
     "item_id": "Dec12_000375",
-    "expected": "c846d8e0e2620b04fea778a381c520ac11b71407cc25f076c740f36086fe6f0e",
+    "expected": "a1320528a211a4c85adbffad2e3551d0cb7ad1b6690753003a1174aed5b8955f",
     "mode": [
-      "independent_oblique",
+      "three_bends",
       null,
       false
     ],
     "match": true,
-    "actual": "c846d8e0e2620b04fea778a381c520ac11b71407cc25f076c740f36086fe6f0e",
-    "recipe": "recorded"
+    "actual": "a1320528a211a4c85adbffad2e3551d0cb7ad1b6690753003a1174aed5b8955f",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_000376",
@@ -4609,15 +4609,15 @@
   },
   {
     "item_id": "Dec12_000385",
-    "expected": "1f79262ffc1781631ea362c6c3edc79e007cf3c313660f1f86857be1b505ced8",
+    "expected": "fda61ec074c89e8ec34beaa52ab676a19f340afc50729dafc6c4e2faa419cdb7",
     "mode": [
-      "independent_straight",
+      "three_bends",
       null,
       false
     ],
     "match": true,
-    "actual": "1f79262ffc1781631ea362c6c3edc79e007cf3c313660f1f86857be1b505ced8",
-    "recipe": "recorded"
+    "actual": "fda61ec074c89e8ec34beaa52ab676a19f340afc50729dafc6c4e2faa419cdb7",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_000386",
@@ -5221,15 +5221,15 @@
   },
   {
     "item_id": "Dec12_000436",
-    "expected": "15875f90594e364e8b8085d408d3eefc8a146797e4259184eecf4e3e55bf7370",
+    "expected": "e7cb117cad145a921af47274b68b93a5a1a5f8c791fdb7cdcda39d02a7275181",
     "mode": [
-      "large_face_native_simple",
+      "three_bends",
       null,
       false
     ],
     "match": true,
-    "actual": "15875f90594e364e8b8085d408d3eefc8a146797e4259184eecf4e3e55bf7370",
-    "recipe": "recorded"
+    "actual": "e7cb117cad145a921af47274b68b93a5a1a5f8c791fdb7cdcda39d02a7275181",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_000437",
@@ -5581,27 +5581,27 @@
   },
   {
     "item_id": "Dec12_000466",
-    "expected": "dff2cb831b5064cdd6895eddc3d53e83927bac26f5e37164de34a204b6600c2e",
+    "expected": "c55fa88b017e38a9d455ccf724f3c8da4bc4b5ad089c6a549babae28d5b921c6",
+    "actual": "c55fa88b017e38a9d455ccf724f3c8da4bc4b5ad089c6a549babae28d5b921c6",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_straight",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "dff2cb831b5064cdd6895eddc3d53e83927bac26f5e37164de34a204b6600c2e",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_000467",
-    "expected": "a7f8ef704cc5ddd31618106fd0236045f2983f39692df5ad830697aadf91161a",
+    "expected": "7cf119127e00c172ec43a2f28aa236f989e528d627785f56f455f5d9e14b8ae3",
+    "actual": "7cf119127e00c172ec43a2f28aa236f989e528d627785f56f455f5d9e14b8ae3",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_straight",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "a7f8ef704cc5ddd31618106fd0236045f2983f39692df5ad830697aadf91161a",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_000468",
@@ -5893,15 +5893,15 @@
   },
   {
     "item_id": "Dec12_000492",
-    "expected": "122ae5b94e4d6a6e1ed05872a11086dacd6578271956ec792b0d38ae5f83a2d5",
+    "expected": "6780017e7106d44afb62140e2192d777ef5f4aedb5c9d4b230c67ed65503037d",
     "mode": [
-      "independent_straight",
+      null,
       null,
       false
     ],
     "match": true,
-    "actual": "122ae5b94e4d6a6e1ed05872a11086dacd6578271956ec792b0d38ae5f83a2d5",
-    "recipe": "recorded"
+    "actual": "6780017e7106d44afb62140e2192d777ef5f4aedb5c9d4b230c67ed65503037d",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_000493",
@@ -6097,15 +6097,15 @@
   },
   {
     "item_id": "Dec12_000509",
-    "expected": "bffc1119a10fce6abb0a8da573b3475093264607ddad804c7bc148557d1ac050",
+    "expected": "3faba6f0c648e4e9fe83a882deea9ae0e3fca8fea3ededf3a93daabb4673646e",
+    "actual": "3faba6f0c648e4e9fe83a882deea9ae0e3fca8fea3ededf3a93daabb4673646e",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_straight",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "bffc1119a10fce6abb0a8da573b3475093264607ddad804c7bc148557d1ac050",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_000510",
@@ -6457,15 +6457,15 @@
   },
   {
     "item_id": "Dec12_000539",
-    "expected": "591e82351c0a49ba508cf9468bed6057dac577f99153bc8106dce130caa0a16f",
+    "expected": "19e5cdaa2ae749ccf4b85f89d9bea9f14ca1e241d001cdc3f54d564d67a60b91",
+    "actual": "19e5cdaa2ae749ccf4b85f89d9bea9f14ca1e241d001cdc3f54d564d67a60b91",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "straight",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "591e82351c0a49ba508cf9468bed6057dac577f99153bc8106dce130caa0a16f",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_000540",
@@ -6529,14 +6529,14 @@
   },
   {
     "item_id": "Dec12_000545",
-    "expected": "3b890ad9bd54a20c6bdd2f723f4da80b80b1c86f71f264be09185280da648f03",
+    "expected": "77189b245c847a33574c834e565acb8f8c066ae1f9038c2784237e1dcef9eb58",
     "mode": [
-      "independent_oblique",
-      null,
+      "native_two_neighbor_extension_v5",
+      "clearance and padded-glyph search with original seeded center fallback; original 32px minimum and containment check",
       false
     ],
     "match": true,
-    "actual": "3b890ad9bd54a20c6bdd2f723f4da80b80b1c86f71f264be09185280da648f03",
+    "actual": "77189b245c847a33574c834e565acb8f8c066ae1f9038c2784237e1dcef9eb58",
     "recipe": "recorded"
   },
   {
@@ -7597,15 +7597,15 @@
   },
   {
     "item_id": "Dec12_000634",
-    "expected": "e2b55cdf3979d8c7e705df96ca442dd601da82e83a5ef699cd3a275f2fc9031c",
+    "expected": "748721ad7075c61a562c62b60ec720eaabd864032b71b7ff3f1d4561fd6d21d7",
+    "actual": "748721ad7075c61a562c62b60ec720eaabd864032b71b7ff3f1d4561fd6d21d7",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "e2b55cdf3979d8c7e705df96ca442dd601da82e83a5ef699cd3a275f2fc9031c",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_000635",
@@ -7669,14 +7669,14 @@
   },
   {
     "item_id": "Dec12_000640",
-    "expected": "650abaa839f4a7f0cee10818790696591acea7a76034ab6011e49e6e9862dd71",
+    "expected": "e2b55cdf3979d8c7e705df96ca442dd601da82e83a5ef699cd3a275f2fc9031c",
     "mode": [
       "independent_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "650abaa839f4a7f0cee10818790696591acea7a76034ab6011e49e6e9862dd71",
+    "actual": "e2b55cdf3979d8c7e705df96ca442dd601da82e83a5ef699cd3a275f2fc9031c",
     "recipe": "recorded"
   },
   {
@@ -7789,14 +7789,14 @@
   },
   {
     "item_id": "Dec12_000650",
-    "expected": "da160af4be9ab43de126e0c94be848ae0bf19fe9859e31c55d2d3b01268c7cb8",
+    "expected": "dd4eb8388303069f7d9e87e28cbea9b9ffc468329e23661fb6feaa5a57b569e7",
     "mode": [
       "independent_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "da160af4be9ab43de126e0c94be848ae0bf19fe9859e31c55d2d3b01268c7cb8",
+    "actual": "dd4eb8388303069f7d9e87e28cbea9b9ffc468329e23661fb6feaa5a57b569e7",
     "recipe": "recorded"
   },
   {
@@ -8437,15 +8437,15 @@
   },
   {
     "item_id": "Dec12_000704",
-    "expected": "7ca2cc1f02861d1cef55e5b3763bdcadde4d955e1fdda138c591931ac116edeb",
+    "expected": "26fc1e95f3c9aa99eaecbf52fcf941273e746f173938316489d2c9d63f37cc01",
+    "actual": "26fc1e95f3c9aa99eaecbf52fcf941273e746f173938316489d2c9d63f37cc01",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_straight",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "7ca2cc1f02861d1cef55e5b3763bdcadde4d955e1fdda138c591931ac116edeb",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_000705",
@@ -8905,14 +8905,14 @@
   },
   {
     "item_id": "Dec12_000743",
-    "expected": "75c5c4541ded99201287057cbade4ee324070ef88449e38fa51c736708460989",
+    "expected": "a7cf40fac86832f1ad8ed5b2e3ad6d892acb988113d138537116d8dc1259acb3",
     "mode": [
       "independent_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "75c5c4541ded99201287057cbade4ee324070ef88449e38fa51c736708460989",
+    "actual": "a7cf40fac86832f1ad8ed5b2e3ad6d892acb988113d138537116d8dc1259acb3",
     "recipe": "recorded"
   },
   {
@@ -9241,15 +9241,15 @@
   },
   {
     "item_id": "Dec12_000771",
-    "expected": "ebc85be47a8107f2f9450e4d0816536d7e07e9c893b8c583a95f478d01b2a7e9",
+    "expected": "381ed44cd060d3d7a7334d99b3bea2f7d525cb57289d070b0ddaae9116bebc6c",
+    "actual": "381ed44cd060d3d7a7334d99b3bea2f7d525cb57289d070b0ddaae9116bebc6c",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "ebc85be47a8107f2f9450e4d0816536d7e07e9c893b8c583a95f478d01b2a7e9",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_000772",
@@ -10285,15 +10285,15 @@
   },
   {
     "item_id": "Dec12_000858",
-    "expected": "eaa3ce89a807662cea0980ff06d27ecd2fcae273a1ca53b444f033f15d45fb70",
+    "expected": "86ca7e9fc3af2a0d28ae2ed26212e5d6ab6bc5d3c9cb7d6872fe4a613707d59f",
+    "actual": "86ca7e9fc3af2a0d28ae2ed26212e5d6ab6bc5d3c9cb7d6872fe4a613707d59f",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "eaa3ce89a807662cea0980ff06d27ecd2fcae273a1ca53b444f033f15d45fb70",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_000859",
@@ -10573,15 +10573,15 @@
   },
   {
     "item_id": "Dec12_000882",
-    "expected": "a1bcbe4867cd35f8d763de4319c49a489f9d688bd0ca28bdc4b34fa54d4d809a",
+    "expected": "4d163193a5723c6e861360552648f4485a2976e0f0c2a4a49fd4734ac15dd2ef",
     "mode": [
-      "independent_oblique",
-      null,
+      "c121_background_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "a1bcbe4867cd35f8d763de4319c49a489f9d688bd0ca28bdc4b34fa54d4d809a",
-    "recipe": "recorded"
+    "actual": "4d163193a5723c6e861360552648f4485a2976e0f0c2a4a49fd4734ac15dd2ef",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_000883",
@@ -10861,15 +10861,15 @@
   },
   {
     "item_id": "Dec12_000906",
-    "expected": "fcf8193682742a1ba7dc57e78948252a015b06f8d01837acac12df1288199d40",
+    "expected": "a5b88414f6afb5800ae48b01e445cd1daf2d6fd8c39d63fae9f1bb1c0e032cdf",
+    "actual": "a5b88414f6afb5800ae48b01e445cd1daf2d6fd8c39d63fae9f1bb1c0e032cdf",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "fcf8193682742a1ba7dc57e78948252a015b06f8d01837acac12df1288199d40",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_000907",
@@ -10957,14 +10957,14 @@
   },
   {
     "item_id": "Dec12_000914",
-    "expected": "d477b392c44b904dc5e86110fb0dbc6895a0bde53d35ea82a7c242ea5ceb3dce",
+    "expected": "9fb542899705609e36252afe21734f91c7b3f90c8dd775fd69d7c03dc19bbb2f",
     "mode": [
       "independent_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "d477b392c44b904dc5e86110fb0dbc6895a0bde53d35ea82a7c242ea5ceb3dce",
+    "actual": "9fb542899705609e36252afe21734f91c7b3f90c8dd775fd69d7c03dc19bbb2f",
     "recipe": "recorded"
   },
   {
@@ -11257,15 +11257,15 @@
   },
   {
     "item_id": "Dec12_000939",
-    "expected": "592ede7fb8a023baf14a4b008bfa03837940a6c1719d6235b6e6ef594c1215d6",
+    "expected": "3de2487ddf93015a50a357078f5081a325b825e7ee4ece0136383b78fda6f182",
+    "actual": "3de2487ddf93015a50a357078f5081a325b825e7ee4ece0136383b78fda6f182",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "592ede7fb8a023baf14a4b008bfa03837940a6c1719d6235b6e6ef594c1215d6",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_000940",
@@ -12421,15 +12421,15 @@
   },
   {
     "item_id": "Dec12_001036",
-    "expected": "5324c653e820fbb8f990b4601a14db6dec3c4165a6bcf47f99fa375473e2879d",
+    "expected": "7b32cb8bc2ac84977856d0af9f47e5c50eec3b349bb7e23af0d7d11bdb74b946",
+    "actual": "7b32cb8bc2ac84977856d0af9f47e5c50eec3b349bb7e23af0d7d11bdb74b946",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_straight",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "5324c653e820fbb8f990b4601a14db6dec3c4165a6bcf47f99fa375473e2879d",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_001037",
@@ -12853,14 +12853,14 @@
   },
   {
     "item_id": "Dec12_001072",
-    "expected": "30974dd2f6c47dfd089824d8fed7780400a9516e9ab906dba45892dfd132250a",
+    "expected": "8bb7940632044752bf847fbd07fa8e2fa4cba0bbcd7e290c8a427615fb1a0496",
     "mode": [
-      "independent_oblique",
+      null,
       null,
       false
     ],
     "match": true,
-    "actual": "30974dd2f6c47dfd089824d8fed7780400a9516e9ab906dba45892dfd132250a",
+    "actual": "8bb7940632044752bf847fbd07fa8e2fa4cba0bbcd7e290c8a427615fb1a0496",
     "recipe": "clear"
   },
   {
@@ -13189,15 +13189,15 @@
   },
   {
     "item_id": "Dec12_001100",
-    "expected": "c9a5647d00f2d645a872f3668eba6e518b9ce98ce96c5de001808a83055ab622",
+    "expected": "45db8cec71f0d0f5a5c592efdcd3904508c7c06a6b6b5985e284b4eb6b4b9a20",
     "mode": [
-      "independent_straight",
+      null,
       null,
       false
     ],
     "match": true,
-    "actual": "c9a5647d00f2d645a872f3668eba6e518b9ce98ce96c5de001808a83055ab622",
-    "recipe": "recorded"
+    "actual": "45db8cec71f0d0f5a5c592efdcd3904508c7c06a6b6b5985e284b4eb6b4b9a20",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_001101",
@@ -14317,14 +14317,14 @@
   },
   {
     "item_id": "Dec12_001194",
-    "expected": "8d8f52dbd8d6fb5a0b4caeba66d5a89bfac809bab9390f88edd349f92eacb4c6",
+    "expected": "02fb0bcd396e3c69b3638cfde9ccd9dbf8327aaa52abe17063366abce1a675ab",
     "mode": [
-      "native_mixed_topology",
+      "independent_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "8d8f52dbd8d6fb5a0b4caeba66d5a89bfac809bab9390f88edd349f92eacb4c6",
+    "actual": "02fb0bcd396e3c69b3638cfde9ccd9dbf8327aaa52abe17063366abce1a675ab",
     "recipe": "recorded"
   },
   {
@@ -14929,15 +14929,15 @@
   },
   {
     "item_id": "Dec12_001245",
-    "expected": "1e0f4c30ef6587d6b49e6456d8f9f0500ba0683fb8dc6298f576e472efd4be65",
+    "expected": "9e27a3b30aa185d27498fcc000264f4e10c8b30a41801b5ccf5dd64e14ff654b",
+    "actual": "9e27a3b30aa185d27498fcc000264f4e10c8b30a41801b5ccf5dd64e14ff654b",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_straight",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "1e0f4c30ef6587d6b49e6456d8f9f0500ba0683fb8dc6298f576e472efd4be65",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_001246",
@@ -15349,15 +15349,15 @@
   },
   {
     "item_id": "Dec12_001280",
-    "expected": "052fb4e97d5398b7116fa670a514ab3c8204126924dae78915852e1b23802a4b",
+    "expected": "11148080c64f659116a725d7c2ebd7bfb2ea666b39a9dc19b0af9229a45d1c65",
+    "actual": "11148080c64f659116a725d7c2ebd7bfb2ea666b39a9dc19b0af9229a45d1c65",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "straight",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "052fb4e97d5398b7116fa670a514ab3c8204126924dae78915852e1b23802a4b",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_001281",
@@ -16693,15 +16693,15 @@
   },
   {
     "item_id": "Dec12_001392",
-    "expected": "b6274c28d1d132242d45683aad093d6f5b394416dedec1bdbec664e61d428904",
+    "expected": "00bd1b4defa552c91cf1015dcbd0a7deada5d51ae7fa4489f4f8c1663d2a6e55",
+    "actual": "00bd1b4defa552c91cf1015dcbd0a7deada5d51ae7fa4489f4f8c1663d2a6e55",
+    "match": true,
+    "recipe": "exhaustive_glyph",
     "mode": [
-      "independent_oblique",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "b6274c28d1d132242d45683aad093d6f5b394416dedec1bdbec664e61d428904",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_001393",
@@ -17341,15 +17341,15 @@
   },
   {
     "item_id": "Dec12_001446",
-    "expected": "ca6329ad3d6fea507718146e495319286e4a67ff7047a9d6cea21a61ce4c2c62",
+    "expected": "d442f325ae400d8505f0d832d4b9d38f5664dc80d7d205f5719d037008ba25ca",
+    "actual": "d442f325ae400d8505f0d832d4b9d38f5664dc80d7d205f5719d037008ba25ca",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "ca6329ad3d6fea507718146e495319286e4a67ff7047a9d6cea21a61ce4c2c62",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_001447",
@@ -19009,15 +19009,15 @@
   },
   {
     "item_id": "Dec12_001585",
-    "expected": "316692ecc36d11bf304d1d3dacf97c1dd4b636e8b345310fd925f109818d5667",
+    "expected": "b0ed99e608a0a41f15880d31ca00b3c08765df8ec4c4aaf5e1baf87ad31b7394",
+    "actual": "b0ed99e608a0a41f15880d31ca00b3c08765df8ec4c4aaf5e1baf87ad31b7394",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "316692ecc36d11bf304d1d3dacf97c1dd4b636e8b345310fd925f109818d5667",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_001586",
@@ -19189,15 +19189,15 @@
   },
   {
     "item_id": "Dec12_001600",
-    "expected": "e5bc732a341ecf889301ef553ab1d36343ffe51cc94be9f7e124b5b51ea4b3bf",
+    "expected": "eb4b7d6180d4af84874ac01e6a2412eca94e141b8d25e11c61ef361723adb1fc",
+    "actual": "eb4b7d6180d4af84874ac01e6a2412eca94e141b8d25e11c61ef361723adb1fc",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "e5bc732a341ecf889301ef553ab1d36343ffe51cc94be9f7e124b5b51ea4b3bf",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_001601",
@@ -19225,15 +19225,15 @@
   },
   {
     "item_id": "Dec12_001603",
-    "expected": "8da9aaa4ac67821f9985ac5ba8093ba92a9ad70987d71aa7fec90b6bbfb10b53",
+    "expected": "1c353a964e0e19d14e8e33e5c3fb9ac4b48d7de788ee84c74d8bf9d34ad09ffb",
     "mode": [
-      "independent_straight",
+      "three_bends",
       null,
       false
     ],
     "match": true,
-    "actual": "8da9aaa4ac67821f9985ac5ba8093ba92a9ad70987d71aa7fec90b6bbfb10b53",
-    "recipe": "recorded"
+    "actual": "1c353a964e0e19d14e8e33e5c3fb9ac4b48d7de788ee84c74d8bf9d34ad09ffb",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_001604",
@@ -19849,14 +19849,14 @@
   },
   {
     "item_id": "Dec12_001655",
-    "expected": "d3a3a7a17b9bbcdce1aa2a35c8da7bccf4b59dabe5a562fb256fa2ddbf7ca770",
+    "expected": "da1f4746c8a1bbee00cfa62d1738fbe0ba1bb52c7567d431014aa8887f87b679",
     "mode": [
       "independent_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "d3a3a7a17b9bbcdce1aa2a35c8da7bccf4b59dabe5a562fb256fa2ddbf7ca770",
+    "actual": "da1f4746c8a1bbee00cfa62d1738fbe0ba1bb52c7567d431014aa8887f87b679",
     "recipe": "recorded"
   },
   {
@@ -20077,14 +20077,14 @@
   },
   {
     "item_id": "Dec12_001674",
-    "expected": "6d55e28259718c2ee98dd5d2836affbac90354fdbe847ca48ad85bf936f1ff93",
+    "expected": "bf9ef5ce3fa651976edef5c43a469b5535c41484dd77bb630688528ca5e7bdba",
     "mode": [
       "independent_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "6d55e28259718c2ee98dd5d2836affbac90354fdbe847ca48ad85bf936f1ff93",
+    "actual": "bf9ef5ce3fa651976edef5c43a469b5535c41484dd77bb630688528ca5e7bdba",
     "recipe": "recorded"
   },
   {
@@ -21553,15 +21553,15 @@
   },
   {
     "item_id": "Dec12_001797",
-    "expected": "7d245e193b0977c8ed46638ee252a7ac28f6a524222d6c19e8879932a04bf15d",
+    "expected": "5bbd5ec208d14cccd4f94ef894c31e6e913fa57452430dd6873d9423ecade6fb",
+    "actual": "5bbd5ec208d14cccd4f94ef894c31e6e913fa57452430dd6873d9423ecade6fb",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "7d245e193b0977c8ed46638ee252a7ac28f6a524222d6c19e8879932a04bf15d",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_001798",
@@ -21697,14 +21697,14 @@
   },
   {
     "item_id": "Dec12_001809",
-    "expected": "bc69d1e0707538b9f48f7ecdffa75971ff89e51f7cf8b9fe88db3bfee4070317",
+    "expected": "0cd420ad7680ae3059a5377de8e8bd05f76a09d04204760e5c2f15c273363d76",
     "mode": [
-      "protected_contacts",
+      "independent_straight",
       null,
       false
     ],
     "match": true,
-    "actual": "bc69d1e0707538b9f48f7ecdffa75971ff89e51f7cf8b9fe88db3bfee4070317",
+    "actual": "0cd420ad7680ae3059a5377de8e8bd05f76a09d04204760e5c2f15c273363d76",
     "recipe": "recorded"
   },
   {
@@ -22633,15 +22633,15 @@
   },
   {
     "item_id": "Dec12_001887",
-    "expected": "6a97af55d60198387af1e755db619646d289124e7215b6ca14d96db0b43b1d3c",
+    "expected": "891cabf6c2c08962cf514373e4d8dc2a5a2d4c6ff5fcb2555187aff46e7781ab",
+    "actual": "891cabf6c2c08962cf514373e4d8dc2a5a2d4c6ff5fcb2555187aff46e7781ab",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_straight",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "6a97af55d60198387af1e755db619646d289124e7215b6ca14d96db0b43b1d3c",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_001888",
@@ -23017,14 +23017,14 @@
   },
   {
     "item_id": "Dec12_001919",
-    "expected": "6e776c3f9f85e84ccb72786e77fccc362094419be4ec35d84c048cdedb86788d",
+    "expected": "7513dfbe985cf5d501f6b0814a0b65b66aff3a569ffa3fcffed41ac3ce3fcd97",
     "mode": [
       "independent_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "6e776c3f9f85e84ccb72786e77fccc362094419be4ec35d84c048cdedb86788d",
+    "actual": "7513dfbe985cf5d501f6b0814a0b65b66aff3a569ffa3fcffed41ac3ce3fcd97",
     "recipe": "recorded"
   },
   {
@@ -23605,15 +23605,15 @@
   },
   {
     "item_id": "Dec12_001968",
-    "expected": "ceca22b84fff789b10239990f9c24a42e12cfaff6418ab4d8b92018cebfcb1c1",
+    "expected": "5cf9af93d4453c59a059af17873f7f0262488c53eb41055a1aeb2f72aaeb318c",
+    "actual": "5cf9af93d4453c59a059af17873f7f0262488c53eb41055a1aeb2f72aaeb318c",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "ceca22b84fff789b10239990f9c24a42e12cfaff6418ab4d8b92018cebfcb1c1",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_001969",
@@ -24313,14 +24313,14 @@
   },
   {
     "item_id": "Dec12_002027",
-    "expected": "7de1190c42a9ed6138a6943deec7d7ae97cda291bab62b8ea853a6b9cd895260",
+    "expected": "7be667307ec39735363ef4a22faeca63113fbf1ea8a3c6108e57d39e3a5b092f",
     "mode": [
-      "independent_oblique",
-      null,
+      "adaptive_native_junction",
+      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
       false
     ],
     "match": true,
-    "actual": "7de1190c42a9ed6138a6943deec7d7ae97cda291bab62b8ea853a6b9cd895260",
+    "actual": "7be667307ec39735363ef4a22faeca63113fbf1ea8a3c6108e57d39e3a5b092f",
     "recipe": "recorded"
   },
   {
@@ -24541,15 +24541,15 @@
   },
   {
     "item_id": "Dec12_002046",
-    "expected": "9f1bcc2dc7cb67540b487c1a1ada578632997cc5339262d986cabf860c1bd43e",
+    "expected": "00dc89b32bc6c7100a0d7b5514987b82d15b9267344375b5a5600b7d48c3a93a",
+    "actual": "00dc89b32bc6c7100a0d7b5514987b82d15b9267344375b5a5600b7d48c3a93a",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_straight",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "9f1bcc2dc7cb67540b487c1a1ada578632997cc5339262d986cabf860c1bd43e",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002047",
@@ -24637,14 +24637,14 @@
   },
   {
     "item_id": "Dec12_002054",
-    "expected": "6e68185f3412bc6d543c3d29af320b5ad827b02e6ca1cc7d62c2a0f0ee48be27",
+    "expected": "ba4d9ec5832ab95bc8e3a7d1f349235e2dec1aeebc5611893124c36bec03345f",
     "mode": [
       "independent_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "6e68185f3412bc6d543c3d29af320b5ad827b02e6ca1cc7d62c2a0f0ee48be27",
+    "actual": "ba4d9ec5832ab95bc8e3a7d1f349235e2dec1aeebc5611893124c36bec03345f",
     "recipe": "recorded"
   },
   {
@@ -24721,15 +24721,15 @@
   },
   {
     "item_id": "Dec12_002061",
-    "expected": "683a9ccbbec26665937a16021e967f675179252d94fcb0e5f3a0b28e7442828c",
+    "expected": "f1370e26e6ff6a569bed30d2afaaa71735abf36d172426f34d4b2f7046e2cedc",
+    "actual": "f1370e26e6ff6a569bed30d2afaaa71735abf36d172426f34d4b2f7046e2cedc",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "683a9ccbbec26665937a16021e967f675179252d94fcb0e5f3a0b28e7442828c",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002062",
@@ -25405,15 +25405,15 @@
   },
   {
     "item_id": "Dec12_002118",
-    "expected": "2199a2c0975f265df276e4750802289071c698554796d1bd927fe18b65ebb018",
+    "expected": "70f2d6cefc88f7d0a66877a598b7ce801dfd092d0603c670f3522d1aa9a22447",
+    "actual": "70f2d6cefc88f7d0a66877a598b7ce801dfd092d0603c670f3522d1aa9a22447",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "2199a2c0975f265df276e4750802289071c698554796d1bd927fe18b65ebb018",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002119",
@@ -26305,15 +26305,15 @@
   },
   {
     "item_id": "Dec12_002193",
-    "expected": "22a4212de3b9c184cdf657ff9af7fd4f3e83961661ac728c162e763091839d74",
+    "expected": "537c13d72851d2c4c8778626c4f0856e8b32e8c08e56e94db6f0ac946e8bbb3c",
+    "actual": "537c13d72851d2c4c8778626c4f0856e8b32e8c08e56e94db6f0ac946e8bbb3c",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "22a4212de3b9c184cdf657ff9af7fd4f3e83961661ac728c162e763091839d74",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002194",
@@ -26353,15 +26353,15 @@
   },
   {
     "item_id": "Dec12_002197",
-    "expected": "af74adc79d60e946c3f86fd143c0aa9235d4e80607d1a9845984fd0976ca783f",
+    "expected": "b5e5f23cc79a6236cb2ef93d9f9e22ca6e88ed797f4278f52ada8b4c64fc2086",
+    "actual": "b5e5f23cc79a6236cb2ef93d9f9e22ca6e88ed797f4278f52ada8b4c64fc2086",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "af74adc79d60e946c3f86fd143c0aa9235d4e80607d1a9845984fd0976ca783f",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002198",
@@ -26797,15 +26797,15 @@
   },
   {
     "item_id": "Dec12_002234",
-    "expected": "343a39b7fc93c71e2ca537dd03f7c637b3a03106837cf517ff3abd0f5dec794c",
+    "expected": "08f47ee5238a885a3f8e8cc6f7f466b6431260284964c4184eedeec2c0baa57e",
     "mode": [
-      "independent_oblique",
-      null,
+      "c121_background_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "343a39b7fc93c71e2ca537dd03f7c637b3a03106837cf517ff3abd0f5dec794c",
-    "recipe": "recorded"
+    "actual": "08f47ee5238a885a3f8e8cc6f7f466b6431260284964c4184eedeec2c0baa57e",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_002235",
@@ -26977,15 +26977,15 @@
   },
   {
     "item_id": "Dec12_002249",
-    "expected": "ebae52626bd789ec3cd0c704e8cb76282a97f67eb1a07d80e481a3866a037d2c",
+    "expected": "a49f40606401b545cae8947854fc735b34fde7b21cf4f8bda8044ced5ccfd6f5",
+    "actual": "a49f40606401b545cae8947854fc735b34fde7b21cf4f8bda8044ced5ccfd6f5",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "ebae52626bd789ec3cd0c704e8cb76282a97f67eb1a07d80e481a3866a037d2c",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002250",
@@ -27373,15 +27373,15 @@
   },
   {
     "item_id": "Dec12_002282",
-    "expected": "197f3b5a37fb95b48ab8a66deed59e7bdea170878de2306a6b68dd5393b6ea3d",
+    "expected": "1656d98e06d4fdaaf08e15dd324292463efbe22a4de1fde3eb4a32a7a7cfac2d",
+    "actual": "1656d98e06d4fdaaf08e15dd324292463efbe22a4de1fde3eb4a32a7a7cfac2d",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_straight",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "197f3b5a37fb95b48ab8a66deed59e7bdea170878de2306a6b68dd5393b6ea3d",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002283",
@@ -27949,15 +27949,15 @@
   },
   {
     "item_id": "Dec12_002330",
-    "expected": "646074dbb2f51f512c41e7a9bf10e36ff9dc245180fbcefce72d5660cde3797e",
+    "expected": "ab543a658837228f9806ff09364cedc097ee0ef96f6936724574061e129c567d",
+    "actual": "ab543a658837228f9806ff09364cedc097ee0ef96f6936724574061e129c567d",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "646074dbb2f51f512c41e7a9bf10e36ff9dc245180fbcefce72d5660cde3797e",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002331",
@@ -27985,15 +27985,15 @@
   },
   {
     "item_id": "Dec12_002333",
-    "expected": "afa07d194816eab19b8b3643bd13c2aa8a77240d3ee1c371c46b4e19efea5ae6",
+    "expected": "e5cbe15aee580ce8ec473bc7d841f051816ed89888cb8a129d586580996dff2e",
+    "actual": "e5cbe15aee580ce8ec473bc7d841f051816ed89888cb8a129d586580996dff2e",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "afa07d194816eab19b8b3643bd13c2aa8a77240d3ee1c371c46b4e19efea5ae6",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002334",
@@ -28489,15 +28489,15 @@
   },
   {
     "item_id": "Dec12_002375",
-    "expected": "843a1c832a5619cec98daa9d69c9e8d2dd17bae7215a7d1d826563877184626c",
+    "expected": "82b2b1400944c53d398c40ed3d35779d4e6c09eeb7344312e07b3ceb60780f51",
+    "actual": "82b2b1400944c53d398c40ed3d35779d4e6c09eeb7344312e07b3ceb60780f51",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "843a1c832a5619cec98daa9d69c9e8d2dd17bae7215a7d1d826563877184626c",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002376",
@@ -28561,15 +28561,15 @@
   },
   {
     "item_id": "Dec12_002381",
-    "expected": "229efac9fbab4071628c4ec1669383e64596a3bec510a782868b41920f59a962",
+    "expected": "7c240240544c2a394068a01b298d2bca29d4c6a7f96bfe8599fcb9ea81c3c307",
+    "actual": "7c240240544c2a394068a01b298d2bca29d4c6a7f96bfe8599fcb9ea81c3c307",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "229efac9fbab4071628c4ec1669383e64596a3bec510a782868b41920f59a962",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002382",
@@ -29125,15 +29125,15 @@
   },
   {
     "item_id": "Dec12_002428",
-    "expected": "1e2426a930e0220f346781248fb2794a6be4e9adb9ec10b0615c4277600696ee",
+    "expected": "8f6b92373968732f4ce030ff9143567757738359299e42c86712a59b7b1886f0",
+    "actual": "8f6b92373968732f4ce030ff9143567757738359299e42c86712a59b7b1886f0",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "1e2426a930e0220f346781248fb2794a6be4e9adb9ec10b0615c4277600696ee",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002429",
@@ -29521,15 +29521,15 @@
   },
   {
     "item_id": "Dec12_002461",
-    "expected": "2850e7ec9f06af2ec8ae56057a46c1f97519695e80e5ea967942f4db643b24fd",
+    "expected": "48580e5e6022308d7b12d7bd77e3bdfcd5beeeb6848ae4061e735bdfd7cba373",
+    "actual": "48580e5e6022308d7b12d7bd77e3bdfcd5beeeb6848ae4061e735bdfd7cba373",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "2850e7ec9f06af2ec8ae56057a46c1f97519695e80e5ea967942f4db643b24fd",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002462",
@@ -29725,15 +29725,15 @@
   },
   {
     "item_id": "Dec12_002478",
-    "expected": "62231f34181c06c6e4eab11c7efaec151c10ce668406599ee071c115cf11e9b6",
+    "expected": "a8aedfe29a549045a20b9e29fe9ed08a1b87c4c02bb1ecb18412c4019c1f5513",
+    "actual": "a8aedfe29a549045a20b9e29fe9ed08a1b87c4c02bb1ecb18412c4019c1f5513",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "62231f34181c06c6e4eab11c7efaec151c10ce668406599ee071c115cf11e9b6",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002479",
@@ -29965,15 +29965,15 @@
   },
   {
     "item_id": "Dec12_002498",
-    "expected": "00eea144dd9c30c30b3ece1702725e59de037817ba0a101907490a9244b5c2db",
+    "expected": "930cd2edaad86e524b3514b375e9976d804696f0754c05800083b28c51369cc8",
+    "actual": "930cd2edaad86e524b3514b375e9976d804696f0754c05800083b28c51369cc8",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "00eea144dd9c30c30b3ece1702725e59de037817ba0a101907490a9244b5c2db",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002499",
@@ -30145,15 +30145,15 @@
   },
   {
     "item_id": "Dec12_002513",
-    "expected": "cf6323e318e21889fc4daabb23a011260f75fb1a928d9039552bb4f831730329",
+    "expected": "43417622e12e51ba76c63bddbf8bb3727b8eeefce426bed2a52268910b78202f",
+    "actual": "43417622e12e51ba76c63bddbf8bb3727b8eeefce426bed2a52268910b78202f",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "cf6323e318e21889fc4daabb23a011260f75fb1a928d9039552bb4f831730329",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002514",
@@ -30661,15 +30661,15 @@
   },
   {
     "item_id": "Dec12_002556",
-    "expected": "ae1e5b946c71c68dc942a45f110f9152b718e391bcee6c917961b2c2b0bce400",
+    "expected": "c082a636002467061b2ee344dc63078fcda04bebbb2fdec449e710a5f05673de",
     "mode": [
-      "independent_oblique",
-      null,
+      "c121_background_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "ae1e5b946c71c68dc942a45f110f9152b718e391bcee6c917961b2c2b0bce400",
-    "recipe": "recorded"
+    "actual": "c082a636002467061b2ee344dc63078fcda04bebbb2fdec449e710a5f05673de",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_002557",
@@ -30733,15 +30733,15 @@
   },
   {
     "item_id": "Dec12_002562",
-    "expected": "49f0a534fe50913942e94fac452da991d31a5d9be2af5d65421b01e0dfda4732",
+    "expected": "edc537fb0983ce5f50ddf5616bcdc774a1b3708bd5218c61c279421f79734043",
+    "actual": "edc537fb0983ce5f50ddf5616bcdc774a1b3708bd5218c61c279421f79734043",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "49f0a534fe50913942e94fac452da991d31a5d9be2af5d65421b01e0dfda4732",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002563",
@@ -30901,15 +30901,15 @@
   },
   {
     "item_id": "Dec12_002576",
-    "expected": "96d6509568c18b776cd86c76bff2568251a0b9d3389ba741aa913a679c0b0b05",
+    "expected": "d2b02d49d647d6d9dc4155351f40d0273a275fb09d0b0ba9e6c8b7129249ed0b",
     "mode": [
-      "independent_straight",
+      null,
       null,
       false
     ],
     "match": true,
-    "actual": "96d6509568c18b776cd86c76bff2568251a0b9d3389ba741aa913a679c0b0b05",
-    "recipe": "recorded"
+    "actual": "d2b02d49d647d6d9dc4155351f40d0273a275fb09d0b0ba9e6c8b7129249ed0b",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_002577",
@@ -31693,15 +31693,15 @@
   },
   {
     "item_id": "Dec12_002642",
-    "expected": "c18daf197a182c91579c15af01f4a50b9591a6c9b88703bd178b5c6cee6d6ff2",
+    "expected": "137765f1ef5055839b2401db049b3b63989cc81bd50bdc78346e251b3c8dd3f3",
     "mode": [
-      "independent_oblique",
-      null,
+      "c121_background_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "c18daf197a182c91579c15af01f4a50b9591a6c9b88703bd178b5c6cee6d6ff2",
-    "recipe": "recorded"
+    "actual": "137765f1ef5055839b2401db049b3b63989cc81bd50bdc78346e251b3c8dd3f3",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_002643",
@@ -31897,14 +31897,14 @@
   },
   {
     "item_id": "Dec12_002659",
-    "expected": "8c298621a02e24a2f96c7346c897e2aaa8f5a495b64a897ba67f6afb886f6b14",
+    "expected": "fc967dcb76f01e1dc696cf68e610a3a1aa7a3665bd9d7a5421794dc30eb7eb56",
     "mode": [
-      "independent_straight",
+      "independent_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "8c298621a02e24a2f96c7346c897e2aaa8f5a495b64a897ba67f6afb886f6b14",
+    "actual": "fc967dcb76f01e1dc696cf68e610a3a1aa7a3665bd9d7a5421794dc30eb7eb56",
     "recipe": "recorded"
   },
   {
@@ -31945,15 +31945,15 @@
   },
   {
     "item_id": "Dec12_002663",
-    "expected": "6767b55adf6001a54359acd200d2af744f900535929e525c5051aa8288737295",
+    "expected": "e3b2f92f6655d83036dc93cc2233f771d31797ba83184d3a54273b8e61266007",
     "mode": [
-      "large_face_native_simple",
+      null,
       null,
       false
     ],
     "match": true,
-    "actual": "6767b55adf6001a54359acd200d2af744f900535929e525c5051aa8288737295",
-    "recipe": "recorded"
+    "actual": "e3b2f92f6655d83036dc93cc2233f771d31797ba83184d3a54273b8e61266007",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_002664",
@@ -32017,15 +32017,15 @@
   },
   {
     "item_id": "Dec12_002669",
-    "expected": "c5b400899e72c0607932e62d079dfff51f531b31d984bb5de4feb36bd1c69dd0",
+    "expected": "cf587c11183667958b0b34516b6d4e79a6158089f8d32810982dfacfdfe805a0",
+    "actual": "cf587c11183667958b0b34516b6d4e79a6158089f8d32810982dfacfdfe805a0",
+    "match": true,
+    "recipe": "exhaustive_glyph",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "c5b400899e72c0607932e62d079dfff51f531b31d984bb5de4feb36bd1c69dd0",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002670",
@@ -32161,15 +32161,15 @@
   },
   {
     "item_id": "Dec12_002681",
-    "expected": "263dfb236c63eebfe82c697e3a4a4a159573acdf1e02ed4bc18db51b435176a1",
+    "expected": "316461f4b0c19b30bb943b8a51e34891d445ddcecc74ad09c128355584200c60",
+    "actual": "316461f4b0c19b30bb943b8a51e34891d445ddcecc74ad09c128355584200c60",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "263dfb236c63eebfe82c697e3a4a4a159573acdf1e02ed4bc18db51b435176a1",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002682",
@@ -32185,15 +32185,15 @@
   },
   {
     "item_id": "Dec12_002683",
-    "expected": "d3b7f8ebebd060bd1614bbe185d68613ae46b0b6a7cd628d6f7f7b22bc21c30b",
+    "expected": "a63fa50614271ac0be50661ce10dbe7581eecb023a2f84c620464777b617fb6f",
+    "actual": "a63fa50614271ac0be50661ce10dbe7581eecb023a2f84c620464777b617fb6f",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_straight",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "d3b7f8ebebd060bd1614bbe185d68613ae46b0b6a7cd628d6f7f7b22bc21c30b",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002684",
@@ -32353,15 +32353,15 @@
   },
   {
     "item_id": "Dec12_002697",
-    "expected": "9cbb522b302d2dc15851d10bf5140d95fa22dfc448b6f8e44092c7558751c1c3",
+    "expected": "0dd19e67ffed30bbe6cf2dbc86a34c47bfe7efd680f8d4193653bafe469777dc",
     "mode": [
-      "independent_oblique",
-      null,
+      "c121_background_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "9cbb522b302d2dc15851d10bf5140d95fa22dfc448b6f8e44092c7558751c1c3",
-    "recipe": "recorded"
+    "actual": "0dd19e67ffed30bbe6cf2dbc86a34c47bfe7efd680f8d4193653bafe469777dc",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_002698",
@@ -33253,15 +33253,15 @@
   },
   {
     "item_id": "Dec12_002772",
-    "expected": "df93d2d3610691ab5276007eea1e2e2b3d490dedae0ec62f5a2af367723dc4fd",
+    "expected": "1c584e61b7c3610697630f8fde0cd189c730d85f95fd4460ce93c8864b1973c8",
+    "actual": "1c584e61b7c3610697630f8fde0cd189c730d85f95fd4460ce93c8864b1973c8",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "df93d2d3610691ab5276007eea1e2e2b3d490dedae0ec62f5a2af367723dc4fd",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_002773",
@@ -34669,14 +34669,14 @@
   },
   {
     "item_id": "Dec12_002890",
-    "expected": "c951dce405f7196aca7cecb251cb99b034c1247caf192e79b2d491dd75173a8e",
+    "expected": "ef3d261c8db18e2cf0d000a2f54c1078fb7def421a684d63bb019e1bb7e4e9cd",
     "mode": [
-      "independent_straight",
+      "independent_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "c951dce405f7196aca7cecb251cb99b034c1247caf192e79b2d491dd75173a8e",
+    "actual": "ef3d261c8db18e2cf0d000a2f54c1078fb7def421a684d63bb019e1bb7e4e9cd",
     "recipe": "recorded"
   },
   {
@@ -36025,14 +36025,14 @@
   },
   {
     "item_id": "Dec12_003003",
-    "expected": "6a87889a07733fb320b7033a341a493170ed906f8ee6e50654b8542911d5f28b",
+    "expected": "0df0bc383c4706a33c9c9cf44660107869926d0e6c081f7c113b4c31183b646a",
     "mode": [
       "independent_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "6a87889a07733fb320b7033a341a493170ed906f8ee6e50654b8542911d5f28b",
+    "actual": "0df0bc383c4706a33c9c9cf44660107869926d0e6c081f7c113b4c31183b646a",
     "recipe": "recorded"
   },
   {
@@ -37153,15 +37153,15 @@
   },
   {
     "item_id": "Dec12_003097",
-    "expected": "8dc09fbc6ad853ef08b3935de0d24e31ef14c14ffcf003f663ee157dbcfe6c6d",
+    "expected": "753f4b5d8f0750914663c6dd940e0e74879c59ee195942d49cf05c7ab9e39e60",
+    "actual": "753f4b5d8f0750914663c6dd940e0e74879c59ee195942d49cf05c7ab9e39e60",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "8dc09fbc6ad853ef08b3935de0d24e31ef14c14ffcf003f663ee157dbcfe6c6d",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_003098",
@@ -38833,15 +38833,15 @@
   },
   {
     "item_id": "Dec12_003237",
-    "expected": "bff1461948e352519ce9cb42afb223d12db6cbd4883df4e8f635cf857b37ae37",
+    "expected": "0d47f694eb8cd620832aba2e419d055a072f4799d765842d2aca1a46c14c60f6",
     "mode": [
-      "independent_oblique",
+      "new_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "bff1461948e352519ce9cb42afb223d12db6cbd4883df4e8f635cf857b37ae37",
-    "recipe": "recorded"
+    "actual": "0d47f694eb8cd620832aba2e419d055a072f4799d765842d2aca1a46c14c60f6",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_003238",
@@ -40729,15 +40729,15 @@
   },
   {
     "item_id": "Dec12_003395",
-    "expected": "f6a6fd196465486eb3e031ca67683775e808543669d64a4ef53466113e7e4789",
+    "expected": "ecac6156b9e8db8eb9a997579e5276b71012941898b4316405a92e4ffa20236d",
+    "actual": "ecac6156b9e8db8eb9a997579e5276b71012941898b4316405a92e4ffa20236d",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "straight",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "f6a6fd196465486eb3e031ca67683775e808543669d64a4ef53466113e7e4789",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_003396",
@@ -40753,15 +40753,15 @@
   },
   {
     "item_id": "Dec12_003397",
-    "expected": "bf6b3bb1c58b0f659c3f7308bf04fdb1083b879c4f3a90350347f5dff04a3e7d",
+    "expected": "1e01b31451c0913def8ad93ac6d4138942f6b4024c34f8f6ce7eb94666b45da9",
     "mode": [
-      "directed_boundary_counts",
-      null,
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "bf6b3bb1c58b0f659c3f7308bf04fdb1083b879c4f3a90350347f5dff04a3e7d",
-    "recipe": "recorded"
+    "actual": "1e01b31451c0913def8ad93ac6d4138942f6b4024c34f8f6ce7eb94666b45da9",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_003398",
@@ -41665,14 +41665,14 @@
   },
   {
     "item_id": "Dec12_003473",
-    "expected": "f09311c3b27382db78410ff3214aff2e597e40ff3381a62621187c7f1b3200af",
+    "expected": "a57ee1920c43520effc1bf855cb3af0345ffdf51d400fd8610561eb15308be19",
     "mode": [
       "independent_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "f09311c3b27382db78410ff3214aff2e597e40ff3381a62621187c7f1b3200af",
+    "actual": "a57ee1920c43520effc1bf855cb3af0345ffdf51d400fd8610561eb15308be19",
     "recipe": "recorded"
   },
   {
@@ -41869,15 +41869,15 @@
   },
   {
     "item_id": "Dec12_003490",
-    "expected": "31c34e3f8fd10af47ffa35219c4e0677b5f48d2423ae3380ec0143ebe91f3ef6",
+    "expected": "a0843b1ea769df5763bef926cb9fb3610ad0779c3ef77e245466b091b5e69ab2",
+    "actual": "a0843b1ea769df5763bef926cb9fb3610ad0779c3ef77e245466b091b5e69ab2",
+    "match": true,
+    "recipe": "exhaustive_glyph",
     "mode": [
-      "straight",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "31c34e3f8fd10af47ffa35219c4e0677b5f48d2423ae3380ec0143ebe91f3ef6",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_003491",
@@ -42121,15 +42121,15 @@
   },
   {
     "item_id": "Dec12_003511",
-    "expected": "14ef658e8e2d44b4551d95acc907ad6c24a14e5a82145f781093a8fc84ed249e",
+    "expected": "cf3c5e89949fd13ba6d2525743336c6e40d9df8dd8d46ca6c4c3bd02b3b3c286",
+    "actual": "cf3c5e89949fd13ba6d2525743336c6e40d9df8dd8d46ca6c4c3bd02b3b3c286",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "14ef658e8e2d44b4551d95acc907ad6c24a14e5a82145f781093a8fc84ed249e",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_003512",
@@ -42229,14 +42229,14 @@
   },
   {
     "item_id": "Dec12_003520",
-    "expected": "df4c449fc1a7af09f463d4ffb297281e22255f99b27539332270b9a76945d5e8",
+    "expected": "64728a0e417fdaa82f780298516f9fa549f8c014f20b03716eac487a89e2c5d4",
     "mode": [
       "independent_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "df4c449fc1a7af09f463d4ffb297281e22255f99b27539332270b9a76945d5e8",
+    "actual": "64728a0e417fdaa82f780298516f9fa549f8c014f20b03716eac487a89e2c5d4",
     "recipe": "recorded"
   },
   {
@@ -42469,14 +42469,14 @@
   },
   {
     "item_id": "Dec12_003540",
-    "expected": "a40ac84301ff18ec52e671132f3b062240813bfce626c32ecbc9bb618a7ce335",
+    "expected": "2850e7ec9f06af2ec8ae56057a46c1f97519695e80e5ea967942f4db643b24fd",
     "mode": [
       "independent_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "a40ac84301ff18ec52e671132f3b062240813bfce626c32ecbc9bb618a7ce335",
+    "actual": "2850e7ec9f06af2ec8ae56057a46c1f97519695e80e5ea967942f4db643b24fd",
     "recipe": "recorded"
   },
   {
@@ -42937,15 +42937,15 @@
   },
   {
     "item_id": "Dec12_003579",
-    "expected": "8992bfd5efb81738adb8a669859c6f5263b3f48e7ec5842f42a41164a827d784",
+    "expected": "46395e531ba43e83edc29f59f8d8fd2a0dcb02a632f3396e214cce096774772d",
+    "actual": "46395e531ba43e83edc29f59f8d8fd2a0dcb02a632f3396e214cce096774772d",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "8992bfd5efb81738adb8a669859c6f5263b3f48e7ec5842f42a41164a827d784",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_003580",
@@ -43141,27 +43141,27 @@
   },
   {
     "item_id": "Dec12_003596",
-    "expected": "5db6063c3caeb658725686b540fc63bef1f1abbfa4610e661e7bde1798cb3b61",
+    "expected": "6ec73e524391edd68d91d1d3c1b91ddbc2f5acaa0e7180e8d65de42dc5adf8a9",
     "mode": [
-      "independent_oblique",
+      null,
       null,
       false
     ],
     "match": true,
-    "actual": "5db6063c3caeb658725686b540fc63bef1f1abbfa4610e661e7bde1798cb3b61",
-    "recipe": "recorded"
+    "actual": "6ec73e524391edd68d91d1d3c1b91ddbc2f5acaa0e7180e8d65de42dc5adf8a9",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_003597",
-    "expected": "65ccacddf0e28bac245de709d9baf6a73214a68601a0f2a9a402cd7d69f7bf28",
+    "expected": "ecf283eb768062490c44310dd9c43aa85860bd0896f119aa485289e68382b1fe",
     "mode": [
-      "independent_oblique",
+      null,
       null,
       false
     ],
     "match": true,
-    "actual": "65ccacddf0e28bac245de709d9baf6a73214a68601a0f2a9a402cd7d69f7bf28",
-    "recipe": "recorded"
+    "actual": "ecf283eb768062490c44310dd9c43aa85860bd0896f119aa485289e68382b1fe",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_003598",
@@ -43249,15 +43249,15 @@
   },
   {
     "item_id": "Dec12_003605",
-    "expected": "bdfb9643e8b660b1dba298f23daa11a4466d50e7320aca4c390da366032d0337",
+    "expected": "18c4331bab6b2e07169bc9b6ee3cb2d01e765a9a6cdc7e9d622d4bc4bd58392f",
+    "actual": "18c4331bab6b2e07169bc9b6ee3cb2d01e765a9a6cdc7e9d622d4bc4bd58392f",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "bdfb9643e8b660b1dba298f23daa11a4466d50e7320aca4c390da366032d0337",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_003606",
@@ -43477,14 +43477,14 @@
   },
   {
     "item_id": "Dec12_003624",
-    "expected": "98a09c317c881ad095e207e8f04a7008e7f34a5d72f8758b9628f8b2ce9477ed",
+    "expected": "4286ceb662207b8158aa6c7aa7d2e60743f059806abf55e7b420ebb249e4ecfd",
     "mode": [
       "independent_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "98a09c317c881ad095e207e8f04a7008e7f34a5d72f8758b9628f8b2ce9477ed",
+    "actual": "4286ceb662207b8158aa6c7aa7d2e60743f059806abf55e7b420ebb249e4ecfd",
     "recipe": "recorded"
   },
   {
@@ -44113,14 +44113,14 @@
   },
   {
     "item_id": "Dec12_003677",
-    "expected": "84ba10bfaf85dbab2a51e20390547f82b9e9dc2a69017daaed18226c3380c5d4",
+    "expected": "fcf8193682742a1ba7dc57e78948252a015b06f8d01837acac12df1288199d40",
     "mode": [
-      "independent_straight",
+      "independent_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "84ba10bfaf85dbab2a51e20390547f82b9e9dc2a69017daaed18226c3380c5d4",
+    "actual": "fcf8193682742a1ba7dc57e78948252a015b06f8d01837acac12df1288199d40",
     "recipe": "recorded"
   },
   {
@@ -44449,15 +44449,15 @@
   },
   {
     "item_id": "Dec12_003705",
-    "expected": "0cf0b5120c3b7803284b23e1dd3307ecc305995bf0b815c37d57e4f977f4f488",
+    "expected": "96103b347dcaeeb1358c5ea936ec48d4da9d9867c2c8611e3be32352b50ae4b5",
+    "actual": "96103b347dcaeeb1358c5ea936ec48d4da9d9867c2c8611e3be32352b50ae4b5",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "0cf0b5120c3b7803284b23e1dd3307ecc305995bf0b815c37d57e4f977f4f488",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_003706",
@@ -44773,15 +44773,15 @@
   },
   {
     "item_id": "Dec12_003732",
-    "expected": "68973d18a8b27368d2bd77970de0a134dbae0e7b5b04a1466f9c4d440dcaf638",
+    "expected": "20841c5b87b146b40699d1d358b4a91bcaee45ac360d014ff03fd25cb0c4eb6a",
+    "actual": "20841c5b87b146b40699d1d358b4a91bcaee45ac360d014ff03fd25cb0c4eb6a",
+    "match": true,
+    "recipe": "exhaustive_glyph",
     "mode": [
-      "independent_straight",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "68973d18a8b27368d2bd77970de0a134dbae0e7b5b04a1466f9c4d440dcaf638",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_003733",
@@ -45349,15 +45349,15 @@
   },
   {
     "item_id": "Dec12_003780",
-    "expected": "0c5ed5fb58041b9536d1a0ccf6525c50bc58596ec976ebf7dabc9715c29ad3f1",
+    "expected": "c1f1496438e38fd25a9d2ac3a1d60c4c1497c6ddc49445b177838cb8fcecea46",
     "mode": [
-      "independent_oblique",
-      null,
+      "c121_background_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "0c5ed5fb58041b9536d1a0ccf6525c50bc58596ec976ebf7dabc9715c29ad3f1",
-    "recipe": "recorded"
+    "actual": "c1f1496438e38fd25a9d2ac3a1d60c4c1497c6ddc49445b177838cb8fcecea46",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_003781",
@@ -45493,15 +45493,15 @@
   },
   {
     "item_id": "Dec12_003792",
-    "expected": "8165c381c72a708b92adef76023f02c77ba6f56fb1729c6e9e579eb7d3c249a6",
+    "expected": "b97180e1c0b2f6972908190f00731d035d5dc1452cd69cf063d37c53320afdd0",
+    "actual": "b97180e1c0b2f6972908190f00731d035d5dc1452cd69cf063d37c53320afdd0",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "8165c381c72a708b92adef76023f02c77ba6f56fb1729c6e9e579eb7d3c249a6",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_003793",
@@ -45661,15 +45661,15 @@
   },
   {
     "item_id": "Dec12_003806",
-    "expected": "efbcd6f6f6c156c3d27489dfad4d41b13e21fd4bf2f197bd8ab5fc79dff0591c",
+    "expected": "980750ef6e043cdaf0b38e8f5e16fb146eeedbdfb594ddff7ddffa923dacf7e4",
+    "actual": "980750ef6e043cdaf0b38e8f5e16fb146eeedbdfb594ddff7ddffa923dacf7e4",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "efbcd6f6f6c156c3d27489dfad4d41b13e21fd4bf2f197bd8ab5fc79dff0591c",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_003807",
@@ -46333,15 +46333,15 @@
   },
   {
     "item_id": "Dec12_003862",
-    "expected": "3aa12d7d702d9e67b768c96b0f05ece2db5daad02fcbe5779d3e0d573f528690",
+    "expected": "f9663a73603d9eb62c94a2505c1ed589b61aa8909b92c2bc02a5c05e64ea9f28",
     "mode": [
-      "independent_straight",
+      null,
       null,
       false
     ],
     "match": true,
-    "actual": "3aa12d7d702d9e67b768c96b0f05ece2db5daad02fcbe5779d3e0d573f528690",
-    "recipe": "recorded"
+    "actual": "f9663a73603d9eb62c94a2505c1ed589b61aa8909b92c2bc02a5c05e64ea9f28",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_003863",
@@ -47101,15 +47101,15 @@
   },
   {
     "item_id": "Dec12_003926",
-    "expected": "e3e527da9e158be0d8837732355d45d874720e44dd9419be625a926d099318b7",
+    "expected": "c954e12753aef7bce4029c94dc525ab53ff7b7565f063e160c0048b52d46fd86",
     "mode": [
-      "independent_straight",
-      null,
+      "protected_contacts",
+      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
       false
     ],
     "match": true,
-    "actual": "e3e527da9e158be0d8837732355d45d874720e44dd9419be625a926d099318b7",
-    "recipe": "recorded"
+    "actual": "c954e12753aef7bce4029c94dc525ab53ff7b7565f063e160c0048b52d46fd86",
+    "recipe": "native"
   },
   {
     "item_id": "Dec12_003927",
@@ -47305,14 +47305,14 @@
   },
   {
     "item_id": "Dec12_003943",
-    "expected": "1e6591e855ebbf5ca2e4fde2f362788bf044e347952715b1724e611d295cde43",
+    "expected": "859d5d47ab78c1e079106be83abf838f102bc21848705bca8ce14ea6c2b9c86a",
     "mode": [
       "independent_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "1e6591e855ebbf5ca2e4fde2f362788bf044e347952715b1724e611d295cde43",
+    "actual": "859d5d47ab78c1e079106be83abf838f102bc21848705bca8ce14ea6c2b9c86a",
     "recipe": "recorded"
   },
   {
@@ -48625,15 +48625,15 @@
   },
   {
     "item_id": "Dec12_004053",
-    "expected": "f42721d2d5beeb2ae8ccef5460ce973b54eb597d4e26bf3f3ba58722ba320823",
+    "expected": "cf83a98927f7c51a0f102672ebb5428f61a1330d1f62e4568a23aefcac5daf03",
     "mode": [
-      "independent_oblique",
+      null,
       null,
       false
     ],
     "match": true,
-    "actual": "f42721d2d5beeb2ae8ccef5460ce973b54eb597d4e26bf3f3ba58722ba320823",
-    "recipe": "recorded"
+    "actual": "cf83a98927f7c51a0f102672ebb5428f61a1330d1f62e4568a23aefcac5daf03",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_004054",
@@ -48805,15 +48805,15 @@
   },
   {
     "item_id": "Dec12_004068",
-    "expected": "3067d33a85b636d62fc03493a79c51c7a0be0501f3e6214b8fec533b493679b5",
+    "expected": "7d8b812e4213fb81d123d045c4c19dd10e2b2f2c4369f93d065c03f12b6e916f",
     "mode": [
-      "independent_oblique",
+      null,
       null,
       false
     ],
     "match": true,
-    "actual": "3067d33a85b636d62fc03493a79c51c7a0be0501f3e6214b8fec533b493679b5",
-    "recipe": "recorded"
+    "actual": "7d8b812e4213fb81d123d045c4c19dd10e2b2f2c4369f93d065c03f12b6e916f",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_004069",
@@ -50665,15 +50665,15 @@
   },
   {
     "item_id": "Dec12_004223",
-    "expected": "8f90872db9379f3197314fbcaa4f866dcb592be675a6980f68b3392d5d835b39",
+    "expected": "7ad54c1950d70847e4be4f180c07b7b968bea305ed601dc1e60728f2b17ecfa6",
+    "actual": "7ad54c1950d70847e4be4f180c07b7b968bea305ed601dc1e60728f2b17ecfa6",
+    "match": true,
+    "recipe": "exhaustive_glyph",
     "mode": [
-      "independent_straight",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "8f90872db9379f3197314fbcaa4f866dcb592be675a6980f68b3392d5d835b39",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_004224",
@@ -50773,15 +50773,15 @@
   },
   {
     "item_id": "Dec12_004232",
-    "expected": "46a5661cff1ab1dcc3d19d4b1949dfe8473133ec4a2bd6d56497500786950a21",
+    "expected": "7bc6e28653fd4cf7ecb06e23d9d26ccea169f2d0ce7e690b692c176370e0c0bf",
+    "actual": "7bc6e28653fd4cf7ecb06e23d9d26ccea169f2d0ce7e690b692c176370e0c0bf",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "46a5661cff1ab1dcc3d19d4b1949dfe8473133ec4a2bd6d56497500786950a21",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_004233",
@@ -51037,15 +51037,15 @@
   },
   {
     "item_id": "Dec12_004254",
-    "expected": "cdbf78e7924459ca11850f465a6513f7d86f8f0ca6f3c25bde1b0d86c999dea3",
+    "expected": "9951b1a48a6c1202bd5e510863910891df4d3841d5b20e04356ca7ecf88eb02e",
+    "actual": "9951b1a48a6c1202bd5e510863910891df4d3841d5b20e04356ca7ecf88eb02e",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "cdbf78e7924459ca11850f465a6513f7d86f8f0ca6f3c25bde1b0d86c999dea3",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_004255",
@@ -51625,15 +51625,15 @@
   },
   {
     "item_id": "Dec12_004303",
-    "expected": "de1d27626ffa49674376edf786bd5736b2293a43cb92360bc60e53c8f8599857",
+    "expected": "0486f63fa5f35a071297e93ed6e8f989313464b9ba736387b85db914a7dfad21",
+    "actual": "0486f63fa5f35a071297e93ed6e8f989313464b9ba736387b85db914a7dfad21",
+    "match": true,
+    "recipe": "exhaustive_glyph",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "de1d27626ffa49674376edf786bd5736b2293a43cb92360bc60e53c8f8599857",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_004304",
@@ -52441,15 +52441,15 @@
   },
   {
     "item_id": "Dec12_004371",
-    "expected": "89197dc843bf0f37fd107397c5166e4eadb54c3c04313c30b585a2fc242fe295",
+    "expected": "35bf0955f7e4ebbc16b7a7604501008a9c6a72438a9af984b41da7895569cc03",
+    "actual": "35bf0955f7e4ebbc16b7a7604501008a9c6a72438a9af984b41da7895569cc03",
+    "match": true,
+    "recipe": "exhaustive_glyph",
     "mode": [
-      "independent_oblique",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "89197dc843bf0f37fd107397c5166e4eadb54c3c04313c30b585a2fc242fe295",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_004372",
@@ -53329,15 +53329,15 @@
   },
   {
     "item_id": "Dec12_004445",
-    "expected": "f43bcc601d91c5e0f2458358b4fae0ea528ef9fc8cd037392385b64171b66c65",
+    "expected": "857e24d0eb85444b09fb0b1a68ab322c9f127f196827af68f5a4fb6b5e2459d5",
+    "actual": "857e24d0eb85444b09fb0b1a68ab322c9f127f196827af68f5a4fb6b5e2459d5",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "native_mixed_topology",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "f43bcc601d91c5e0f2458358b4fae0ea528ef9fc8cd037392385b64171b66c65",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_004446",
@@ -55321,14 +55321,14 @@
   },
   {
     "item_id": "Dec12_004611",
-    "expected": "c21edf30895c3976dff537ca952ea8f3a1f3a0531bd78b26ef5cd71259da5ff2",
+    "expected": "bc69d1e0707538b9f48f7ecdffa75971ff89e51f7cf8b9fe88db3bfee4070317",
     "mode": [
-      "independent_oblique",
+      "protected_contacts",
       null,
       false
     ],
     "match": true,
-    "actual": "c21edf30895c3976dff537ca952ea8f3a1f3a0531bd78b26ef5cd71259da5ff2",
+    "actual": "bc69d1e0707538b9f48f7ecdffa75971ff89e51f7cf8b9fe88db3bfee4070317",
     "recipe": "recorded"
   },
   {
@@ -55813,15 +55813,15 @@
   },
   {
     "item_id": "Dec12_004652",
-    "expected": "a9147fa4c4c6631768d49b841cfb01d794e575fa5753f6294297749c3cd99190",
+    "expected": "e4b562a103576b4e7ac06d8f9ca5928b9b0cb6b20040ace73ae3c50e12571c78",
     "mode": [
-      "independent_oblique",
-      null,
+      "c121_background_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "a9147fa4c4c6631768d49b841cfb01d794e575fa5753f6294297749c3cd99190",
-    "recipe": "recorded"
+    "actual": "e4b562a103576b4e7ac06d8f9ca5928b9b0cb6b20040ace73ae3c50e12571c78",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_004653",
@@ -56305,15 +56305,15 @@
   },
   {
     "item_id": "Dec12_004693",
-    "expected": "2a5df6e6127ecc9e8b6121efe6e17e4be35c7a922cd0e641ec0f745a27a095ff",
+    "expected": "a3ffceb120d4d92a0c7c481a1a25469e81cec598163b8e407099f3643bb067ae",
+    "actual": "a3ffceb120d4d92a0c7c481a1a25469e81cec598163b8e407099f3643bb067ae",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_simple",
       null,
       false
-    ],
-    "match": true,
-    "actual": "2a5df6e6127ecc9e8b6121efe6e17e4be35c7a922cd0e641ec0f745a27a095ff",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_004694",
@@ -56665,14 +56665,14 @@
   },
   {
     "item_id": "Dec12_004723",
-    "expected": "f18a16d8ea1295bb3ec5f0c046f0b9e24d303ea876613792e5fd75ffe44add89",
+    "expected": "9ffefe2b915fe84a932f1b493674324e0241b79f8cffa81a093c10f8d25e1f1b",
     "mode": [
       "independent_oblique",
       null,
       false
     ],
     "match": true,
-    "actual": "f18a16d8ea1295bb3ec5f0c046f0b9e24d303ea876613792e5fd75ffe44add89",
+    "actual": "9ffefe2b915fe84a932f1b493674324e0241b79f8cffa81a093c10f8d25e1f1b",
     "recipe": "recorded"
   },
   {
@@ -57709,15 +57709,15 @@
   },
   {
     "item_id": "Dec12_004810",
-    "expected": "62154345a4a1e1544057b05cda7e78bb4d7f68964b7fc73bc67b7f11e22281a5",
+    "expected": "554b1ab176e8ada13bfa1b548099fda2da1b65a9761dd0335421ad5fb5eb5fb4",
     "mode": [
-      "independent_straight",
+      null,
       null,
       false
     ],
     "match": true,
-    "actual": "62154345a4a1e1544057b05cda7e78bb4d7f68964b7fc73bc67b7f11e22281a5",
-    "recipe": "recorded"
+    "actual": "554b1ab176e8ada13bfa1b548099fda2da1b65a9761dd0335421ad5fb5eb5fb4",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_004811",
@@ -59797,15 +59797,15 @@
   },
   {
     "item_id": "Dec12_004984",
-    "expected": "275c9fb987d8167b10ae0d1dfa501b730c5d1bc297c5d52ed7edb2c8c27f66e1",
+    "expected": "9f0672241408b59dec65b8c41ffe07447cf6a29a14080184eab5cf81c4bdbb59",
     "mode": [
-      "independent_oblique",
-      null,
+      "protected_contacts",
+      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
       false
     ],
     "match": true,
-    "actual": "275c9fb987d8167b10ae0d1dfa501b730c5d1bc297c5d52ed7edb2c8c27f66e1",
-    "recipe": "recorded"
+    "actual": "9f0672241408b59dec65b8c41ffe07447cf6a29a14080184eab5cf81c4bdbb59",
+    "recipe": "native"
   },
   {
     "item_id": "Dec12_004985",
@@ -62737,15 +62737,15 @@
   },
   {
     "item_id": "Dec12_005229",
-    "expected": "1a8e3a688e50a35791573cfb12056864f8335d1c5bbef84708e47f8fa7de877f",
+    "expected": "1ec78ac6c356b2b8b71d920b724c3fe590172adda3b619fcf5b6b1849c44e056",
+    "actual": "1ec78ac6c356b2b8b71d920b724c3fe590172adda3b619fcf5b6b1849c44e056",
+    "match": true,
+    "recipe": "clear",
     "mode": [
-      "independent_oblique",
+      "balanced_complex",
       null,
       false
-    ],
-    "match": true,
-    "actual": "1a8e3a688e50a35791573cfb12056864f8335d1c5bbef84708e47f8fa7de877f",
-    "recipe": "recorded"
+    ]
   },
   {
     "item_id": "Dec12_005230",
@@ -65005,15 +65005,15 @@
   },
   {
     "item_id": "Dec12_005418",
-    "expected": "2287a199f01ec9d96d25eedf4abd6c8211fa9867c6ffc4a11b93254edd36eb7f",
-    "mode": [
-      "independent_oblique",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
-      false
-    ],
+    "expected": "4f546046440692e24c74aa9916eefd03077c7f95fd02122227f15bdfc99483e8",
+    "actual": "4f546046440692e24c74aa9916eefd03077c7f95fd02122227f15bdfc99483e8",
     "match": true,
-    "actual": "2287a199f01ec9d96d25eedf4abd6c8211fa9867c6ffc4a11b93254edd36eb7f",
-    "recipe": "recorded"
+    "recipe": "clear",
+    "mode": [
+      "balanced_complex",
+      null,
+      false
+    ]
   },
   {
     "item_id": "Dec12_005419",
@@ -66109,15 +66109,15 @@
   },
   {
     "item_id": "Dec12_005510",
-    "expected": "0dfe0edbfaa86d5306754c6bbb8b6c76dc0493d2bab70397f817fd87e8d12231",
-    "mode": [
-      "adaptive_native_oblique",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
-      false
-    ],
+    "expected": "f155dc5732edc99e2ae5c248135c6e86dfd3d70e54cf31b96424f13861c57fab",
+    "actual": "f155dc5732edc99e2ae5c248135c6e86dfd3d70e54cf31b96424f13861c57fab",
     "match": true,
-    "actual": "0dfe0edbfaa86d5306754c6bbb8b6c76dc0493d2bab70397f817fd87e8d12231",
-    "recipe": "recorded"
+    "recipe": "clear",
+    "mode": [
+      "balanced_complex",
+      null,
+      false
+    ]
   },
   {
     "item_id": "Dec12_005511",
@@ -66361,15 +66361,15 @@
   },
   {
     "item_id": "Dec12_005531",
-    "expected": "2c26d1be58c6fa92a29639fb64a9c980cda920409683313b28752e3434ab0d83",
-    "mode": [
-      "adaptive_native_oblique",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
-      false
-    ],
+    "expected": "bc53b22a4300a8e85a07381717c63b6c13fd059b39a67467ae59320f06a53c3e",
+    "actual": "bc53b22a4300a8e85a07381717c63b6c13fd059b39a67467ae59320f06a53c3e",
     "match": true,
-    "actual": "2c26d1be58c6fa92a29639fb64a9c980cda920409683313b28752e3434ab0d83",
-    "recipe": "recorded"
+    "recipe": "clear",
+    "mode": [
+      "balanced_complex",
+      null,
+      false
+    ]
   },
   {
     "item_id": "Dec12_005532",
@@ -66649,15 +66649,15 @@
   },
   {
     "item_id": "Dec12_005555",
-    "expected": "876cc07e2b0475cf86e0718c0cd1de7a51696a88328db1f66d4493a72016a23e",
-    "mode": [
-      "adaptive_native_oblique",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
-      false
-    ],
+    "expected": "80711fc461ec420def3322bff08b24d566feb4fa34e7ac1e044fc1784ee4bcae",
+    "actual": "80711fc461ec420def3322bff08b24d566feb4fa34e7ac1e044fc1784ee4bcae",
     "match": true,
-    "actual": "876cc07e2b0475cf86e0718c0cd1de7a51696a88328db1f66d4493a72016a23e",
-    "recipe": "recorded"
+    "recipe": "clear",
+    "mode": [
+      "balanced_complex",
+      null,
+      false
+    ]
   },
   {
     "item_id": "Dec12_005556",
@@ -66697,15 +66697,15 @@
   },
   {
     "item_id": "Dec12_005559",
-    "expected": "542e7bbc0f65c6ac66b3d7f3990d846d636cad297901bc6b450d9dfdfea0d23c",
-    "mode": [
-      "adaptive_native_mixed",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
-      false
-    ],
+    "expected": "9ba8cc4b069babbd53f92dd25ffb47682d42e29b26e4ef77d97e424a12089718",
+    "actual": "9ba8cc4b069babbd53f92dd25ffb47682d42e29b26e4ef77d97e424a12089718",
     "match": true,
-    "actual": "542e7bbc0f65c6ac66b3d7f3990d846d636cad297901bc6b450d9dfdfea0d23c",
-    "recipe": "recorded"
+    "recipe": "exhaustive_glyph",
+    "mode": [
+      "balanced_complex",
+      null,
+      false
+    ]
   },
   {
     "item_id": "Dec12_005560",
@@ -66721,15 +66721,15 @@
   },
   {
     "item_id": "Dec12_005561",
-    "expected": "98cafc2bc794c514a658b2eb0ef6ecc48df3b0fb079b8be90fcee5c698ba6742",
+    "expected": "1e08fbaad09fa67d04ad0921ff3a242ca064318fd8a37be38822a9f2f531269c",
     "mode": [
-      "adaptive_native_mixed",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "c121_background_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "98cafc2bc794c514a658b2eb0ef6ecc48df3b0fb079b8be90fcee5c698ba6742",
-    "recipe": "recorded"
+    "actual": "1e08fbaad09fa67d04ad0921ff3a242ca064318fd8a37be38822a9f2f531269c",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_005562",
@@ -67465,15 +67465,15 @@
   },
   {
     "item_id": "Dec12_005623",
-    "expected": "35940e70608e10390de35ead969ddd0359399eb5959f29dbec40b14ad5ad001d",
+    "expected": "fd9eb220a08437e4248d6ed9a9cefae820ae9fe03eabf7ad66a6361d1afe5718",
     "mode": [
-      "adaptive_native_mixed",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "35940e70608e10390de35ead969ddd0359399eb5959f29dbec40b14ad5ad001d",
-    "recipe": "recorded"
+    "actual": "fd9eb220a08437e4248d6ed9a9cefae820ae9fe03eabf7ad66a6361d1afe5718",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_005624",
@@ -68581,15 +68581,15 @@
   },
   {
     "item_id": "Dec12_005716",
-    "expected": "d9872017fbc51df4a2f386103c44f4d1436b2358363bd87d6fd6877e95aee32a",
-    "mode": [
-      "adaptive_native_mixed",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
-      false
-    ],
+    "expected": "6e6bb6560a39751621431507374fd9ab804ef3fa55f326e87b33c7c45f27f14a",
+    "actual": "6e6bb6560a39751621431507374fd9ab804ef3fa55f326e87b33c7c45f27f14a",
     "match": true,
-    "actual": "d9872017fbc51df4a2f386103c44f4d1436b2358363bd87d6fd6877e95aee32a",
-    "recipe": "recorded"
+    "recipe": "clear",
+    "mode": [
+      "balanced_complex",
+      null,
+      false
+    ]
   },
   {
     "item_id": "Dec12_005717",
@@ -68665,15 +68665,15 @@
   },
   {
     "item_id": "Dec12_005723",
-    "expected": "baeac78ddf9253579f1328f9b1c1a9e76a203128a436efa44fabe636765b8aab",
-    "mode": [
-      "adaptive_native_junction",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
-      false
-    ],
+    "expected": "86ed3c1fcb9b4290537c5d4db6f9d6eaa39f152afb005e4f73f207f9537c7bb5",
+    "actual": "86ed3c1fcb9b4290537c5d4db6f9d6eaa39f152afb005e4f73f207f9537c7bb5",
     "match": true,
-    "actual": "baeac78ddf9253579f1328f9b1c1a9e76a203128a436efa44fabe636765b8aab",
-    "recipe": "recorded"
+    "recipe": "clear",
+    "mode": [
+      "balanced_complex",
+      null,
+      false
+    ]
   },
   {
     "item_id": "Dec12_005724",
@@ -70009,15 +70009,15 @@
   },
   {
     "item_id": "Dec12_005835",
-    "expected": "e67fbe3105683b792bdda82d195a87bed5cbc39235d8f7f789daa5884c938ba3",
-    "mode": [
-      "adaptive_native_mixed",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
-      false
-    ],
+    "expected": "080a8100a2e743a13ad75f39913c71c29edea0eeae3f3280952ae7c3665179f9",
+    "actual": "080a8100a2e743a13ad75f39913c71c29edea0eeae3f3280952ae7c3665179f9",
     "match": true,
-    "actual": "e67fbe3105683b792bdda82d195a87bed5cbc39235d8f7f789daa5884c938ba3",
-    "recipe": "recorded"
+    "recipe": "clear",
+    "mode": [
+      "balanced_complex",
+      null,
+      false
+    ]
   },
   {
     "item_id": "Dec12_005836",
@@ -70309,15 +70309,15 @@
   },
   {
     "item_id": "Dec12_005860",
-    "expected": "b9343102988e0e8e5caa49ff4def1a3a697ddae6a7c0b37211e9888cdb64e398",
-    "mode": [
-      "adaptive_native_mixed",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
-      false
-    ],
+    "expected": "018eca29e2fa558f87e978bc6777044d9b92429997b7ad1f8c2e5e0dd2217964",
+    "actual": "018eca29e2fa558f87e978bc6777044d9b92429997b7ad1f8c2e5e0dd2217964",
     "match": true,
-    "actual": "b9343102988e0e8e5caa49ff4def1a3a697ddae6a7c0b37211e9888cdb64e398",
-    "recipe": "recorded"
+    "recipe": "exhaustive_glyph",
+    "mode": [
+      "balanced_complex",
+      null,
+      false
+    ]
   },
   {
     "item_id": "Dec12_005861",
@@ -70537,15 +70537,15 @@
   },
   {
     "item_id": "Dec12_005879",
-    "expected": "6b95d43dd2cc42e85535c8352b30c27f1c380612439aa0a5418481b2eaf30c87",
-    "mode": [
-      "adaptive_native_junction",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
-      false
-    ],
+    "expected": "62f288ce52342e94872e6a9ff7c4114748871a7a6a466903e7ffe9bd06b8b009",
+    "actual": "62f288ce52342e94872e6a9ff7c4114748871a7a6a466903e7ffe9bd06b8b009",
     "match": true,
-    "actual": "6b95d43dd2cc42e85535c8352b30c27f1c380612439aa0a5418481b2eaf30c87",
-    "recipe": "recorded"
+    "recipe": "clear",
+    "mode": [
+      "balanced_complex",
+      null,
+      false
+    ]
   },
   {
     "item_id": "Dec12_005880",
@@ -74689,14 +74689,14 @@
   },
   {
     "item_id": "Dec12_006225",
-    "expected": "13dcca7930974cef59d581dbfc252e62b7ff60068a1b99a240547ea959fba442",
+    "expected": "3dde81cad5c6ac95e277a125aea2320c2050b0e7edd1c01f0084321c22212422",
     "mode": [
-      "adaptive_native_frame_junction",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "independent_oblique",
+      null,
       false
     ],
     "match": true,
-    "actual": "13dcca7930974cef59d581dbfc252e62b7ff60068a1b99a240547ea959fba442",
+    "actual": "3dde81cad5c6ac95e277a125aea2320c2050b0e7edd1c01f0084321c22212422",
     "recipe": "recorded"
   },
   {
@@ -77773,15 +77773,15 @@
   },
   {
     "item_id": "Dec12_006482",
-    "expected": "d7c77aa8cbd74f7eb3a379668763c4c6feba139dc7568a8c418f72adbd53a55f",
+    "expected": "1c623e7fefd9a56fe12382b908be3a4d5e4499b9f4570a6e63cd988573df0037",
     "mode": [
-      "adaptive_native_mixed",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "c121_background_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "d7c77aa8cbd74f7eb3a379668763c4c6feba139dc7568a8c418f72adbd53a55f",
-    "recipe": "recorded"
+    "actual": "1c623e7fefd9a56fe12382b908be3a4d5e4499b9f4570a6e63cd988573df0037",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006483",
@@ -80845,15 +80845,15 @@
   },
   {
     "item_id": "Dec12_006738",
-    "expected": "cf4a80ada740ee78a4ee59a730776a905e7155b96fa7e9627e25731194c40121",
+    "expected": "e4393f0d5bb4374df8de51fa0c3fe54e2320e02bfda8edb7f0ef682ae407ac4c",
     "mode": [
-      "adaptive_native_mixed",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "c121_background_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "cf4a80ada740ee78a4ee59a730776a905e7155b96fa7e9627e25731194c40121",
-    "recipe": "recorded"
+    "actual": "e4393f0d5bb4374df8de51fa0c3fe54e2320e02bfda8edb7f0ef682ae407ac4c",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006739",
@@ -81241,39 +81241,39 @@
   },
   {
     "item_id": "Dec12_006771",
-    "expected": "bcb714cda83a85f4fb2b749e2115e3fa8b8bbb0efd5945fbed64e8fbeebfebd2",
+    "expected": "0c8b7bd480f738809fa4f042c2cbd9291275d367a020d0d290b8349fe9b4d530",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "bcb714cda83a85f4fb2b749e2115e3fa8b8bbb0efd5945fbed64e8fbeebfebd2",
-    "recipe": "recorded"
+    "actual": "0c8b7bd480f738809fa4f042c2cbd9291275d367a020d0d290b8349fe9b4d530",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006772",
-    "expected": "f985d8dffd41294cd69680fd067e1b70aea7a24b9f9592257d025b11c59958a0",
+    "expected": "07cc624615cb4276a141af1f0dea1c7cc3663a38d22a95de9306b04097f949aa",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "f985d8dffd41294cd69680fd067e1b70aea7a24b9f9592257d025b11c59958a0",
-    "recipe": "recorded"
+    "actual": "07cc624615cb4276a141af1f0dea1c7cc3663a38d22a95de9306b04097f949aa",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006773",
-    "expected": "17e38094cef75233481f9945a6b1ac1f970dc0dd725c76068b8890fa5281736c",
+    "expected": "fc3c8a21f92d504811d850598ceb010bd92a38eeeba5918d6362c4c49bb30e03",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "17e38094cef75233481f9945a6b1ac1f970dc0dd725c76068b8890fa5281736c",
-    "recipe": "recorded"
+    "actual": "fc3c8a21f92d504811d850598ceb010bd92a38eeeba5918d6362c4c49bb30e03",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006774",
@@ -81325,15 +81325,15 @@
   },
   {
     "item_id": "Dec12_006778",
-    "expected": "e7ff5a70d0962f01998f498f605d14aa10532ef69fc5bc1e5a12bbe772d6093e",
+    "expected": "fda6ea565754a6d0fecf2ba7a3fc6fb939f08a9db5ca3d7b57151f10570fe29d",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "e7ff5a70d0962f01998f498f605d14aa10532ef69fc5bc1e5a12bbe772d6093e",
-    "recipe": "recorded"
+    "actual": "fda6ea565754a6d0fecf2ba7a3fc6fb939f08a9db5ca3d7b57151f10570fe29d",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006779",
@@ -81361,87 +81361,87 @@
   },
   {
     "item_id": "Dec12_006781",
-    "expected": "ff85504844e055aa20e509a2c0cd09f20491ca9fe44bccd15b219f0fef6fa58a",
+    "expected": "aac4843c7f11bb4bdf5249d682567f732002974d6f467f6477662d10ad15680d",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "ff85504844e055aa20e509a2c0cd09f20491ca9fe44bccd15b219f0fef6fa58a",
-    "recipe": "recorded"
+    "actual": "aac4843c7f11bb4bdf5249d682567f732002974d6f467f6477662d10ad15680d",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006782",
-    "expected": "20af4dfa56b3864fd7e50cc0d15c137f71f21e6e99519c26e2bfa4cf5af863b9",
+    "expected": "c53b87a66c4e4641ef9be5532e2c2a5a2539c9ec709e9cdba8ca06c2972acf97",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "20af4dfa56b3864fd7e50cc0d15c137f71f21e6e99519c26e2bfa4cf5af863b9",
-    "recipe": "recorded"
+    "actual": "c53b87a66c4e4641ef9be5532e2c2a5a2539c9ec709e9cdba8ca06c2972acf97",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006783",
-    "expected": "37818deb0929ae177327cde5006717b27df8740900c4f3653cb9fcb5703fd2cb",
+    "expected": "fcc20ad5df9f72cd92efc6dc8a0a340fc95c6b3b4c29d08ca72d44cfc2248d49",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "37818deb0929ae177327cde5006717b27df8740900c4f3653cb9fcb5703fd2cb",
-    "recipe": "recorded"
+    "actual": "fcc20ad5df9f72cd92efc6dc8a0a340fc95c6b3b4c29d08ca72d44cfc2248d49",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006784",
-    "expected": "2900e1fb35dff3de32f1f6d415f582d4a6f75cffb69062652e795c0bb9e0b536",
+    "expected": "e05c7d4ff59f4ebac5e3ac078ba787665e3e86b0f3b20a88737c3e3a0ef2a76b",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "2900e1fb35dff3de32f1f6d415f582d4a6f75cffb69062652e795c0bb9e0b536",
-    "recipe": "recorded"
+    "actual": "e05c7d4ff59f4ebac5e3ac078ba787665e3e86b0f3b20a88737c3e3a0ef2a76b",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006785",
-    "expected": "1125f83977f8ba29a6dc6df57be129901e8acb6c395536d46a56178ed78420f8",
+    "expected": "f3628dc7216a914e3b2477f522595861fe912d14728c2863657a1dca315c86dc",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "1125f83977f8ba29a6dc6df57be129901e8acb6c395536d46a56178ed78420f8",
-    "recipe": "recorded"
+    "actual": "f3628dc7216a914e3b2477f522595861fe912d14728c2863657a1dca315c86dc",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006786",
-    "expected": "b6d75847592c9b8394e0c4a596ee438bf0eb622c839e727271793e318f75428c",
+    "expected": "0f2ecbfc916db26fc5f85fa05f00560512b78e514296f49555172e2449471922",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "b6d75847592c9b8394e0c4a596ee438bf0eb622c839e727271793e318f75428c",
-    "recipe": "recorded"
+    "actual": "0f2ecbfc916db26fc5f85fa05f00560512b78e514296f49555172e2449471922",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006787",
-    "expected": "c71e7a6136439b7240fb7678ab048b6b2b7073f5757e59df379852c9482843fa",
+    "expected": "645d7eb556ec653137552fb5ad64e60bbbedba4d86642ea44661fd1ea809c6d6",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "c71e7a6136439b7240fb7678ab048b6b2b7073f5757e59df379852c9482843fa",
-    "recipe": "recorded"
+    "actual": "645d7eb556ec653137552fb5ad64e60bbbedba4d86642ea44661fd1ea809c6d6",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006788",
@@ -81685,27 +81685,27 @@
   },
   {
     "item_id": "Dec12_006808",
-    "expected": "630e52ed9981fcb495d3d9564d824ed4fa6b39711f1f5b2d78bba8c70a2e08c6",
+    "expected": "e420278bd468138f482701aef67684cc64867c298a3ec85b4c76b6723c29f780",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "630e52ed9981fcb495d3d9564d824ed4fa6b39711f1f5b2d78bba8c70a2e08c6",
-    "recipe": "recorded"
+    "actual": "e420278bd468138f482701aef67684cc64867c298a3ec85b4c76b6723c29f780",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006809",
-    "expected": "9b772e09ec6bd5ed3f92e63c878320db55180b83cd6fed7361a1c10d7d3fc18b",
+    "expected": "5ce9b7638cc621ebb93e0d82fd9292843b56097aef228a76ee8c30ff66828c8d",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "9b772e09ec6bd5ed3f92e63c878320db55180b83cd6fed7361a1c10d7d3fc18b",
-    "recipe": "recorded"
+    "actual": "5ce9b7638cc621ebb93e0d82fd9292843b56097aef228a76ee8c30ff66828c8d",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006810",
@@ -81721,75 +81721,75 @@
   },
   {
     "item_id": "Dec12_006811",
-    "expected": "7fd63b94850df20e01065d9f3dbab7ea74c40323dfbe431ef3e9c06e47aeb7d1",
+    "expected": "c314b8161ce2dc6aa2a1a651b4bf5923fed171bfd78550979a276b137353b529",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "7fd63b94850df20e01065d9f3dbab7ea74c40323dfbe431ef3e9c06e47aeb7d1",
-    "recipe": "recorded"
+    "actual": "c314b8161ce2dc6aa2a1a651b4bf5923fed171bfd78550979a276b137353b529",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006812",
-    "expected": "27b753982d511506231916e2e863042c3efd8437378ba8a4565a2b2673e290bd",
+    "expected": "8ba56d55d69c4c97c6702eafdd028bcfd592717d54eb281db281d54c22bb521e",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "27b753982d511506231916e2e863042c3efd8437378ba8a4565a2b2673e290bd",
-    "recipe": "recorded"
+    "actual": "8ba56d55d69c4c97c6702eafdd028bcfd592717d54eb281db281d54c22bb521e",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006813",
-    "expected": "fa36a47a23518940b60ddaa1f5f0478653207a1b315a03c738be2cca6b48d25f",
+    "expected": "1bf524e8da5bde519d286caa18e444e23e07a6c495a5d413a5c8fd7f8ae01c74",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "fa36a47a23518940b60ddaa1f5f0478653207a1b315a03c738be2cca6b48d25f",
-    "recipe": "recorded"
+    "actual": "1bf524e8da5bde519d286caa18e444e23e07a6c495a5d413a5c8fd7f8ae01c74",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006814",
-    "expected": "ab1ff666713c5cda11965c5282c6295a70396b1ce477bee6514993168a5ed1c8",
+    "expected": "2b8a692745b3e851ac775395a1b19b0ec795c008fa93862a0604283eced37639",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "ab1ff666713c5cda11965c5282c6295a70396b1ce477bee6514993168a5ed1c8",
-    "recipe": "recorded"
+    "actual": "2b8a692745b3e851ac775395a1b19b0ec795c008fa93862a0604283eced37639",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006815",
-    "expected": "84f0fc0b20761b9b03b2cc9bb02033b1488721b56e4d02b051eefbce0a17e729",
+    "expected": "0dac70306e99c4ad80dde6e1f3f906ccec04ce3b5317b1f8c9b3ae083c78dd8f",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "84f0fc0b20761b9b03b2cc9bb02033b1488721b56e4d02b051eefbce0a17e729",
-    "recipe": "recorded"
+    "actual": "0dac70306e99c4ad80dde6e1f3f906ccec04ce3b5317b1f8c9b3ae083c78dd8f",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006816",
-    "expected": "a2c19dd5c7798987da5c0e1c0ef5bb3c1ac253a668672a9af475241a02a06b37",
+    "expected": "8b3f5da92c624f57ba4763c562e8b877b88a1e30dbd832cb22a8076affb66020",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "a2c19dd5c7798987da5c0e1c0ef5bb3c1ac253a668672a9af475241a02a06b37",
-    "recipe": "recorded"
+    "actual": "8b3f5da92c624f57ba4763c562e8b877b88a1e30dbd832cb22a8076affb66020",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006817",
@@ -81877,15 +81877,15 @@
   },
   {
     "item_id": "Dec12_006824",
-    "expected": "2124d4caf97c56badcedfb370dafc1ccd364e509a380bbf09da0df819b361e41",
+    "expected": "d03f892d2c0bb4c6ed98d7d61a5cf6e07abc51cecd44c45fd8fc6d5228cbebc7",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "2124d4caf97c56badcedfb370dafc1ccd364e509a380bbf09da0df819b361e41",
-    "recipe": "recorded"
+    "actual": "d03f892d2c0bb4c6ed98d7d61a5cf6e07abc51cecd44c45fd8fc6d5228cbebc7",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006825",
@@ -81925,15 +81925,15 @@
   },
   {
     "item_id": "Dec12_006828",
-    "expected": "1922a37d4aa0ff0d9892dfbeded2a083e0201258e976936c7e6134a0e14cdb53",
+    "expected": "b039a1986ef11438e509de1fd22df9b59697fe7532eeae16697d3651de60d7a7",
     "mode": [
-      "certified_focus_constructive_broad_cores_v50_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "1922a37d4aa0ff0d9892dfbeded2a083e0201258e976936c7e6134a0e14cdb53",
-    "recipe": "recorded"
+    "actual": "b039a1986ef11438e509de1fd22df9b59697fe7532eeae16697d3651de60d7a7",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006829",
@@ -82117,87 +82117,87 @@
   },
   {
     "item_id": "Dec12_006844",
-    "expected": "5a4ab9fe6c8ce5515a4e7d22b1d4a41ca776d176ac6102876ecba0d3bed7ea93",
+    "expected": "679a1eab0909bfb9e7344bae603682ff9a79ebcc2930a6b15f21babc65c5bc8e",
     "mode": [
-      "certified_focus_constructive_new_gaps_v56_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "5a4ab9fe6c8ce5515a4e7d22b1d4a41ca776d176ac6102876ecba0d3bed7ea93",
-    "recipe": "recorded"
+    "actual": "679a1eab0909bfb9e7344bae603682ff9a79ebcc2930a6b15f21babc65c5bc8e",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006845",
-    "expected": "fd55b116ed5089a8efd096f1468bb7edba89917a22ce22446acebb70105e1f8a",
+    "expected": "f2065ff555e533f9ab8eccebd68eacea7fe1e6a63fa52381c4620b377c22a2f6",
     "mode": [
-      "certified_focus_constructive_new_gaps_v56_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "fd55b116ed5089a8efd096f1468bb7edba89917a22ce22446acebb70105e1f8a",
-    "recipe": "recorded"
+    "actual": "f2065ff555e533f9ab8eccebd68eacea7fe1e6a63fa52381c4620b377c22a2f6",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006846",
-    "expected": "93ac583331f287f09b1dd281cddb762826f6ff61f9614b3e83ad13a092a17ed2",
+    "expected": "648c1a4c0ca87ca8a5730e549049bd83391fb3a852b55be1c97ac3d487847efd",
     "mode": [
-      "certified_focus_constructive_new_gaps_v56_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "93ac583331f287f09b1dd281cddb762826f6ff61f9614b3e83ad13a092a17ed2",
-    "recipe": "recorded"
+    "actual": "648c1a4c0ca87ca8a5730e549049bd83391fb3a852b55be1c97ac3d487847efd",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006847",
-    "expected": "769606e4ac466b3df7c01dead26b3f2618ac55b7460443db14a77e55fe1edb57",
+    "expected": "337fbae4d20e495f4079c5a0fe2ff5d803c9af36e6bd844463be4b8e27b473fa",
     "mode": [
-      "certified_focus_constructive_new_gaps_v56_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "769606e4ac466b3df7c01dead26b3f2618ac55b7460443db14a77e55fe1edb57",
-    "recipe": "recorded"
+    "actual": "337fbae4d20e495f4079c5a0fe2ff5d803c9af36e6bd844463be4b8e27b473fa",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006848",
-    "expected": "3f6c0e21823445e8ea01d7a2c32f6732f8805c1406a4b6fd2ba335200e5137bc",
+    "expected": "420cdebee1a5f2794628271a4a465a8630a5efc28ad7823ad7c4e932f09298fc",
     "mode": [
-      "certified_focus_constructive_new_gaps_v56_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "3f6c0e21823445e8ea01d7a2c32f6732f8805c1406a4b6fd2ba335200e5137bc",
-    "recipe": "recorded"
+    "actual": "420cdebee1a5f2794628271a4a465a8630a5efc28ad7823ad7c4e932f09298fc",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006849",
-    "expected": "92043bb7286f658130fe8d32294fa20c72b4c362f4ffd283b8f120fb5bcce697",
+    "expected": "1b4adb7d7412d5fd72c7fe7472c9fb6ad0e7c00614f1ab1bb68dd7c0a85908d8",
     "mode": [
-      "certified_focus_constructive_new_gaps_v56_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "92043bb7286f658130fe8d32294fa20c72b4c362f4ffd283b8f120fb5bcce697",
-    "recipe": "recorded"
+    "actual": "1b4adb7d7412d5fd72c7fe7472c9fb6ad0e7c00614f1ab1bb68dd7c0a85908d8",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006850",
-    "expected": "68acba0d50ca7b26b5dedf9028bc93933c93a4b5ab8b7a970af9649ce95d3369",
+    "expected": "e7e90c2ba84d7708afc27fd0541d734a8a1617a9413ef4f50af137074f22222c",
     "mode": [
-      "certified_focus_constructive_new_gaps_v56_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "68acba0d50ca7b26b5dedf9028bc93933c93a4b5ab8b7a970af9649ce95d3369",
-    "recipe": "recorded"
+    "actual": "e7e90c2ba84d7708afc27fd0541d734a8a1617a9413ef4f50af137074f22222c",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006851",
@@ -82261,15 +82261,15 @@
   },
   {
     "item_id": "Dec12_006856",
-    "expected": "32e4ae8d599a3249f9725ab65f3083e1d6f21a9333bb9ed4d8cfe53351f4466d",
+    "expected": "28dcd999032549c20a5d4b1740a789a789ae977d40849cbf984b89f99f0f5fed",
     "mode": [
-      "certified_focus_constructive_new_gaps_v56_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "32e4ae8d599a3249f9725ab65f3083e1d6f21a9333bb9ed4d8cfe53351f4466d",
-    "recipe": "recorded"
+    "actual": "28dcd999032549c20a5d4b1740a789a789ae977d40849cbf984b89f99f0f5fed",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006857",
@@ -82309,15 +82309,15 @@
   },
   {
     "item_id": "Dec12_006860",
-    "expected": "ac312104af8086bb98a885f4030974aaf763d9ad8e124ae74c693e0dcda73c8f",
+    "expected": "301cdaa1c09535aaaa6471b5c2e2f9924a8926a872822d4e2e658fd3a7552856",
     "mode": [
-      "certified_focus_constructive_new_gaps_v56_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "ac312104af8086bb98a885f4030974aaf763d9ad8e124ae74c693e0dcda73c8f",
-    "recipe": "recorded"
+    "actual": "301cdaa1c09535aaaa6471b5c2e2f9924a8926a872822d4e2e658fd3a7552856",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006861",
@@ -82345,15 +82345,15 @@
   },
   {
     "item_id": "Dec12_006863",
-    "expected": "08743f2a41f02007772a76eda1ff1e72f9f0ba440fb8c7c3661369f04c1fb5a6",
+    "expected": "97c16824a48e83d9d45e1331fe36d468ae72f63e53a771a5b4e177949cd9a90c",
     "mode": [
-      "certified_focus_constructive_new_gaps_v56_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "08743f2a41f02007772a76eda1ff1e72f9f0ba440fb8c7c3661369f04c1fb5a6",
-    "recipe": "recorded"
+    "actual": "97c16824a48e83d9d45e1331fe36d468ae72f63e53a771a5b4e177949cd9a90c",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006864",
@@ -82369,15 +82369,15 @@
   },
   {
     "item_id": "Dec12_006865",
-    "expected": "fe87bca174c838ba1c6931d1e246b8018fbecefa560992f665dc892064910d6a",
+    "expected": "7805f54b3a33c34cdf0fba68e6a4733fd717879fac2d29f114cb26d77ab6840a",
     "mode": [
-      "certified_focus_constructive_new_gaps_v56_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "fe87bca174c838ba1c6931d1e246b8018fbecefa560992f665dc892064910d6a",
-    "recipe": "recorded"
+    "actual": "7805f54b3a33c34cdf0fba68e6a4733fd717879fac2d29f114cb26d77ab6840a",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006866",
@@ -82405,15 +82405,15 @@
   },
   {
     "item_id": "Dec12_006868",
-    "expected": "bd053dd694f2eaa421c3a49e6da38da0300f4553938d758263d0b28bf5fe4f72",
+    "expected": "a4116c9740cac07548d517a0113bfa6f636f1c72835d2dabc16419ceba1ac633",
     "mode": [
-      "certified_focus_constructive_new_gaps_v56_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "bd053dd694f2eaa421c3a49e6da38da0300f4553938d758263d0b28bf5fe4f72",
-    "recipe": "recorded"
+    "actual": "a4116c9740cac07548d517a0113bfa6f636f1c72835d2dabc16419ceba1ac633",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006869",
@@ -82453,51 +82453,51 @@
   },
   {
     "item_id": "Dec12_006872",
-    "expected": "66353d948ed2d04ea5ff24d229f0afc4b325836cbd0d81104709c74c433cb051",
+    "expected": "461e633362a9479755f79a205553e5a92ba36a91af15d6217a6bc7a180bff2fd",
     "mode": [
-      "certified_focus_constructive_new_gaps_v56_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "66353d948ed2d04ea5ff24d229f0afc4b325836cbd0d81104709c74c433cb051",
-    "recipe": "recorded"
+    "actual": "461e633362a9479755f79a205553e5a92ba36a91af15d6217a6bc7a180bff2fd",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006873",
-    "expected": "fcf39a4bfeead2f4454d7349f4096354d9c021b709e7f088f6af98a52b937767",
+    "expected": "dc7f673ebac7307e26b1e28ea4b811b3dd4f54f256395e140bd6a591ea3609bb",
     "mode": [
-      "certified_focus_constructive_new_gaps_v56_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "fcf39a4bfeead2f4454d7349f4096354d9c021b709e7f088f6af98a52b937767",
-    "recipe": "recorded"
+    "actual": "dc7f673ebac7307e26b1e28ea4b811b3dd4f54f256395e140bd6a591ea3609bb",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006874",
-    "expected": "17d498504099a3816fe7beeb0628ee0269d336b5498ede56255183fb2796a121",
+    "expected": "775fa556746c94372f49406e77446115dd2829fce353f91e493d3425f11b8188",
     "mode": [
-      "certified_focus_constructive_new_gaps_v56_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "17d498504099a3816fe7beeb0628ee0269d336b5498ede56255183fb2796a121",
-    "recipe": "recorded"
+    "actual": "775fa556746c94372f49406e77446115dd2829fce353f91e493d3425f11b8188",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006875",
-    "expected": "759ae170b3722b07b3813c1b566220c893bb890f1ae35bf1a21e36d1cf8c1ec1",
+    "expected": "79fc80983b8e2b030f230efc5d2db11ed6440167cad0dcdf88d8edd1c0e3b151",
     "mode": [
-      "certified_focus_constructive_new_gaps_v56_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "759ae170b3722b07b3813c1b566220c893bb890f1ae35bf1a21e36d1cf8c1ec1",
-    "recipe": "recorded"
+    "actual": "79fc80983b8e2b030f230efc5d2db11ed6440167cad0dcdf88d8edd1c0e3b151",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006876",
@@ -82549,15 +82549,15 @@
   },
   {
     "item_id": "Dec12_006880",
-    "expected": "88d9515747bdeacea96cdb95856096815d91dc3b8cc11b658e6ecc1adc005bc3",
+    "expected": "d74179d34ed067e905b278a3d6b4d13af6e71a102a35bf9a605c1cd578725bd4",
     "mode": [
-      "certified_focus_constructive_new_gaps_v56_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "88d9515747bdeacea96cdb95856096815d91dc3b8cc11b658e6ecc1adc005bc3",
-    "recipe": "recorded"
+    "actual": "d74179d34ed067e905b278a3d6b4d13af6e71a102a35bf9a605c1cd578725bd4",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006881",
@@ -83497,15 +83497,15 @@
   },
   {
     "item_id": "Dec12_006959",
-    "expected": "43b67bcd7c237be1dee97e54ae9a144808313d9ac7b852534ef34a36ec740591",
+    "expected": "48732805c22c0aa32094c39be6be8adceb46813f9dbe4b55067f24efb499aec4",
     "mode": [
-      "certified_focus_constructive_native_grow_v80_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "43b67bcd7c237be1dee97e54ae9a144808313d9ac7b852534ef34a36ec740591",
-    "recipe": "recorded"
+    "actual": "48732805c22c0aa32094c39be6be8adceb46813f9dbe4b55067f24efb499aec4",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006960",
@@ -83557,15 +83557,15 @@
   },
   {
     "item_id": "Dec12_006964",
-    "expected": "f4ea5415b7005724d15711c9094f2c4c0fa844c01906c5cfeb7934ec305c5dc0",
+    "expected": "605fb42cfddcfaed02abfc1a7b68a7b5260e08bff65edb4e979e6fa048df379a",
     "mode": [
-      "certified_focus_constructive_native_grow_v80_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "f4ea5415b7005724d15711c9094f2c4c0fa844c01906c5cfeb7934ec305c5dc0",
-    "recipe": "recorded"
+    "actual": "605fb42cfddcfaed02abfc1a7b68a7b5260e08bff65edb4e979e6fa048df379a",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006965",
@@ -83845,15 +83845,15 @@
   },
   {
     "item_id": "Dec12_006988",
-    "expected": "09569e51dd578a8d631e62b26268ce880dfd0c28a9badb352942c4ebb64ad2c0",
+    "expected": "0be061bb00aa509005f370eb65c502418ac8f181323e42f9908f6e8999b9baed",
     "mode": [
-      "certified_focus_constructive_native_grow_v84_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "09569e51dd578a8d631e62b26268ce880dfd0c28a9badb352942c4ebb64ad2c0",
-    "recipe": "recorded"
+    "actual": "0be061bb00aa509005f370eb65c502418ac8f181323e42f9908f6e8999b9baed",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_006989",
@@ -84865,14 +84865,14 @@
   },
   {
     "item_id": "Dec12_007073",
-    "expected": "40a90d7d827ed103d4ef0e770196713e75a1a803b3c58005a06e26d63bd07516",
+    "expected": "4a944de09800ee847fb383c9d8e19751ae827f628cfdff89798957a4a7e364fe",
     "mode": [
-      "certified_focus_constructive_native_retessellate_v87_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "independent_oblique",
+      null,
       false
     ],
     "match": true,
-    "actual": "40a90d7d827ed103d4ef0e770196713e75a1a803b3c58005a06e26d63bd07516",
+    "actual": "4a944de09800ee847fb383c9d8e19751ae827f628cfdff89798957a4a7e364fe",
     "recipe": "recorded"
   },
   {
@@ -84889,15 +84889,15 @@
   },
   {
     "item_id": "Dec12_007075",
-    "expected": "e3347bb5bc5cd29202723d83eb1c9337e63e91bb99be8d9964b11c5e79d3348f",
+    "expected": "9e95e1de024a8f6cbe75e5201e92c89c15fc60fa3d2388f74ea3843257a0a57c",
     "mode": [
-      "certified_focus_constructive_native_grow_v86_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "e3347bb5bc5cd29202723d83eb1c9337e63e91bb99be8d9964b11c5e79d3348f",
-    "recipe": "recorded"
+    "actual": "9e95e1de024a8f6cbe75e5201e92c89c15fc60fa3d2388f74ea3843257a0a57c",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_007076",
@@ -85705,15 +85705,15 @@
   },
   {
     "item_id": "Dec12_007143",
-    "expected": "aed5332ce70fe5835e635de1955e69d59a2029f5b52ff3478c1e247e67412e27",
+    "expected": "662f11d3ccaa50217345b764ddc8d00edc728da90367412dc47c4674f9408e62",
     "mode": [
-      "certified_focus_constructive_native_grow_v93_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "aed5332ce70fe5835e635de1955e69d59a2029f5b52ff3478c1e247e67412e27",
-    "recipe": "recorded"
+    "actual": "662f11d3ccaa50217345b764ddc8d00edc728da90367412dc47c4674f9408e62",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_007144",
@@ -85801,14 +85801,14 @@
   },
   {
     "item_id": "Dec12_007151",
-    "expected": "9bfa18a2678a419a7c599d2877689f661b6ef88afa499ced49e7072538fd9621",
+    "expected": "0dfe0edbfaa86d5306754c6bbb8b6c76dc0493d2bab70397f817fd87e8d12231",
     "mode": [
-      "certified_focus_constructive_native_retessellate_v94_Dec14",
+      "adaptive_native_oblique",
       "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
       false
     ],
     "match": true,
-    "actual": "9bfa18a2678a419a7c599d2877689f661b6ef88afa499ced49e7072538fd9621",
+    "actual": "0dfe0edbfaa86d5306754c6bbb8b6c76dc0493d2bab70397f817fd87e8d12231",
     "recipe": "recorded"
   },
   {
@@ -86725,15 +86725,15 @@
   },
   {
     "item_id": "Dec12_007228",
-    "expected": "a009513743582a17015a3eb3d30a9a91649902665cb603a08019529f1413f710",
+    "expected": "8e47f1121065f9841f686636f1913563ee6262daeedb55fce36606c82ee53989",
     "mode": [
-      "certified_focus_constructive_native_retessellate_v95_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "a009513743582a17015a3eb3d30a9a91649902665cb603a08019529f1413f710",
-    "recipe": "recorded"
+    "actual": "8e47f1121065f9841f686636f1913563ee6262daeedb55fce36606c82ee53989",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_007229",
@@ -86833,15 +86833,15 @@
   },
   {
     "item_id": "Dec12_007237",
-    "expected": "323158a27ecedbb2feec2e8c3debcd90aa5ba92e8cc49a1ae5216b8da9aaf6e2",
+    "expected": "13abdfa279dbed8d87c4a6d4976ab4b649c980b6cf9962963b2f9cfc7ffde918",
     "mode": [
-      "certified_focus_constructive_new_gaps_v56_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "c121_background_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "323158a27ecedbb2feec2e8c3debcd90aa5ba92e8cc49a1ae5216b8da9aaf6e2",
-    "recipe": "recorded"
+    "actual": "13abdfa279dbed8d87c4a6d4976ab4b649c980b6cf9962963b2f9cfc7ffde918",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_007238",
@@ -87193,15 +87193,15 @@
   },
   {
     "item_id": "Dec12_007267",
-    "expected": "78a7deee23d9b2a3942fa86d63f9681d94f94168971db0fea0377fc343e6a968",
+    "expected": "9fcb039f037e2181ef40c142d3edd4bc6d7026a16836a001e3efadb530323a68",
     "mode": [
-      "certified_focus_constructive_native_retessellate_v95_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "78a7deee23d9b2a3942fa86d63f9681d94f94168971db0fea0377fc343e6a968",
-    "recipe": "recorded"
+    "actual": "9fcb039f037e2181ef40c142d3edd4bc6d7026a16836a001e3efadb530323a68",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_007268",
@@ -89881,14 +89881,14 @@
   },
   {
     "item_id": "Dec12_007491",
-    "expected": "b5f771cb5fbbb8acc9da8ec199b869e3f1703b64006e0c72a399087faaf09348",
+    "expected": "4dab97a1012d4cdc17a9bc2386c8a16e23d4826b7a722d6aec5bf26b0b995600",
     "mode": [
-      "certified_focus_constructive_native_retessellate_v95_Dec14",
+      "adaptive_native_oblique",
       "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
       false
     ],
     "match": true,
-    "actual": "b5f771cb5fbbb8acc9da8ec199b869e3f1703b64006e0c72a399087faaf09348",
+    "actual": "4dab97a1012d4cdc17a9bc2386c8a16e23d4826b7a722d6aec5bf26b0b995600",
     "recipe": "recorded"
   },
   {
@@ -89941,14 +89941,14 @@
   },
   {
     "item_id": "Dec12_007496",
-    "expected": "e48649e44bb9e6ac436b440121b68e1f9fc8dd814008e01e21eb373f99f7bf28",
+    "expected": "79ca8d271180e5cb1b94bd150c20d7043dd028d14ca48fe39a21bfcb1a0de0c7",
     "mode": [
-      "certified_focus_constructive_native_coarsen_v95_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "independent_oblique",
+      null,
       false
     ],
     "match": true,
-    "actual": "e48649e44bb9e6ac436b440121b68e1f9fc8dd814008e01e21eb373f99f7bf28",
+    "actual": "79ca8d271180e5cb1b94bd150c20d7043dd028d14ca48fe39a21bfcb1a0de0c7",
     "recipe": "recorded"
   },
   {
@@ -91417,14 +91417,14 @@
   },
   {
     "item_id": "Dec12_007619",
-    "expected": "8ba9fac6fe329cd6616d5f3a7259082aa1c530e8b98b92c322284c9800875e97",
+    "expected": "7ed3c1530818697b9431478abb10bc7c2a50f2984ee9f731e6161e1a2ac01fd0",
     "mode": [
-      "certified_focus_constructive_native_free_coarsen_v137_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "independent_oblique",
+      null,
       false
     ],
     "match": true,
-    "actual": "8ba9fac6fe329cd6616d5f3a7259082aa1c530e8b98b92c322284c9800875e97",
+    "actual": "7ed3c1530818697b9431478abb10bc7c2a50f2984ee9f731e6161e1a2ac01fd0",
     "recipe": "recorded"
   },
   {
@@ -91525,15 +91525,15 @@
   },
   {
     "item_id": "Dec12_007628",
-    "expected": "ef1357fd8b13d4c494f1facfea77a2acdf9d05c321c6941d56cc7f5452002e32",
+    "expected": "5d9e1b3534ef637fe263a4139ede1b0e771d8d4c42c85350bc5c7abda3bba72f",
     "mode": [
-      "certified_focus_constructive_native_arch_repartition_v121_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "bbox_irregular",
+      null,
       false
     ],
     "match": true,
-    "actual": "ef1357fd8b13d4c494f1facfea77a2acdf9d05c321c6941d56cc7f5452002e32",
-    "recipe": "recorded"
+    "actual": "5d9e1b3534ef637fe263a4139ede1b0e771d8d4c42c85350bc5c7abda3bba72f",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_007629",
@@ -92785,14 +92785,14 @@
   },
   {
     "item_id": "Dec12_007733",
-    "expected": "a7170635b807591111fcaae2677d3866754d768b4d23d673b58333503065a2b0",
+    "expected": "ecd62c9b8e75cd8cfadcdb51f75b0896fcf18997c585985d70aab1e67af273e1",
     "mode": [
       "certified_focus_constructive_native_junction_reroute_v119_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
-      false
+      "clear",
+      true
     ],
     "match": true,
-    "actual": "a7170635b807591111fcaae2677d3866754d768b4d23d673b58333503065a2b0",
+    "actual": "ecd62c9b8e75cd8cfadcdb51f75b0896fcf18997c585985d70aab1e67af273e1",
     "recipe": "recorded"
   },
   {
@@ -94021,15 +94021,15 @@
   },
   {
     "item_id": "Dec12_007836",
-    "expected": "608279d1fed0426415b9a037022a6a59aba304a52e68e915715a7e55c10999ba",
+    "expected": "247a17a1e802658736bb0581b7a480bd96b3963ddefbc868f552e60d4ce02565",
     "mode": [
-      "certified_focus_constructive_new_gaps_v56_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "608279d1fed0426415b9a037022a6a59aba304a52e68e915715a7e55c10999ba",
-    "recipe": "recorded"
+    "actual": "247a17a1e802658736bb0581b7a480bd96b3963ddefbc868f552e60d4ce02565",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_007837",
@@ -94153,27 +94153,27 @@
   },
   {
     "item_id": "Dec12_007847",
-    "expected": "d48ebd84620497971a4ec1f64fe383b98ad7b7ba05a797139b91fdac57826073",
+    "expected": "3953e668ae8f04cc08fcafa83b07012b61d860ee581071a616a0ae7bfc19d3c1",
     "mode": [
-      "certified_focus_constructive_native_grow_v105_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "d48ebd84620497971a4ec1f64fe383b98ad7b7ba05a797139b91fdac57826073",
-    "recipe": "recorded"
+    "actual": "3953e668ae8f04cc08fcafa83b07012b61d860ee581071a616a0ae7bfc19d3c1",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_007848",
-    "expected": "1de89538ec5c706b2e8e821d791aca540bdd8b55cc706b775c161989c46202c4",
+    "expected": "12a893fd35b73d674d1636ecb1bcb489ad04aef6ce6c0f9d0b625dbedae42a33",
     "mode": [
-      "certified_focus_constructive_native_grow_v105_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "1de89538ec5c706b2e8e821d791aca540bdd8b55cc706b775c161989c46202c4",
-    "recipe": "recorded"
+    "actual": "12a893fd35b73d674d1636ecb1bcb489ad04aef6ce6c0f9d0b625dbedae42a33",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_007849",
@@ -94369,15 +94369,15 @@
   },
   {
     "item_id": "Dec12_007865",
-    "expected": "e7b39c0f1adb630a591b8d3f60e0fd7bcc447a2844e813b36f4eb98ebfc0af6f",
+    "expected": "30893c8c66c3d823f416cc1eab74d09f20f76c4c307c0f7d355a94c5f1b26edc",
     "mode": [
-      "certified_focus_constructive_native_grow_v105_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "e7b39c0f1adb630a591b8d3f60e0fd7bcc447a2844e813b36f4eb98ebfc0af6f",
-    "recipe": "recorded"
+    "actual": "30893c8c66c3d823f416cc1eab74d09f20f76c4c307c0f7d355a94c5f1b26edc",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_007866",
@@ -94465,15 +94465,15 @@
   },
   {
     "item_id": "Dec12_007873",
-    "expected": "5c65f6e8d1454c1805324553a518a608afa78a51288a89a24d6d85edcaf7cffa",
+    "expected": "f2d9064c7a1bb13adf50c308aa525ed8893722edb11948320ee913908a7eb3de",
     "mode": [
-      "certified_focus_constructive_native_grow_v105_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "pair_boundary_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "5c65f6e8d1454c1805324553a518a608afa78a51288a89a24d6d85edcaf7cffa",
-    "recipe": "recorded"
+    "actual": "f2d9064c7a1bb13adf50c308aa525ed8893722edb11948320ee913908a7eb3de",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_007874",
@@ -95137,15 +95137,15 @@
   },
   {
     "item_id": "Dec12_007929",
-    "expected": "2a299feb0a27814ed7688d7a59dac58af76611417bcab8b0afd12157aac2bb06",
+    "expected": "ce498a90a562e3675d0bd1d91084f9b8c45f6db7a98a9f1ba50892923d8b35a6",
     "mode": [
-      "certified_focus_constructive_native_free_coarsen_v137_Dec14",
-      "clearance and padded-glyph proposals, original seeded center fallback, unchanged 32px minimum and mask check",
+      "c121_background_bends",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "2a299feb0a27814ed7688d7a59dac58af76611417bcab8b0afd12157aac2bb06",
-    "recipe": "recorded"
+    "actual": "ce498a90a562e3675d0bd1d91084f9b8c45f6db7a98a9f1ba50892923d8b35a6",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_007930",
@@ -95821,51 +95821,51 @@
   },
   {
     "item_id": "Dec12_007986",
-    "expected": "84ed0abd33b6a53ae7fb1ffd7798951cb23d30adf3eedda9ad92ee8b63d314a4",
+    "expected": "b6f61c85e84535a30cf86debaaac5cc3f2891d3ef2b8ffef08e26a608f830956",
     "mode": [
-      "certified_focus_constructive_equal_twelve_sides_Dec14",
-      "clearance and padded-glyph proposals; original seeded fallback and unchanged checks",
+      "pair_frame_pockets",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "84ed0abd33b6a53ae7fb1ffd7798951cb23d30adf3eedda9ad92ee8b63d314a4",
-    "recipe": "recorded"
+    "actual": "b6f61c85e84535a30cf86debaaac5cc3f2891d3ef2b8ffef08e26a608f830956",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_007987",
-    "expected": "d6f429a186ea1fb4abc36059683c9f29427731c241eb0ef2f295a1c9d24bdbd3",
+    "expected": "ddc530968c986f84cf3482895f4b5b16d813537093a47ef2487a1db14871a74b",
     "mode": [
-      "certified_focus_constructive_equal_twelve_sides_Dec14",
-      "clearance and padded-glyph proposals; original seeded fallback and unchanged checks",
+      "pair_frame_pockets",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "d6f429a186ea1fb4abc36059683c9f29427731c241eb0ef2f295a1c9d24bdbd3",
-    "recipe": "recorded"
+    "actual": "ddc530968c986f84cf3482895f4b5b16d813537093a47ef2487a1db14871a74b",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_007988",
-    "expected": "2f7f69813458c9885e3d3066f63677d7943be8f56a1252a6e231e46d19193374",
+    "expected": "e019b591ee1b5eaf3ad75152b6d81cf226d9bb12aeda9f4f223717189ab924c5",
     "mode": [
-      "certified_focus_constructive_equal_twelve_sides_Dec14",
-      "clearance and padded-glyph proposals; original seeded fallback and unchanged checks",
+      "pair_frame_pockets",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "2f7f69813458c9885e3d3066f63677d7943be8f56a1252a6e231e46d19193374",
-    "recipe": "recorded"
+    "actual": "e019b591ee1b5eaf3ad75152b6d81cf226d9bb12aeda9f4f223717189ab924c5",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_007989",
-    "expected": "22c36192881ba4f36afdfc1173f14297b96e35c65a364fb788e8174d79873157",
+    "expected": "9ed0eeb563fa4f59b197b9162017cf8bc75987f2ae9158328a6e57c0766e2843",
     "mode": [
-      "certified_focus_constructive_equal_twelve_sides_Dec14",
-      "clearance and padded-glyph proposals; original seeded fallback and unchanged checks",
+      "pair_frame_pockets",
+      "clear",
       false
     ],
     "match": true,
-    "actual": "22c36192881ba4f36afdfc1173f14297b96e35c65a364fb788e8174d79873157",
-    "recipe": "recorded"
+    "actual": "9ed0eeb563fa4f59b197b9162017cf8bc75987f2ae9158328a6e57c0766e2843",
+    "recipe": "clear"
   },
   {
     "item_id": "Dec12_007990",

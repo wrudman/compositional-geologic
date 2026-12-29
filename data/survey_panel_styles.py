@@ -41,6 +41,40 @@ div[data-testid="stElementContainer"]:has(> div[data-testid="stMarkdown"] #surve
 """
 
 
+def question_paragraphs(text):
+    """Group long edge definitions while preserving every locator and label."""
+    import re
+    sentences = text.strip().split(". ")
+    definitions = [s for s in sentences if re.match(r"Let [ev][₀-₉0-9]+ be ", s)]
+    if len(definitions) >= 4 and sentences[:len(definitions)] == definitions:
+        rest = ". ".join(sentences[len(definitions):])
+        if rest.startswith("Extend ") and "Which is longest" in rest:
+            vertices = [s for s in definitions if s.startswith("Let v")]
+            edges = [s for s in definitions if s.startswith("Let e")]
+            groups = []
+            if vertices:
+                # Only rename auxiliary vertices for edge-extension comparisons.
+                # Edge and answer labels keep their existing identities.
+                if rest.startswith("Extend ") and "Which is longest" in rest:
+                    labels = [sentence.split()[1] for sentence in vertices]
+                    subscripts = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+                    mapping = {label: "v" + (str(i).translate(subscripts) if label[1] in "₀₁₂₃₄₅₆₇₈₉" else str(i))
+                               for i, label in enumerate(labels, 1)}
+                    def rename(sentence):
+                        return re.sub(r"\bv[₀-₉0-9]+", lambda m: mapping.get(m[0], m[0]), sentence)
+                    vertices = [rename(sentence) for sentence in vertices]
+                    edges = [rename(sentence) for sentence in edges]
+                    rest = rename(rest)
+                groups.append(". ".join(vertices) + ".")
+            edges = [re.sub(r"the edge of region ([A-Z]) that meets region ([A-Z])$",
+                            r"the edge shared by regions \1 and \2", sentence)
+                     for sentence in edges]
+            if edges:
+                groups.append(". ".join(edges) + ".")
+            return groups + [rest]
+    return [s.replace("\n", " ").strip() for s in re.split(r"\n\s*\n", text) if s.strip()]
+
+
 def render_survey_header(caption, text, practice=False):
     """Identical header geometry above both surveys' work/Help row."""
     import html
@@ -49,8 +83,12 @@ def render_survey_header(caption, text, practice=False):
     left, _ = st.columns([8, 3], gap="small", vertical_alignment="top")
     with left:
         st.caption(caption)
-        paragraphs = [part.replace("\n", " ").strip()
-                      for part in re.split(r"\n\s*\n", html.escape(text)) if part.strip()]
+        paragraphs = []
+        for part in question_paragraphs(text):
+            escaped = html.escape(part)
+            if len(paragraphs) and re.search(r"(?:^Order |Which is (?:the )?longest)", part):
+                escaped = re.sub(r"(Order .*|Which is (?:the )?longest.*)$", r"<strong>\1</strong>", escaped)
+            paragraphs.append(escaped)
         content = "".join(
             f'<div style="margin:{"0" if i == 0 else "0.45rem"} 0 0 0;">{part}</div>'
             for i, part in enumerate(paragraphs)

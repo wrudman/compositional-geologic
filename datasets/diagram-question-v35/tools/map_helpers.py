@@ -465,7 +465,7 @@ def line_vertices(line, exclude_source_endpoints=False):
     """Distinct native map vertices exactly on segment/ray/full line (tol 1e-9).
 
     Exclusion is valid only when draw stored the original edge endpoints.
-    It removes those two points, not other collinear vertices along the edge.
+    For an extension, omit the entire original edge, including intermediate vertices.
     """
     import math
     if _MAP is None:
@@ -485,6 +485,9 @@ def line_vertices(line, exclude_source_endpoints=False):
         dx,dy=b.x-a.x,b.y-a.y
     length=math.hypot(dx,dy)
     if not length:raise ValueError("A line needs two distinct points.")
+    source_span = None
+    if exclude_source_endpoints and (line['type'] == 'extend' or line.get('extension_part')):
+        source_span = sorted(((q.x-a.x)*dx + (q.y-a.y)*dy)/length for q in source)
     seen=[];found=[]
     for vertex in _MAP.vertices:
         p=vertex.p
@@ -492,7 +495,9 @@ def line_vertices(line, exclude_source_endpoints=False):
         t=((p.x-a.x)*dx+(p.y-a.y)*dy)/(length*length)
         if line['type']=='segment' and not -1e-9<=t<=1+1e-9:continue
         if line['type']=='ray' and t < -1e-9:continue
-        if exclude_source_endpoints and any(math.hypot(p.x-q.x,p.y-q.y)<=1e-9 for q in source):continue
+        if source_span is not None:
+            if source_span[0]-1e-9 <= t*length <= source_span[1]+1e-9:continue
+        elif exclude_source_endpoints and any(math.hypot(p.x-q.x,p.y-q.y)<=1e-9 for q in source):continue
         if any(math.hypot(p.x-q.x,p.y-q.y)<=1e-9 for q in seen):continue
         seen.append(p);found.append((t,vertex))
     return [v for _,v in sorted(found,key=lambda item:item[0])]

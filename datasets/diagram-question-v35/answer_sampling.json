@@ -1,0 +1,36 @@
+{
+  "C-105": {
+    "group": "scan_result",
+    "weights": {
+      "inside": 80,
+      "Outside": 15,
+      "None": 5
+    }
+  },
+  "C-104": {
+    "group": "winning_label",
+    "uniform_within_candidate_count": true
+  },
+  "C-106": {
+    "group": "winning_label",
+    "uniform_within_candidate_count": true
+  },
+  "C-057": {
+    "group": "hit_count",
+    "weights": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3+": 1
+    }
+  },
+  "C-120": {
+    "group": "hit_count",
+    "weights": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3+": 1
+    }
+  }
+}

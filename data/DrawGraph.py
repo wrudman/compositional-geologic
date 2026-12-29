@@ -1,5 +1,6 @@
 import numpy as np
 import Graph
+from functools import lru_cache
 import platform
 import os
 from PIL import Image, ImageColor, ImageDraw, ImageFont
@@ -46,6 +47,13 @@ def GetSystemFont(size):
     # Final fallback if no TTF files are found
     return ImageFont.load_default()
 
+@lru_cache(maxsize=16)
+def GetAnnotationFont(size):
+    """Use a font with all ten subscript digits for numbered diagram labels."""
+    from matplotlib import get_data_path
+    return ImageFont.truetype(os.path.join(get_data_path(), "fonts", "ttf", "DejaVuSans-Bold.ttf"), size)
+
+
 def DrawGraph(faces, maxX, maxY):
     global colors, white, black
     InitColors(alpha=153) 
@@ -64,6 +72,18 @@ def DrawGraph(faces, maxX, maxY):
             coords = V2P(lp)
             chosen_font = font_bold if d > 0.06 else font_small
             polygon_vvs = FaceVertex2P(face)
+            # Keep the complete glyph box clear of region borders, including thin faces.
+            mask = Image.new("L", (int(200 + 800 * maxX), int(200 + 800 * maxY)), 0)
+            ImageDraw.Draw(mask).polygon(polygon_vvs, fill=255)
+            for size in range(chosen_font.size, 31, -1):
+                fitted = GetSystemFont(size)
+                box = ImageDraw.Draw(mask).textbbox(coords, face.letter, font=fitted, anchor="mm")
+                box = (min(box[0]-12, coords[0]-22), box[1]-12, max(box[2]+12, coords[0]+22), box[3]+12)
+                if mask.crop(box).getextrema() == (255,255):
+                    chosen_font = fitted
+                    break
+            else:
+                raise ValueError("Region label cannot fit clearly: " + face.letter)
             
             drawing_instructions.append({
                 'face': face,

@@ -1,9 +1,13 @@
-"""Single-union survey policy; all updates preserve undo snapshots."""
+"""Survey union management; all updates preserve undo snapshots."""
 import tools_human as tools
 
 
+def selected_unions(regions, unions):
+    return [u for u in unions if any(r is u["face"] for r in regions)]
+
+
 def merge_sources(regions, unions):
-    existing = unions[0] if unions else None
+    existing = next(iter(selected_unions(regions, unions)), None)
     sources = []
     for region in regions:
         # Older sessions may lack source_faces on the union object.
@@ -17,10 +21,10 @@ def merge_sources(regions, unions):
 def merge_selection_error(regions, unions):
     if len(regions) < 2:
         return "Select two or more regions connected through shared edges."
-    if len(unions) > 1:
-        return "Remove the extra unions first. Only one union is allowed per diagram."
-    if unions and not any(region is unions[0]["face"] for region in regions):
-        return "Only one union is allowed. Select the existing union and the regions you want to add."
+    if len(selected_unions(regions, unions)) > 1:
+        return "Select one union and the regions to add."
+    if any(r is source for r in regions for u in unions for source in u["pair"]):
+        return "Select the merged region or clear it to use its source regions."
     try:
         # Read-only validation also rejects holes/pinches before RUN is enabled.
         tools.merge(*merge_sources(regions, unions))
@@ -35,7 +39,7 @@ def prepare_merge(regions, unions):
     error = merge_selection_error(regions, unions)
     if error:
         raise ValueError(error)
-    existing = unions[0] if unions else None
+    existing = next(iter(selected_unions(regions, unions)), None)
     sources = merge_sources(regions, unions)
     face = tools.merge(*sources)
     return face, tuple(sources), existing
@@ -50,5 +54,6 @@ def replace_union(state, record, existing):
             if annotation.get("obj") is old_face else annotation
             for annotation in state["annotations"]
         ]
-    state["unions"] = [record]
-    state["union_consumed"] = list(record["pair"])
+    state["unions"] = ([record if u is existing else u for u in state["unions"]]
+                       if existing else [*state["unions"], record])
+    state["union_consumed"] = [face for u in state["unions"] for face in u["pair"]]

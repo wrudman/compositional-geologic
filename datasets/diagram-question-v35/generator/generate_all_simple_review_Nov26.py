@@ -18,6 +18,12 @@ SOURCE=ROOT/'geo_bench_question_taxonomy_final (Nov 26th).xlsx'
 OUT=ROOT/'outputs/vertex_and_all_types_simple_review_Nov26'
 EPS=1e-8
 
+def c013_candidate_order(seed, reference, candidates):
+ labels_sorted = sorted(candidates)
+ rng = random.Random(f"C-013:{seed}:{reference}:{','.join(labels_sorted)}")
+ rng.shuffle(labels_sorted)
+ return labels_sorted
+
 def read_specs():
  ns={'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
  with zipfile.ZipFile(SOURCE) as z:
@@ -368,7 +374,9 @@ def stream(V,table,need):
    if not quality['largest_angle_gap_acceptable']:return
    if not quality['largest_angle_gap_preferred'] and rng.random()>=.2:return
    evidence=dict(evidence,**quality);checks=list(checks)+[C067_POLICY]
-   if p==2:q=q.replace('Which angle is largest?','Which angle is larger?')
+   if len({a['region'] for a in inputs['angles']}) != 1:return
+   checks=list(checks)+['All candidate angles must belong to one region.']
+   q='Which of the following angles is the largest?\n\n'+q.removesuffix(' Which angle is largest?')
   if cid=='C-065':
    from c065_angle_ranking import assess as assess_angle_ranking,POLICY as C065_POLICY
    quality=assess_angle_ranking(evidence['angles_degrees'])
@@ -406,12 +414,22 @@ def stream(V,table,need):
   if cid=='C-107':
    if re.search(r'Let v\d+ be|\bbetween\b',q):return
    checks=list(checks)+['Use unique direct shared-region or frame-side edge locators; no auxiliary vertex definitions.']
+  if cid=='C-109':
+   owner=targets[0].letter
+   if any(f.letter!=owner for f in targets) or ' between ' in q:return
+   definitions=q.rsplit(' Which edge is ',1)[0].replace(f'the edge of {owner} ','the edge ')
+   adjective='longer' if p==2 else 'longest'
+   q=f'Which of the following edges of region {owner} is {adjective}?\n\n{definitions}'
+   checks=list(checks)+['All candidate edges belong to one region and are numbered clockwise.']
   if cid=='C-092':
    from c092_question_wording import rewrite as simplify_c092,POLICY as C092_WORDING_POLICY
    q=simplify_c092(q,len(inputs['candidate_vertex_ids']));checks=list(checks)+[C092_WORDING_POLICY]
    if not re.search(r'Let e1 be the edge of [A-Z] that meets region [A-Z]\.',q):return
   from reference_label_numbering import apply as number_reference_labels
   from participant_wording_Dec03 import attach_display
+  if cid=='C-067':
+   from angle_owner_wording import shared_region_angle_prompt
+   q=shared_region_angle_prompt(q,inputs['angles'][0]['region'])
   yield attach_display(number_reference_labels(dict(condition_id=cid,property_level=p,feature_level=feat,question=q,answer=str(a),target_regions=sorted({f.letter for f in targets}),question_inputs=inputs,evidence=evidence or {},checks=list(checks),edge_locator_checks=locator_checks)))
  def nslabel(s):return labels(sorted(f.letter for f in s))
  def pointsdecl(vs,start=1):
@@ -428,6 +446,25 @@ def stream(V,table,need):
     text=ids.edge(f,e,prefer_owner=prefer_owner)
     if text and k not in seen:out.append((f,e,text));seen.add(k)
   return out
+ def longest_edge_pool(owner):
+  from c106_edge_locators import edge_descriptions
+  pool=[]
+  for edge in V.edges[owner]:
+   text=ids.edge(owner,edge,prefer_owner=True)
+   if not text or ' between ' in text:
+    pair=[edge['a'].num,edge['b'].num]
+    try:
+     text=edge_descriptions(edge_graph,dict(target_region=owner.letter,reference_edge=pair,extension_edges=[]))[0]
+    except (ValueError,IndexError):
+     continue
+    if 'midpoints' in text:continue
+    ids.edge_checks[text]=dict(kind='edge',description=text,owner=owner.letter,endpoint_ids=pair,unique=True,endpoint_descriptions=None)
+   from c109_edge_wording import clarify
+   clarified=clarify(owner,edge,text,V.edges[owner])
+   if clarified!=text:
+    ids.edge_checks[clarified]=dict(ids.edge_checks[text],description=clarified)
+   pool.append((owner,edge,clarified))
+  return pool
  def edgedecl(es):return ' '.join(f'Let e{i+1} be {t}.' for i,(_,e,t) in enumerate(es))
  def choose(seq,n,limit=45):
   from candidate_subset_sampling_Dec04 import choose as propose_subsets
@@ -619,19 +656,27 @@ def stream(V,table,need):
      yield from emit('C-097',len(ns),f'Let v1 be {description}. Among the regions that touch region {name} only at a vertex, which touches it at the point closest to v1?',rank[0].letter,[f,g]+list(ns),{'target_region':name,'reference_region':g.letter,'reference_vertex_id':ref.num},{'target_boundary_vertex_count':n,'distances':{h.letter:d for h,d in ds.items()},'second_nearest_ratio':ratio,'reference_location':kind,'contact_vertex_ids':{h.letter:v.num for h,v in loc.items()}},feat=None,checks=['Local complexity counts vertex-only neighbor candidates; target boundary corners are structural metadata.','Unique closest; second/first distance ratio at least 1.2; no zero distances.','Reference vertex varies among uniquely described vertices.','The reference vertex must not lie on the boundary of any candidate region.',C097_PREFERENCE])
   if want('C-055'):
    ns=V.all_ns[f];ds={g:math.dist(V.centers[f],V.centers[g]) for g in ns}
-   if distinct(ds.values()):yield from emit('C-055',len(ns),f'Let the center of a region be its area centroid. Order the regions that touch region {name}, including at a single point, from closest to farthest from {name}, measuring center to center.',labels(g.letter for g in sorted(ns,key=ds.get)),[f]+list(ns),{'target_region':name},{'center_distances':{g.letter:d for g,d in ds.items()}},checks=['All touching neighbors ranked; no ties.'])
+   heights=[V.centers[g][1] for g in ns]
+   mixed=any(len(set(V.bound[g]) & set(V.bound[f]))==1 for g in V.point_ns[f]) and bool(V.edge_ns[f])
+   varied=bool(heights) and max(heights)-min(heights)>=.10*V.m.bounds[1]
+   if distinct(ds.values()):yield from emit('C-055',len(ns),f'Let the center of a region be its area centroid. Order the regions that touch region {name}, including at a single point, from closest to farthest from {name}, measuring center to center.',labels(g.letter for g in sorted(ns,key=ds.get)),[f]+list(ns),{'target_region':name},{'center_distances':{g.letter:d for g,d in ds.items()},'mixed_contact_layout_preferred':mixed and varied},checks=['All touching neighbors ranked; no ties. Prefer both edge and single-vertex contacts with neighbor centers at visibly different heights.'])
  # Pairs: counts and neighbor-set comparisons.
  for a,b in itertools.combinations(fs,2):
   counts={g:len(V.cv[g]) for g in (a,b)};total=sum(counts.values())
   for cid,noun in [('C-074','angles'),('C-116','edges')]:
    answer='Yes' if counts[a]==counts[b] else 'No'
    checks=[]
+   if not want(cid):continue
+   from count_pair_sampling import shared_side_count
+   shared=shared_side_count([v.num for v in V.cv[a]],[v.num for v in V.cv[b]])
+   if 2*shared>min(counts.values()):continue
    if cid=='C-074':
     if abs(counts[a]-counts[b])>3:continue
     target=getattr(V,'c074_answer_targets',{}).get(total)
     if target is not None and answer!=target:continue
     checks=['For No answers, the two interior-angle counts must differ by 1–3.', 'For full generation, balance Yes/No within each local × global condition where feasible. Odd local totals permit only No; report this limitation.']
-   yield from emit(cid,total,f'Do region {a.letter} and region {b.letter} have the same number of {noun}?',answer,[a,b],{'regions':[a.letter,b.letter]},{'counts':{g.letter:v for g,v in counts.items()}},checks=checks)
+   checks.append('At most half of the sides of the smaller polygon are complete sides shared by both regions.')
+   yield from emit(cid,total,f'Do regions {a.letter} and {b.letter} have the same number of {noun}?',answer,[a,b],{'regions':[a.letter,b.letter]},{'counts':{g.letter:v for g,v in counts.items()},'complete_shared_sides':shared},checks=checks)
   framecounts={g:sum(frame(v) for v in V.cv[g]) for g in (a,b)}
   c095_answer='Yes' if framecounts[a]==framecounts[b] else 'No'
   if sum(framecounts.values()) and abs(framecounts[a]-framecounts[b])<=2 and getattr(V,'c095_answer_targets',{}).get(sum(framecounts.values()),c095_answer)==c095_answer:yield from emit('C-095',sum(framecounts.values()),f'Do region {a.letter} and region {b.letter} have the same number of vertices on the frame?','Yes' if framecounts[a]==framecounts[b] else 'No',[a,b],{'regions':[a.letter,b.letter]},{'frame_counts':{g.letter:v for g,v in framecounts.items()}},checks=['0-versus-0 excluded; 0-versus-2 is allowed.','For No answers, frame-vertex counts differ by at most two; exclude large gaps such as 4-versus-0.','For full generation, balance Yes/No within each local × global condition where feasible.'])
@@ -654,7 +699,6 @@ def stream(V,table,need):
    if len(set(vals.values()))!=3:continue
    noun='vertices lying on the frame' if cid=='C-093' else 'interior angles' if cid=='C-072' else 'edges'
    q=f'Order regions {labels(f.letter for f in group)} from fewest to most {noun}.'
-   if cid=='C-093':q+=' A vertex is a boundary turn or a point where three or more regions, counting Outside, meet.'
    yield from emit(cid,sum(vals.values()) if cid=='C-093' else sum(ns.values()),q,labels(f.letter for f in sorted(group,key=vals.get)),group,{'regions':[f.letter for f in group]},{'examined_vertices_or_edges':{f.letter:n for f,n in ns.items()},'answer_counts':{f.letter:v for f,v in vals.items()}},checks=['Three distinct answer counts; local workload sums frame-vertex counts per region.' if cid=='C-093' else 'Three distinct answer counts; workload is total examined, not output count.'])
  # General area, center and candidate-region tasks.
  for cid in ['C-044','C-046','C-016','C-013','C-014','C-048','C-060']:
@@ -682,7 +726,8 @@ def stream(V,table,need):
       if getattr(V,'c013_proposals',None):refs=[r for g,r in V.c013_proposals if set(g)==set(group)]
       for ref in refs[:2]:
        ds={f:math.dist(V.centers[ref],V.centers[f]) for f in group}
-       if distinct(ds.values()):yield from emit(cid,k,f'Let the center of a region be its area centroid. Order regions {labels(f.letter for f in group)} from closest to farthest from region {ref.letter}, measuring center to center.',labels(f.letter for f in sorted(group,key=ds.get)),list(group)+[ref],{'reference_region':ref.letter,'candidate_regions':[f.letter for f in group]},{'distances':{f.letter:d for f,d in ds.items()}})
+       order=c013_candidate_order(V.seed,ref.letter,(f.letter for f in group))
+       if distinct(ds.values()):yield from emit(cid,k,f'Let the center of a region be its area centroid. Order regions {labels(order)} from closest to farthest from region {ref.letter}, measuring center to center.',labels(f.letter for f in sorted(group,key=ds.get)),list(group)+[ref],{'reference_region':ref.letter,'candidate_regions':order},{'distances':{f.letter:d for f,d in ds.items()}})
      else:
       refs=reference_vertices()
       locations=c048_locations[k]
@@ -722,7 +767,7 @@ def stream(V,table,need):
       if ref in group:continue
       ds=[math.dist(xy(ref),xy(v)) for v in group];sd=sorted(ds)
       if min(ds)<.08*math.sqrt(2) or any(b/a<MIN_REFERENCE_DISTANCE_RATIO for a,b in zip(sd,sd[1:])):continue
-      yield from emit(cid,k,f'Let v0 be {description}. '+decl+' Order '+labels(f'v{i+1}' for i in range(len(group)))+' from closest to farthest from v0.',labels(f'v{i+1}' for i in sorted(range(len(group)),key=lambda i:ds[i])),owners+[rf],{'vertex_ids':[v.num for v in group],'reference_region':rf.letter,'reference_vertex_id':ref.num},{'distances':ds},checks=['Adjacent distance ratio >=1.2; each distance >=8% of diagonal; unique vertex descriptions.']);break
+      yield from emit(cid,k,f'Order v2 through v{len(group)+1} from closest to farthest from v1. Let v1 be {description}. '+pointsdecl(group,start=2),labels(f'v{i+2}' for i in sorted(range(len(group)),key=lambda i:ds[i])),owners+[rf],{'vertex_ids':[v.num for v in group],'reference_region':rf.letter,'reference_vertex_id':ref.num},{'distances':ds},checks=['Adjacent distance ratio >=1.2; each distance >=8% of diagonal; unique vertex descriptions.']);break
     elif cid=='C-030':
      group=list(group);rng.shuffle(group);decl=pointsdecl(group)
      xs=[v.p.x for v in group]
@@ -776,6 +821,10 @@ def stream(V,table,need):
      if target_crossings is not None and len(set(crossed_line))!=target_crossings:continue
      if area_quality(xy(e['a']),xy(e['b']),crossed_line)['acceptable']:eligible.append(edge)
     pools=[eligible]
+   elif cid=='C-109':
+    edge_graph={'vertices':[dict(id=v.num,x=v.p.x,y=v.p.y) for v in V.m.vertices],
+                'regions':[dict(label=f.letter,vertex_ids=[v.num for v in V.bound[f]],corner_vertex_ids=[v.num for v in V.cv[f]]) for f in fs]}
+    pools=[longest_edge_pool(f) for f in fs]
    else:pools=[edgepool(f,prefer_owner=True) for f in fs] if cid=='C-107' else [ep[:22]]
    for pool in pools:
     groups=choose(pool,k,60)
@@ -789,6 +838,12 @@ def stream(V,table,need):
        if all(key in available for key in keys):runs.append([available[key] for key in keys])
      rng.shuffle(runs);groups=runs
     for group in groups:
+     if cid=='C-109':
+      owner=group[0][0]
+      order={id(edge):i for i,edge in enumerate(reversed(V.edges[owner]))}
+      group=sorted(group,key=lambda item:order[id(item[1])])
+      start=rng.randrange(len(group))
+      group=group[start:]+group[:start]
      if cid=='C-037':group=list(group);rng.shuffle(group)
      decl=edgedecl(group);owners=[x[0] for x in group];lens=[x[1]['length'] for x in group]
      if cid in ['C-037','C-107','C-109']:
@@ -888,17 +943,20 @@ def stream(V,table,need):
    if not contacts['acceptable']:continue
    diagonal=math.hypot(*V.m.bounds);line_length=math.dist(a,b)
    line_distances={v:abs(cross(sub(b,a),sub(xy(v),a)))/line_length for v in described}
-   possible=[v for v in described if point_segment(xy(v),a,b)>EPS and (abs(cross(sub(b,a),sub(xy(v),a)))<1e-9 or line_distances[v]>=.03*diagonal-EPS)]
+   all_hits={v.num for v in V.m.vertices if v.num not in (e['a'].num,e['b'].num) and abs(cross(sub(b,a),sub(xy(v),a)))/line_length<=1e-9}
+   on=[v for v in described if v.num in all_hits and point_segment(xy(v),a,b)>EPS]
+   if len(on)!=len(all_hits) or len(on)>3:continue
+   off=[v for v in described if v.num not in all_hits and line_distances[v]>=.03*diagonal-EPS]
    for k in pvals('C-092'):
     requested=getattr(V,'c092_answer_targets',{}).get(k)
-    if requested is None:groups=choose(possible[:15],k,8)
-    else:
-     on=[v for v in possible if abs(cross(sub(b,a),sub(xy(v),a)))<1e-9];off=[v for v in possible if v not in on]
-     groups=(list(u)+list(w) for u,w in itertools.product(choose(on,requested,8),choose(off,k-requested,8)))
-    for vs in groups:
+    if requested is not None and requested!=len(on):continue
+    for distractors in choose(off,k-len(on),8):
+     vs=list(on)+list(distractors)
+     rng.shuffle(vs)
      if len({v.num for v in vs})!=k or any(math.dist(xy(u),xy(v))<EPS for u,v in itertools.combinations(vs,2)):continue
      if all(all(abs(t)<EPS or abs(t-1)<EPS for t in xy(v)) for v in vs):continue
-     hits=[abs(cross(sub(b,a),sub(xy(v),a)))<1e-9 for v in vs]
+     if not all_hits.issubset(v.num for v in vs):continue
+     hits=[v.num in all_hits for v in vs]
      target=getattr(V,'c092_answer_targets',{}).get(k)
      if target is not None and sum(hits)!=target:continue
      yield from emit('C-092',k,line+pointsdecl(vs)+' How many of these vertices lie exactly on L1?',sum(hits),[f]+[g for g in fs if any(v in V.cv[g] for v in vs)],{'source_edge':[e['a'].num,e['b'].num],'candidate_vertex_ids':[v.num for v in vs]},{'on_line':hits,'extension_contacts':contacts,'candidate_line_distances':[line_distances[v] for v in vs],'minimum_offline_distance':.03*diagonal},checks=['All vertices on the original source segment, including endpoints and intermediate boundary junctions, are excluded from candidates. Exact collinearity checked with 1e-9 cross-product tolerance.','Both source-edge endpoints must be strictly inside the frame so both extensions continue within the diagram. Zero remains a valid answer.','Outside the original source edge, L1 must not overlap any boundary segment. Passing through an isolated vertex is allowed.','Candidate vertices must be distinct in both vertex identity and coordinates, and must not all be frame corners.','Each candidate not on L1 must be at least 3% of the diagram diagonal away from L1, measured perpendicularly.'])
@@ -924,16 +982,13 @@ def stream(V,table,need):
     if ratio>getattr(V,'c118_preview_max_ratio',float('inf')):continue
     if on_candidate and rng.random()>=.2:continue
     if ratio>MAX_MIDPOINT_DISTANCE_RATIO+1e-9:continue
-    yield from emit('C-118',len(shared),f'Let v1 be {description}. Among regions that share an edge with region {f.letter}, which one’s shared edge has its midpoint closest to v1?',min(ds,key=ds.get).letter,[f,rf]+list(ds),{'target_region':f.letter,'reference_region':rf.letter,'reference_vertex_id':ref.num},{'compared_shared_edge_count':len(shared),'target_boundary_edge_count':len(V.cv[f]),'midpoint_distances':{g.letter:d for g,d in ds.items()},'reference_on_candidate_boundary':on_candidate,'second_nearest_ratio':ratio,'reference_location':'interior' if insideframe(ref) else 'frame'},checks=['One shared geometric edge per neighbor; unique closest midpoint.',C118_REFERENCE_POLICY])
+    yield from emit('C-118',len(shared),f'Let v1 be {description}. Consider each edge of region {f.letter} that borders a single labeled region along its entire length. Which neighboring region shares the edge whose midpoint is closest to v1?',min(ds,key=ds.get).letter,[f,rf]+list(ds),{'target_region':f.letter,'reference_region':rf.letter,'reference_vertex_id':ref.num},{'compared_shared_edge_count':len(shared),'target_boundary_edge_count':len(V.cv[f]),'midpoint_distances':{g.letter:d for g,d in ds.items()},'reference_on_candidate_boundary':on_candidate,'second_nearest_ratio':ratio,'reference_location':'interior' if insideframe(ref) else 'frame'},checks=['One shared geometric edge per neighbor; unique closest midpoint.',C118_REFERENCE_POLICY])
   if want('C-121'):
    group=list(V.edge_ns[f]);k=len(group)
    if k not in pvals('C-121'):continue
-   vals={};bad=False
-   for g in group:
-    es=[e for e in V.edges[f] if e['meets']=={g}]
-    if len(es)!=1:bad=True;break
-    vals[g]=es[0]['length']
-   if bad or len(vals)<2 or not distinct(vals.values()):continue
+   from c121_shared_boundary import neighbor_lengths
+   vals=neighbor_lengths(f)
+   if vals is None or len(vals)<2 or not distinct(vals.values()):continue
    ordered_lengths=sorted(vals.values());preferred=all(b/a>=1.4 for a,b in zip(ordered_lengths,ordered_lengths[1:]))
    if not preferred and rng.random()>=.2:continue
    yield from emit('C-121',k,f'Order the regions that share an edge with region {f.letter} by the length of their shared edge, from shortest to longest.',labels(g.letter for g in sorted(vals,key=vals.get)),[f]+group,{'target_region':f.letter,'candidate_regions':[g.letter for g in group],'edge_neighbors':[g.letter for g in group]},{'shared_lengths':{g.letter:l for g,l in vals.items()},'shared_length_ratios_preferred':preferred},feat=None,checks=['All edge-neighbors ranked; no candidate list. Exactly one shared geometric edge per pair; no ties. Prefer adjacent length ratios >=1.4, retaining hard minimum >=1.2.'])
@@ -949,9 +1004,13 @@ def stream(V,table,need):
  for v in junctions:
   incident=[f for f in fs if v in V.cv[f]]
   if not insideframe(v) or len(incident)<3 or any(v in V.bound[f] and v not in V.cv[f] for f in fs):continue
-  text=ids.meeting(v)
-  if not text:continue
+  if not want('C-079'):continue
   ordered=sorted(incident,key=lambda f:sector_angle(f,v),reverse=True)
+  from c079_layout_sampling import vertex_locator
+  if rotation_graph is None:
+   rotation_graph={'bounds':list(V.m.bounds),'vertices':[{'id':w.num,'x':w.p.x,'y':w.p.y} for w in V.m.vertices],'regions':[{'label':f.letter,'vertex_ids':[w.num for w in V.bound[f]]} for f in fs]}
+  text=vertex_locator(rotation_graph,v.num,[f.letter for f in ordered])
+  if not text:continue
   yield from emit('C-079',len(incident),f'Let v1 be {text}. Going clockwise around v1, starting with region {ordered[0].letter}’s angle, list the regions that have an interior angle at v1, in order.',labels(f.letter for f in ordered),incident,{'vertex_id':v.num},{'clockwise_regions':[f.letter for f in ordered]},checks=['Interior junction; every incident labeled region must have a genuine corner here. Reject any straight 180-degree incident boundary.',C079_LAYOUT_PREFERENCE])
  from c081_sampling import PREFERENCE_TEXT as C081_PREFERENCE
  comparisons=[]
@@ -991,7 +1050,7 @@ def stream(V,table,need):
   yield from emit('C-081',sum(counts),f'Let v1 be {description_a}. Let v2 be {description_b}. At which point do more labeled regions have an interior angle? Exclude straight 180° points.',winner,[f for f in fs if va in V.cv[f] or vb in V.cv[f]],{'reference_regions':[a.letter,b.letter],'reference_vertex_ids':[va.num,vb.num]},{'incident_angle_counts':counts,'reference_locations':list(locations),'count_gap':gap,'reference_descriptions':[description_a,description_b]},checks=[C081_PREFERENCE,'Reference points may use any uniquely identified vertex, including an explicit frame corner. Extremal-gap checks apply only when the description uses an extremum.'])
  for cid in ['C-065','C-067','C-025']:
   if not want(cid):continue
-  pools=[[x for x in anglepool if x[0] is f] for f in fs] if cid=='C-065' else [anglepool]
+  pools=[[x for x in anglepool if x[0] is f] for f in fs] if cid in {'C-065','C-067'} else [anglepool]
   for k in pvals(cid):
    for pool in pools:
     groups=choose(pool,k,55)
@@ -1016,7 +1075,7 @@ def stream(V,table,need):
        if all(v.num in by_vertex for v in run):runs.append([by_vertex[v.num] for v in run])
      rng.shuffle(runs);groups=runs
     for group in groups:
-     if cid=='C-065':
+     if cid in {'C-065','C-067'}:
       from c065_clockwise_numbering import order as clockwise_angle_order
       group=list(group);region=group[0][0];perm=clockwise_angle_order([v.num for v in V.bound[region]],{v.num:xy(v) for v in V.bound[region]},[v.num for f,v,t in group]);group=[group[i] for i in perm]
      vals=[angle(f,v) for f,v,t in group];decl=' '.join(f'Let a{i+1} be {t}.' for i,(f,v,t) in enumerate(group))
@@ -1071,9 +1130,10 @@ def stream(V,table,need):
      ordered=sorted(vals);ratio=ordered[-1]/ordered[-2]
      if ratio>2 and rng.random()>=.2:continue
      distance_labels=[f'd{i+1}' for i in range(len(group))]
-     distance_decl=' '.join(f'Let {label} be the distance between {pair[0]} and {pair[1]}.' for label,pair in zip(distance_labels,pair_labels))
-     comparison=' '+distance_decl+(' Which is longer, e1 or d1?' if k==1 else ' Which is longest: e1, '+labels(distance_labels)+'?')
-     yield from emit('C-104',k,f'Let e1 be {text}. '+decl+comparison,answer,[f]+[g for g in fs if any(v in V.cv[g] for v in vs)],{'source_edge':[e['a'].num,e['b'].num],'vertex_pairs':[[a.num,b.num] for a,b,d in group],'vertex_pair_labels':pair_labels,'distance_labels':distance_labels,'defined_vertex_ids':[v.num for v in vs]},{'candidate_lengths':vals,'largest_runner_up_length_ratio':ratio},checks=['One fixed reference edge; unique largest among edge and pair distances.','Define each distinct vertex once and reuse its label across pairs. Prefer largest/runner-up length ratios 1.2–2.0; larger valid gaps receive lower sampling priority. Balance edge versus vertex-pair winners.'])
+     distance_decl=' '.join(f'The distance from {a} to {b} is {label}.' for label,(a,b) in zip(distance_labels,pair_labels))
+     comparison='Which is longer, e1 or d1?' if k==1 else f"Which is greatest: e1, {', '.join(distance_labels[:-1])}, or {distance_labels[-1]}?"
+     edge_text=re.sub(r'the edge of (?:region )?([A-Z]) that meets region ([A-Z])$',r'the edge shared by regions \1 and \2',text)
+     yield from emit('C-104',k,f'{decl}\n\nLet e1 be {edge_text}. {distance_decl} {comparison}',answer,[f]+[g for g in fs if any(v in V.cv[g] for v in vs)],{'source_edge':[e['a'].num,e['b'].num],'vertex_pairs':[[a.num,b.num] for a,b,d in group],'vertex_pair_labels':pair_labels,'distance_labels':distance_labels,'defined_vertex_ids':[v.num for v in vs]},{'candidate_lengths':vals,'largest_runner_up_length_ratio':ratio},checks=['One fixed reference edge; unique largest among edge and pair distances.','Define each distinct vertex once and reuse its label across pairs. Prefer largest/runner-up length ratios 1.2–2.0; larger valid gaps receive lower sampling priority. Balance edge versus vertex-pair winners.'])
  # One-way added lengths. Question says segments: this preview explicitly names added parts.
  if want('C-106'):
   for f in fs:
@@ -1160,7 +1220,7 @@ def stream(V,table,need):
     unions.append((group,u))
     for cid,noun in [('C-073','angles'),('C-115','edges')]:yield from emit(cid,len(cv),prefix+f'How many {noun} does U have?',len(cv),group,{'source_regions':[f.letter for f in group]},{'union_corner_ids':[v.num for v in cv]},checks=['Straight continuation points excluded.'])
     originalj=set.union(*(set(verts(f,True)) for f in group));surv=unionverts(u,set(group),True);lost=originalj-surv
-    if getattr(V,'c094_answer_targets',{}).get(len(originalj),len(lost))==len(lost):yield from emit('C-094',len(originalj),prefix+'How many distinct vertices of either region are not vertices of U? A vertex is a boundary turn or a point where three or more regions, counting Outside, meet.',len(lost),group,{'source_regions':[f.letter for f in group]},{'candidate_ids':sorted(v.num for v in originalj),'lost_ids':sorted(v.num for v in lost),'surviving_ids':sorted(v.num for v in originalj&surv)},checks=['Distinct points counted once; three-region junction rule applied again after union.','For full generation, balance feasible disappearance counts within each local × global condition; include a small number of answer-4 examples where feasible.'])
+    if getattr(V,'c094_answer_targets',{}).get(len(originalj),len(lost))==len(lost):yield from emit('C-094',len(originalj),prefix+'How many distinct vertices of either region are not vertices of U?',len(lost),group,{'source_regions':[f.letter for f in group]},{'candidate_ids':sorted(v.num for v in originalj),'lost_ids':sorted(v.num for v in lost),'surviving_ids':sorted(v.num for v in originalj&surv)},checks=['Distinct points counted once; three-region junction rule applied again after union.','For full generation, balance feasible disappearance counts within each local × global condition; include a small number of answer-4 examples where feasible.'])
     for cid,ns,phrase in [('C-101',point_ns,'touch U only at a vertex, without sharing an edge'),('C-122',edge_ns,'share an edge with U')]:yield from emit(cid,len(ns),prefix+f'Which regions outside U {phrase}? Enter “None” if there are none.',nslabel(ns),list(group)+list(ns),{'source_regions':[f.letter for f in group]},{'neighbors':sorted(f.letter for f in ns),'union_corner_ids':[v.num for v in cv]},checks=['Constituent regions and Outside excluded; local complexity counts distinct qualifying neighbors.'])
     if want('C-108'):
      union_edges=V.geometric_edges(u);longest=max(e['length'] for e in union_edges)

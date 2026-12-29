@@ -13,6 +13,8 @@ def render(item,graph,placement=None):
     with patch.object(Graph,'smallDist',.04):
         model=load(graph)
     seed=item['render_seed']
+    if seed is None:
+        raise ValueError(f"{item['item_id']}: render_seed is required for reproducible PNGs")
     np.random.seed(seed)
     random.seed(seed)
     alternate='render_provenance' in item and item['render_provenance'].get('method')=='Verified deterministic rerender from archived geometry'

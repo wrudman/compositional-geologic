@@ -97,7 +97,7 @@ def run(dataset_name='dataset.json'):
    if cid in {'C-027','C-030','C-032','C-028'}:
     vs=inp['vertex_ids'];good(len(vs)==p and len(set(vs))==p,'distinct input vertices')
     if cid=='C-027':
-     ref=pts[inp.get('reference_vertex_id',extreme(inp['reference_region'],0))];ds=[dist(ref,pts[v]) for v in vs];sd=sorted(ds);good(min(ds)>=.08*math.sqrt(2)-EPS and all(b/a>=MIN_REFERENCE_DISTANCE_RATIO-EPS for a,b in zip(sd,sd[1:])),'distance spacing');good(x['answer']==', '.join(f'v{i+1}' for i in sorted(range(len(vs)),key=lambda i:ds[i])),'distance ranking')
+     ref=pts[inp.get('reference_vertex_id',extreme(inp['reference_region'],0))];ds=[dist(ref,pts[v]) for v in vs];sd=sorted(ds);good(min(ds)>=.08*math.sqrt(2)-EPS and all(b/a>=MIN_REFERENCE_DISTANCE_RATIO-EPS for a,b in zip(sd,sd[1:])),'distance spacing');candidate_labels=re.findall(r'\bLet (v\d+) be\b',x['question'],flags=re.I)[1:];good(len(candidate_labels)==len(vs) and x['answer']==', '.join(candidate_labels[i] for i in sorted(range(len(vs)),key=lambda i:ds[i])),'distance ranking')
     elif cid=='C-030':
      xs=sorted(pts[v][0] for v in vs);good(all(b-a>=.05-EPS for a,b in zip(xs,xs[1:])),'horizontal gaps');good(x['answer']==', '.join(f'v{i+1}' for i in sorted(range(len(vs)),key=lambda i:pts[vs[i]][0])),'position order')
     elif cid=='C-032':
@@ -173,7 +173,7 @@ def run(dataset_name='dataset.json'):
     elif cid=='C-094':
      src=set.union(*(set(cv[f])|{v for v in regions[f] if sum(v in vv for vv in regions.values())+onframe(v)>=3} for f in fs));surv=uc|{v for v in ub if len({'U' if f in fs else f for f in regions if v in regions[f]}|({'Outside'} if onframe(v) else set()))>=3};good(len(src)==p and len(src-surv)==int(x['answer']),'distinct vertices with junction definition')
     elif cid=='C-045':
-     vals={'U':sum(area[f] for f in fs)}|{f:area[f] for f in inp['other_regions']};good(len(vals)==p and ', '.join(sorted(vals,key=vals.get))==x['answer'],'union area ranking')
+     union_label=re.search(r'\bLet (U\d*) be the union\b',x['question']).group(1);vals={union_label:sum(area[f] for f in fs)}|{f:area[f] for f in inp['other_regions']};good(len(vals)==p and ', '.join(sorted(vals,key=vals.get))==x['answer'],'union area ranking')
     elif cid=='C-108':
      a=max(dist(pts[u],pts[v]) for u,v in edgelist(list(v for v in ub if v in uc)));g=inp['comparison_region'];b=max(dist(pts[u],pts[v]) for u,v in edgelist(cv[g]));good(len(uc)==p and len(cv[g])==4 and x['answer']==('Yes' if a>b else 'No'),'longest union versus region edge')
    if cid=='C-043':

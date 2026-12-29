@@ -1,0 +1,213 @@
+{
+  "bounds": [
+    1,
+    1
+  ],
+  "vertices": [
+    {
+      "id": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 1,
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": 3,
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": 4,
+      "x": 0.2,
+      "y": 0
+    },
+    {
+      "id": 5,
+      "x": 0.2,
+      "y": 0.508515026708718
+    },
+    {
+      "id": 6,
+      "x": 0.4,
+      "y": 0.508515026708718
+    },
+    {
+      "id": 7,
+      "x": 0.4,
+      "y": 1
+    },
+    {
+      "id": 8,
+      "x": 0.8,
+      "y": 0
+    },
+    {
+      "id": 9,
+      "x": 0.7,
+      "y": 0.508515026708718
+    },
+    {
+      "id": 10,
+      "x": 0.9,
+      "y": 1
+    },
+    {
+      "id": 11,
+      "x": 0.36564923038068853,
+      "y": 0.0
+    }
+  ],
+  "regions": [
+    {
+      "label": "A",
+      "vertex_ids": [
+        3,
+        0,
+        4,
+        5,
+        6,
+        7
+      ],
+      "corner_vertex_ids": [
+        3,
+        0,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "label": "C",
+      "vertex_ids": [
+        1,
+        2,
+        10,
+        9,
+        8
+      ],
+      "corner_vertex_ids": [
+        1,
+        2,
+        10,
+        9,
+        8
+      ]
+    },
+    {
+      "label": "E",
+      "vertex_ids": [
+        5,
+        4,
+        11
+      ],
+      "corner_vertex_ids": [
+        5,
+        4,
+        11
+      ]
+    },
+    {
+      "label": "B",
+      "vertex_ids": [
+        6,
+        5,
+        11,
+        8
+      ],
+      "corner_vertex_ids": [
+        6,
+        5,
+        11,
+        8
+      ]
+    },
+    {
+      "label": "D",
+      "vertex_ids": [
+        8,
+        9,
+        10,
+        7,
+        6
+      ],
+      "corner_vertex_ids": [
+        8,
+        9,
+        10,
+        7,
+        6
+      ]
+    }
+  ],
+  "generation_trace": [
+    {
+      "split_type": "EEPath",
+      "internal_bend_count": 2,
+      "is_path_split": true,
+      "sampling_policy": "directed C092 isolated collinear vertex",
+      "endpoints": [
+        [
+          0.2,
+          0
+        ],
+        [
+          0.4,
+          1
+        ]
+      ],
+      "path": [
+        [
+          0.2,
+          0.508515026708718
+        ],
+        [
+          0.4,
+          0.508515026708718
+        ]
+      ]
+    },
+    {
+      "split_type": "EEPath",
+      "internal_bend_count": 1,
+      "is_path_split": true,
+      "sampling_policy": "directed C092 isolated collinear vertex",
+      "endpoints": [
+        [
+          0.8,
+          0
+        ],
+        [
+          0.9,
+          1
+        ]
+      ],
+      "path": [
+        [
+          0.7,
+          0.508515026708718
+        ]
+      ]
+    },
+    {
+      "split_type": "VE",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "directed C092 native splits"
+    },
+    {
+      "split_type": "VV",
+      "is_path_split": false,
+      "internal_bend_count": 0,
+      "sampling_policy": "directed C092 native splits"
+    }
+  ]
+}

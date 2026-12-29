@@ -1,5 +1,8 @@
 from edge_label_layout import edge_label_position
+from angle_label_layout import draw_angle_labels
+from point_label_layout import point_label_positions
 import survey_union_helpers as union_helpers
+import c034_answer_scoring
 from tutorial_content import TUTORIAL_BLUE_BOX_GUIDE
 from tutorial_content import TUTORIAL_SELECTION_TITLE, TUTORIAL_FRAME_TEXT, TUTORIAL_DIRECTION_TEXT, TUTORIAL_DIRECTION_QUESTION, render_tutorial_progress
 import os
@@ -32,7 +35,7 @@ import tools_human as T
 # Streamlit reruns this file but normally retains imported tool modules.
 # Refresh changed tool code while preserving the currently active diagram.
 import importlib
-for _tool_module in (map_helpers, T):
+for _tool_module in (DrawGraph, map_helpers, T, union_helpers):
     _tool_stamp = os.stat(_tool_module.__file__).st_mtime_ns
     if getattr(_tool_module, "_survey_source_stamp", None) != _tool_stamp:
         _active_map = getattr(map_helpers, "_MAP", None)
@@ -52,6 +55,7 @@ except ImportError:
     Jsonb = None
 
 st.set_page_config(layout="wide")
+st.set_option("client.toolbarMode", "viewer")
 st.markdown(SIDE_PANEL_CSS, unsafe_allow_html=True)
 st.markdown(
     """
@@ -109,6 +113,10 @@ CODE_VERSION = (
     or os.environ.get("GIT_COMMIT")
     or "local"
 )
+NEW_TOOLS_PREVIEW = os.environ.get("GEOMETRY_NEW_TOOLS_PREVIEW") == "1"
+if NEW_TOOLS_PREVIEW:
+    import survey_new_tools_preview as tool_preview
+
 SURVEY_QUESTION_COUNT = 12
 RESULTS_DIR = os.path.join(os.getcwd(), "survey_results")
 DATABASE_URL = os.environ.get("DATABASE_URL")
@@ -167,6 +175,8 @@ DEFINITIONS_TEXT = """
 **Vertex of a region:** a point on its boundary where the boundary changes direction.
 
 **Edge:** a line segment that forms part of a region boundary.
+
+**Incident edge:** an edge with the selected vertex as an endpoint.
 
 **Region:** one enclosed area of the diagram.
 
@@ -234,7 +244,7 @@ Good. Next, practice **Neighbors**.
 
 We now want to find all regions that share an edge with **Region A**.
 
-Choose **Neighbors**, select **Region A**, keep **Neighbor type** as **Share an edge**, then click **RUN**.
+Choose **Neighbors**, select **Region A**, keep **Contact type** as **Shared edges only**, then click **RUN**.
 """
 
 PRACTICE_ORDERED_NEIGHBORS_GUIDE_TEXT = """
@@ -262,7 +272,7 @@ Choose **segment** under Line style, then click **RUN**.
 PRACTICE_INTERSECT_GUIDE_TEXT = """
 Good. The segment you drew is saved as a line.
 
-Choose **Intersect**, select **Which regions does it pass through?**, then click **RUN** to see which regions the line crosses.
+Choose **Intersect**, select **Which regions does it pass through, in order?**, then click **RUN** to see which regions the line crosses.
 """
 
 PRACTICE_MEASURE_AREA_GUIDE_TEXT = """
@@ -272,7 +282,7 @@ Good. Now practice **Measure** with a basic property.
 """
 
 PRACTICE_MEASURE_ORIENTATION_GUIDE_TEXT = """
-Good. Measure can also identify the direction of a cycle.
+Cycle identifies the direction of a cycle.
 
 Three vertices are already selected for you in this order:
 
@@ -282,7 +292,7 @@ Three vertices are already selected for you in this order:
 
 Their selection order defines the cycle.
 
-Choose **cycle orientation** under Measure settings, then click **RUN**. The output will be clockwise or counterclockwise.
+Choose **Cycle orientation** under Cycle settings, then click **RUN**. The output will be clockwise or counterclockwise.
 """
 
 PRACTICE_SORT_ANGLES_GUIDE_TEXT = """
@@ -297,13 +307,22 @@ Choose **Angle** under Selection and select these three interior angles:
 Choose **By angle size**, then click **RUN**. The output lists them from smallest to largest.
 """
 
+_LABEL_SUBSCRIPTS = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+
+
+def display_labels(text):
+    """Typeset geometry labels at display time; preserve stored labels and widget values."""
+    return re.sub(r"\b([veacsLU])_?([0-9]+)\b",
+                  lambda m: m[1] + m[2].translate(_LABEL_SUBSCRIPTS), text)
+
+
 def render_practice_tool_instructions(text, instruction_start):
     """Keep the explanation plain and highlight only the action instructions."""
     explanation, separator, instruction = text.partition(instruction_start)
     if explanation.strip():
-        st.markdown(explanation.strip())
+        st.markdown(display_labels(explanation.strip()))
     if separator:
-        st.info((separator + instruction).strip())
+        st.info(display_labels((separator + instruction).strip()))
 
 
 PRACTICE_TOOL_FINAL_TEXT = """
@@ -813,6 +832,10 @@ def _answer_matches_choices(answer, choices):
 def get_two_choice_options(question):
     question_lower = question.get("question_text", "").lower()
     answer_text = str(question.get("answer", ""))
+    if question.get("condition_id") == "C-106":
+        return None
+    if NEW_TOOLS_PREVIEW and question.get("condition_id"):
+        return tool_preview.answer_options(question)
     explicit_choices = question.get("choices") or []
     if explicit_choices and _answer_matches_choices(answer_text, explicit_choices):
         return explicit_choices
@@ -851,8 +874,12 @@ def ordered_items_answer_hint(question):
 
 
 def answer_hint_for(question):
+    if question.get("condition_id", question.get("question_id")) == "C-034":
+        return "In each box, enter v1, v2 and v3 from closest to farthest, separated by commas or spaces (e.g., v3, v1, v2)."
     if normalized_answer_type(question) == "two_choice":
         return ""
+    if NEW_TOOLS_PREVIEW and question.get("condition_id"):
+        return tool_preview.input_hint(question)
     qid = str(question.get("question_id", ""))
     hint_type = QUESTION_HINT_TYPES.get(qid)
     if hint_type:
@@ -882,7 +909,7 @@ _SUBSCRIPT_DIGIT_TRANSLATION = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "
 
 
 def _normalize_answer_notation(value):
-    text = str(value or "").translate(_SUBSCRIPT_DIGIT_TRANSLATION)
+    text = str("" if value is None else value).translate(_SUBSCRIPT_DIGIT_TRANSLATION)
     return re.sub(
         r"\b([va])_?(?=\d)",
         lambda match: match.group(1).lower(),
@@ -1019,15 +1046,45 @@ def format_response_for_feedback(answer):
     """Use canonical entity capitalization without changing the saved answer."""
     return _canonicalize_outside_display(answer)
 
+def english_count_word(value):
+    units = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+    tens = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+    if 0 <= value < 20:
+        return units[value]
+    if 20 <= value < 100:
+        return tens[value // 10 - 2] + (" " + units[value % 10] if value % 10 else "")
+    return None
+
+
 def answer_is_correct(question, answer):
     correct = _normalize_answer_notation(question.get("answer", "")).strip()
     if not correct:
         return None
+    if answer is None:
+        return False
+    answer = str(answer).strip().removesuffix(".").rstrip()
+    if correct.casefold() in {"0", "none"} and answer.casefold() in {"0", "none"}:
+        return True
+    if question.get("condition_id", question.get("question_id")) == "C-034":
+        return c034_answer_scoring.is_correct(answer, correct)
+    if question.get("condition_id", question.get("question_id")) == "C-043":
+        from c043_answer_scoring import is_correct as score_partition_answer
+        return score_partition_answer(answer, correct)
+    from survey_label_scoring import UNORDERED_LABEL_TYPES, matches_unordered_labels
+    kind = question.get("condition_id") or question.get("question_id")
+    if kind in UNORDERED_LABEL_TYPES and correct.casefold() not in {"yes", "no"}:
+        return matches_unordered_labels(answer, correct)
     submitted = _normalize_answer_notation(answer).strip()
     if normalized_answer_type(question) == "two_choice":
         return submitted.lower() == correct.lower()
+    if NEW_TOOLS_PREVIEW and question.get("condition_id") in tool_preview.LIST_TYPES:
+        return tool_preview.match_labels(question["condition_id"], submitted, correct)
     hint_type = _answer_hint_type(question)
     if hint_type == "number":
+        if re.fullmatch(r"[0-9]{1,2}", correct):
+            words = " ".join(submitted.lower().replace("-", " ").split())
+            if words == english_count_word(int(correct)):
+                return True
         try:
             return float(submitted) == float(correct)
         except ValueError:
@@ -1067,7 +1124,7 @@ def answer_is_correct(question, answer):
     return "".join(submitted.lower().split()) == "".join(correct.lower().split())
 
 PARTICIPANT_ID = get_participant_id()
-SAVED_SURVEY = load_saved_survey(PARTICIPANT_ID)
+SAVED_SURVEY = {} if NEW_TOOLS_PREVIEW else load_saved_survey(PARTICIPANT_ID)
 if "survey_form" not in st.session_state:
     saved_form = SAVED_SURVEY.get("survey_form")
     st.session_state.survey_form = (
@@ -1075,12 +1132,35 @@ if "survey_form" not in st.session_state:
         if saved_form in SURVEY_FORM_QUESTION_IDS
         else assigned_survey_form(PARTICIPANT_ID)
     )
+HIGH_LOCAL_PREVIEW = NEW_TOOLS_PREVIEW and os.environ.get("GEOMETRY_HIGH_LOCAL_PREVIEW") == "1"
+preview_version = "high-local-v7" if HIGH_LOCAL_PREVIEW else "20-cases-v6"
+REMAINING_REVIEW = NEW_TOOLS_PREVIEW and st.query_params.get("review_set") == "remaining"
+ALL_TYPES_REVIEW = NEW_TOOLS_PREVIEW and st.query_params.get("review_set") == "all"
+if ALL_TYPES_REVIEW:
+    preview_version = f"all-types-v7-{(tool_preview.RELEASE / 'dataset.json').stat().st_mtime_ns}"
+elif REMAINING_REVIEW:
+    preview_version = "remaining-types-high-v2"
+if NEW_TOOLS_PREVIEW and st.session_state.get("tool_preview_version") != preview_version:
+    import importlib
+    importlib.reload(tool_preview)
+    previous_index = st.session_state.get("survey_question_index", 0)
+    active_case = st.session_state.get("tool_test_case") if ALL_TYPES_REVIEW and str(st.session_state.get("tool_preview_version", "")).startswith("all-types-") else None
+    st.session_state.clear()
+    st.session_state.survey_question_index = previous_index
+    if active_case is not None:
+        st.session_state.tool_test_case = active_case
+    st.session_state.tool_preview_version = preview_version
+    st.session_state.survey_form = assigned_survey_form(PARTICIPANT_ID)
 if "question_bank" not in st.session_state or "dataset_path" not in st.session_state:
     saved_questions = (
         SAVED_SURVEY.get("question_bank")
         or SAVED_SURVEY.get("questions")
     )
-    if isinstance(saved_questions, list) and saved_questions:
+    if NEW_TOOLS_PREVIEW:
+        st.session_state.question_bank = (tool_preview.remaining_question_bank(include_reviewed=ALL_TYPES_REVIEW, sample_seed=PARTICIPANT_ID) if REMAINING_REVIEW or ALL_TYPES_REVIEW
+                                          else tool_preview.question_bank(HIGH_LOCAL_PREVIEW))
+        st.session_state.dataset_path = str(tool_preview.RELEASE / "dataset.json")
+    elif isinstance(saved_questions, list) and saved_questions:
         st.session_state.question_bank = saved_questions
         st.session_state.dataset_path = find_dataset_path()
     else:
@@ -1088,7 +1168,8 @@ if "question_bank" not in st.session_state or "dataset_path" not in st.session_s
             st.session_state.question_bank,
             st.session_state.dataset_path,
         ) = load_question_bank(PARTICIPANT_ID, st.session_state.survey_form)
-st.session_state.question_bank = add_attention_check(st.session_state.question_bank)
+if not NEW_TOOLS_PREVIEW:
+    st.session_state.question_bank = add_attention_check(st.session_state.question_bank)
 QUESTION_BANK = st.session_state.question_bank
 DATASET_PATH = st.session_state.dataset_path
 
@@ -1236,18 +1317,37 @@ function inPoly(px,py,pts){
 }
 function angIn(px,py,a){
   var d=Math.hypot(px-a.cx,py-a.cy);
-  if(Math.abs(d-a.r)>9)return false;
+  if(d>a.r+9)return false;
   var ang=Math.atan2(py-a.cy,px-a.cx)*180/Math.PI;
   while(ang<a.start)ang+=360; while(ang>=a.start+360)ang-=360;
   return ang<=a.end;
 }
 function pick(px,py){
   var S=SHAPES, i; if(!S)return null;
+  if(SELECT_TYPE==='length'){
+    var region=S.regions.find(function(r){return inPoly(px,py,r.pts);});
+    var best=null, score=8;
+    for(var seg of (S.lengths||[])){
+      var distance=distSeg(px,py,seg.a,seg.b);
+      if(distance>=8)continue;
+      if(region && seg.owner===region.id)distance-=0.001;
+      if(distance<score){score=distance;best=seg;}
+    }
+    return best ? {t:'edge',d:best} : null;
+  }
   if(SELECT_TYPE==='vertex'){
     for(i=0;i<S.vertices.length;i++){var v=S.vertices[i];
       if(Math.hypot(px-v[0],py-v[1])<11)return {t:'vertex',d:v};}
   } else if(SELECT_TYPE==='angle'){
-    for(i=0;i<S.angles.length;i++){ if(angIn(px,py,S.angles[i]))return {t:'angle',d:S.angles[i]}; }
+    var owner=S.regions.find(r=>inPoly(px,py,r.pts));
+    var nearest=null, minDistance=Infinity;
+    for(var a of S.angles){
+      if(owner && owner.id!==a.owner)continue;
+      if(!angIn(px,py,a))continue;
+      var distance=Math.hypot(px-a.cx,py-a.cy);
+      if(distance<minDistance){nearest=a;minDistance=distance;}
+    }
+    if(nearest)return {t:'angle',d:nearest};
   } else if(SELECT_TYPE==='edge'){
     var be=null,bd=8;
     for(i=0;i<S.edges.length;i++){var e=S.edges[i],segs=e.segs||[e];
@@ -1290,7 +1390,10 @@ ov.addEventListener('mousemove',function(e){var r=ov.getBoundingClientRect();
   paint(pick(e.clientX-r.left, e.clientY-r.top));});
 ov.addEventListener('mouseleave',function(){ovx.clearRect(0,0,SIDE,SIDE);});
 ov.addEventListener('click',function(e){var r=ov.getBoundingClientRect();
+  var hit=pick(e.clientX-r.left,e.clientY-r.top);
   clickN++; Streamlit.value({
+    angle_key: SELECT_TYPE==="angle" && hit ? hit.d.key : null,
+    length_key: SELECT_TYPE==="length" && hit ? hit.d.key : null,
     x:Math.round(e.clientX-r.left),
     y:Math.round(e.clientY-r.top),
     n:clickN,
@@ -1486,7 +1589,8 @@ def build_circular_practice_map(num_regions=5, maxX=1.0, maxY=1.0):
     for i, path in enumerate(face_vertex_paths[: max(1, int(num_regions or 5))]):
         face_edges = [edge_between(path[j], path[(j + 1) % len(path)]) for j in range(len(path))]
         face = Graph.Face(face_edges, True)
-        face.letter = chr(ord("A") + i)
+        from region_label_policy import region_label
+        face.letter = region_label(i)
         face.color = (i % 6) + 1
         face.trueEdges = face.edges
         faces.append(face)
@@ -1517,7 +1621,9 @@ def reset_tool_state_for_question(question):
     maxX, maxY = 1.0, 1.0
     seed = question.get("seed", 42)
     num_regions = question.get("num_regions", 8)
-    if question.get("is_practice"):
+    if NEW_TOOLS_PREVIEW and question.get("graph_path"):
+        res_map = tool_preview.released_map(question)
+    elif question.get("is_practice"):
         res_map = build_circular_practice_map(num_regions, maxX, maxY)
     else:
         res_map = BuildRandomMap.BuildRandomMap(
@@ -1550,6 +1656,7 @@ def reset_tool_state_for_question(question):
     st.session_state.annotations = []
     st.session_state.lines = []
     st.session_state.angles = []
+    st.session_state.length_picks = {}
     st.session_state.named_edges = []
     st.session_state.unions = []
     st.session_state.union_consumed = []
@@ -1684,6 +1791,24 @@ if "max_confirmed_question_index" not in st.session_state:
             if isinstance(response, dict) and str(response.get("answer", "")).strip()
         ]
         st.session_state.max_confirmed_question_index = max(answered_indices, default=-1)
+if NEW_TOOLS_PREVIEW:
+    st.session_state.tutorial_completed = True
+    st.session_state.landing_choice_made = True
+    if "pending_preview_case" in st.session_state:
+        st.session_state.tool_test_case = st.session_state.pop("pending_preview_case")
+    preview_id = st.query_params.get("review_item")
+    if preview_id and "tool_test_case" not in st.session_state:
+        st.session_state.tool_test_case = next((i for i, q in enumerate(QUESTION_BANK) if q["question_id"] == preview_id), 0)
+    index = st.sidebar.selectbox("Test a tool on a released question", range(len(QUESTION_BANK)), key="tool_test_case",
+        format_func=lambda i: f'Q{i+1} · {QUESTION_BANK[i]["condition_id"]} · {QUESTION_BANK[i]["tool_name"]}')
+    if st.session_state.get("preview_case") != index:
+        st.session_state.preview_case = index
+        st.session_state.answer_feedback = None
+        st.session_state.survey_responses = {}
+    st.session_state.max_confirmed_question_index = index - 1
+    with st.sidebar.expander("Try this tool", expanded=True):
+        st.write(display_labels(QUESTION_BANK[index]["guide"]))
+    st.sidebar.caption("Internal tool test · Choose another question from the list at any time.")
 if _locked_next_question_index() >= len(QUESTION_BANK):
     st.session_state.survey_completed = True
 
@@ -1717,6 +1842,11 @@ if IS_PRACTICE and PRACTICE_STEP not in ("select", "tools"):
 if "survey_question_index" not in st.session_state:
     st.session_state.survey_question_index = 0
 QUESTION = PRACTICE_QUESTION if IS_PRACTICE else current_question()
+if QUESTION.get("condition_id") == "C-043" and "These lines divide" in QUESTION["question_text"]:
+    from c043_partition_identifiers import multiline_prompt, multiline_hint
+    line_count = len(set(re.findall(r"\bL[0-9₀-₉]+", QUESTION["question_text"])))
+    QUESTION = dict(QUESTION, question_text=multiline_prompt(QUESTION["question_text"]),
+                    answer_placeholder=multiline_hint(line_count))
 if st.session_state.answer_feedback is None:
     current_index = st.session_state.survey_question_index
     current_qid = question_id_for(QUESTION, current_index)
@@ -1774,8 +1904,6 @@ def next_name(prefix):
     st.session_state.counters.setdefault(prefix, 1)
     n = st.session_state.counters[prefix]
     st.session_state.counters[prefix] += 1
-    if prefix == "U":
-        return prefix
     return f"{prefix}{n}"
 
 def point_name(v, create=True):
@@ -1993,7 +2121,7 @@ def continue_after_practice_feedback(stage):
         "ordered_neighbors": ("draw line", "Vertex"),
         "draw": ("intersect", "Vertex"),
         "intersect": ("measure", "Region"),
-        "area": ("measure", "Vertex"),
+        "area": ("cycle", "Vertex"),
         "orientation": ("sort", "Angle"),
         "sort": ("merge", "Region"),
     }
@@ -2053,7 +2181,7 @@ def continue_after_practice_feedback(stage):
             "ordered_neighbors": "rad_style",
             "draw": "rad_intersect",
             "intersect": "rad_measure",
-            "area": "rad_measure",
+            "area": "rad_cycle",
             "orientation": "rad_sort",
         }
         mode_key = practice_mode_resets.get(stage)
@@ -2575,6 +2703,12 @@ def edgesel_endpoints(es):
                 bd, best = d, (pts[i], pts[j])
     return best
 
+def distance_to_edge_midpoint(vertex, edge):
+    start, end = edgesel_endpoints(edge)
+    midpoint = Graph.Vector((start.p.x + end.p.x) / 2, (start.p.y + end.p.y) / 2)
+    return Graph.vecDist(vertex.p, midpoint)
+
+
 # ============================================================
 # 4. XIAOHUI-STYLE DRAWING PRIMITIVES
 # ============================================================
@@ -2639,7 +2773,7 @@ def highlight_edge_x(odraw, e, label=None):
                    for face in st.session_state.res_map.faces if face.bounded]
         for side in (1, -1):
             for t in (.5, .35, .65, .2, .8):
-                for offset in (30, 42, 54):
+                for offset in (14, 20, 28):
                     x = p1[0] + t * dx + side * display_pixels(offset) * nx
                     y = p1[1] + t * dy + side * display_pixels(offset) * ny
                     hits = sum(abs(x-cx) < display_pixels(32) and abs(y-cy) < display_pixels(32)
@@ -2648,8 +2782,14 @@ def highlight_edge_x(odraw, e, label=None):
                     score = hits*10000 + overflow*1000 + (100 if side<0 else 0) + abs(t-.5)*100 + offset
                     candidates.append((score, (x,y)))
         label_xy = min(candidates, key=lambda item:item[0])[1]
-        font = DrawGraph.GetSystemFont(display_pixels(15))
+        font = DrawGraph.GetAnnotationFont(display_pixels(15))
+        label = display_labels(label)
         label_xy = edge_label_position(odraw, p1, p2, label, font, label_xy, display_pixels(2))
+        # Connect the label to its nearest point on this finite edge.
+        t = max(0, min(1, ((label_xy[0]-p1[0])*dx + (label_xy[1]-p1[1])*dy) / length**2))
+        foot = (p1[0]+t*dx, p1[1]+t*dy)
+        odraw.line([foot, label_xy], fill="white", width=display_pixels(3))
+        odraw.line([foot, label_xy], fill=(0, 65, 85, 255), width=display_pixels(1))
         odraw.text(label_xy, label, fill=(0, 65, 85, 255), font=font,
                    anchor="mm", stroke_width=display_pixels(2), stroke_fill=(255, 255, 255, 255))
 
@@ -2686,17 +2826,29 @@ def draw_interior_arc_x(odraw, vertex, face, label=None,
     odraw.arc(halo_bbox, start=start, end=end, fill="white", width=width + 2*halo)
     odraw.arc(bbox, start=start, end=end, fill=color, width=width)
     if label:
-        mid = math.radians(start + sweep / 2)
-        lx = cx + (radius + display_pixels(17)) * math.cos(mid)
-        ly = cy + (radius + display_pixels(17)) * math.sin(mid)
-        font = DrawGraph.GetSystemFont(display_pixels(15))
-        odraw.text((lx, ly), label, fill=color, font=font, anchor="mm",
-                   stroke_width=display_pixels(2), stroke_fill=(255, 255, 255, 255))
+        odraw.angle_labels[display_labels(label)] = (cx, cy, radius, start, sweep, color)
+
 
 
 def draw_union_label(draw, xy, name, font_big):
-    lx, ly = xy
-    draw.text((lx, ly), name, fill=(0, 0, 0, 255), font=font_big, anchor="mm")
+    x, y = xy
+    match = re.fullmatch(r"U([0-9]+)", name)
+    if match:
+        digits = match[1]
+        small = DrawGraph.GetSystemFont(round(font_big.size * 0.60))
+        width = draw.textlength("U", font=font_big)
+        left = x - (width + draw.textlength(digits, font=small)) / 2
+        parts = [((left, y), "U", font_big, "lm"),
+                 ((left + width, y + font_big.size * 0.25), digits, small, "lm")]
+    else:
+        parts = [(xy, name, font_big, "mm")]
+    boxes = []
+    for pos, text, font, anchor in parts:
+        draw.text(pos, text, font=font, anchor=anchor, fill="black")
+        boxes.append(draw.textbbox(pos, text, font=font, anchor=anchor))
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes),
+            max(b[2] for b in boxes), max(b[3] for b in boxes))
+
 
 def draw_union_solid(draw, union, font_big):
     # Paint all source regions directly. This is more robust than relying
@@ -2781,7 +2933,7 @@ def render():
         DrawGraph.DrawAllFaces(res_map, draw, None,
                                label_cache=st.session_state.face_label_cache)
 
-    font = DrawGraph.GetSystemFont(display_pixels(15))
+    font = DrawGraph.GetAnnotationFont(display_pixels(15))
     font_big = DrawGraph.GetSystemFont(80)
 
     for union in st.session_state.unions:
@@ -2789,6 +2941,7 @@ def render():
 
     overlay = Image.new("RGBA", img_size, (255, 255, 255, 0))
     odraw = ImageDraw.Draw(overlay)
+    odraw.angle_labels = {}
     union_face_ids = {id(union["face"]) for union in st.session_state.unions}
     direction_demo = (
         IS_PRACTICE
@@ -2820,18 +2973,15 @@ def render():
 
     # Union labels are drawn once, after any region highlight. Drawing them in
     # both the base union and the highlight layer produces a displaced ghost U.
+    union_label_boxes = []
     for union in st.session_state.unions:
-        draw_union_label(odraw, union["label_xy"], union["name"], font_big)
+        union_label_boxes.append(draw_union_label(odraw, union["label_xy"], union["name"], font_big))
 
     # ---- PASS 2: markers (points, lines, angles, edges) on top of fills.
     for ann in visible_annotations:
         kind = ann["kind"]
         if kind == "point":
             highlight_vertex_x(odraw, ann["p"])
-            if ann.get("label"):
-                px, py = DrawGraph.V2P(ann["p"])
-                odraw.text((px + display_pixels(11), py - display_pixels(18)), ann["label"], fill=BLUE, font=font,
-                           stroke_width=display_pixels(2), stroke_fill=(255, 255, 255, 255))
         elif kind == "line":
             a, b = line_endpoints_math(ann["line"])
             pa, pb = DrawGraph.V2P(a), DrawGraph.V2P(b)
@@ -2872,10 +3022,10 @@ def render():
                     my = (pa[1] + pb[1]) // 2
                 from line_label_layout import line_label_position
                 mx, my = line_label_position(
-                    odraw, pa, pb, ann["label"], font,
+                    odraw, pa, pb, display_labels(ann["label"]), font,
                     stroke_width=display_pixels(2), preferred=(mx, my),
                 )
-                odraw.text((mx, my), ann["label"], fill=BLUE, font=font,
+                odraw.text((mx, my), display_labels(ann["label"]), fill=BLUE, font=font,
                            anchor="mm", stroke_width=display_pixels(2), stroke_fill=(255, 255, 255, 255))
         elif kind == "angle":
             draw_interior_arc_x(odraw, ann["vertex"], ann["face"],
@@ -2931,6 +3081,26 @@ def render():
             highlight_edge_x(odraw, o.segments[0], label=edge_name(o))
         elif is_vertex(o):
             highlight_vertex_x(odraw, o.p, ring=True)
+
+    markers = [(DrawGraph.V2P(ann["p"]), display_labels(ann["label"]) if ann.get("label") else None)
+               for ann in visible_annotations if ann["kind"] == "point"]
+    stroke = display_pixels(2)
+    occupied = [(x-display_pixels(12), y-display_pixels(12), x+display_pixels(12), y+display_pixels(12)) for (x, y), _ in markers]
+    for label, xy in point_label_positions(odraw, markers, img_size, font, stroke,
+                                           max(12 + stroke, display_pixels(12))):
+        odraw.text(xy, label, fill=BLUE, font=font, anchor="mm",
+                   stroke_width=stroke, stroke_fill="white")
+
+        occupied.append(odraw.textbbox(xy, label, font=font, anchor="mm", stroke_width=stroke))
+    if odraw.angle_labels:
+        for face in res_map.faces:
+            if face.bounded:
+                lp, clearance = _face_label_lp_d(face)
+                region_font = DrawGraph.GetSystemFont(80 if clearance > .06 else 45)
+                occupied.append(odraw.textbbox(DrawGraph.V2P(lp), face.letter, font=region_font, anchor="mm"))
+        occupied.extend(union_label_boxes)
+        occupied.extend(box for _, box in getattr(odraw, "_edge_label_boxes", {}).values())
+        draw_angle_labels(odraw, odraw.angle_labels, occupied, img_size, font, stroke)
 
     if frame_review:
         seen_frame_segments = set()
@@ -3073,24 +3243,19 @@ def build_hover_shapes():
     for fu in union_faces:
         regions.append({"id": id(fu), "pts": [D(v.p) for v in fu.vertices]})
 
-    # A visual edge can contain several half-edge segments when another region
-    # meets it at an intermediate vertex.  Group those segments by trueEdge so
-    # hover previews the same complete edge that a click will select.
-    seen, edge_groups = set(), {}
-    for e in res_map.edges:
-        if _edge_interior_to_union(e, cmap):     # edge now inside a merged region
+    # Preview the same owner-specific sides that a click can select.
+    seen_edges = set()
+    edges = []
+    for segment in res_map.edges:
+        if not segment.leftFace or not segment.leftFace.bounded:
             continue
-        a, b = D(e.tail.p), D(e.head.p)
-        keyk = tuple(sorted([(round(a[0], 1), round(a[1], 1)),
-                             (round(b[0], 1), round(b[1], 1))]))
-        if keyk in seen:
-            continue
-        seen.add(keyk)
-        root = getattr(e, "trueEdge", e)
-        reverse_root = getattr(e.reverse, "trueEdge", e.reverse)
-        group_key = tuple(sorted((id(root), id(reverse_root))))
-        edge_groups.setdefault(group_key, []).append({"a": a, "b": b})
-    edges = [{"segs": segs} for segs in edge_groups.values()]
+        for option in edge_options(segment):
+            key = option._segment_keys()
+            if key in seen_edges:
+                continue
+            seen_edges.add(key)
+            edges.append({"segs": [{"a": D(part.tail.p), "b": D(part.head.p)}
+                                   for part in option.segments]})
 
     vertices = [D(v.p) for v in res_map.vertices
                 if not _vertex_interior_to_union(v, cmap)]
@@ -3123,7 +3288,7 @@ def build_hover_shapes():
             end += 360
         if abs((end - start) - 180.0) < 0.1:
             continue
-        angles.append({"cx": cx, "cy": cy, "r": 22.0 + 8 * angle_selection_slot(vertex, face), "start": start, "end": end,
+        angles.append({"owner": id(face), "key": [face.letter, vertex.num], "cx": cx, "cy": cy, "r": 22.0 + 8 * angle_selection_slot(vertex, face), "start": start, "end": end,
                        "arms": [[pxp, pyp], [pxn, pyn]]})
 
     return {"regions": regions, "edges": edges, "vertices": vertices,
@@ -3142,7 +3307,7 @@ def selectable_angle_targets():
     cmap = _consumed_to_union_map()
     targets = []
     for face in live_selectable_regions():
-        for vertex in getattr(face, "vertices", []):
+        for vertex in dict.fromkeys(face.trueVertices):
             if _vertex_interior_to_union(vertex, cmap):
                 continue
             targets.append((vertex, face))
@@ -3251,7 +3416,6 @@ def hit_test_by_mode(px, py, mode):
     return (None, None)
 
 def edge_options(e):
-    root = getattr(e, "trueEdge", e)
 
     # If either side of this edge has been merged into a union, present it as an
     # edge of that union instead of the (now hidden) constituent region.
@@ -3277,21 +3441,29 @@ def edge_options(e):
         if id(face) in seen:
             continue
         seen.add(id(face))
-        segs = [x for x in face.edges
-                if getattr(x, "trueEdge", x) == root
-                or getattr(x.reverse, "trueEdge", x.reverse) == root]
-        if segs:
-            opts.append(EdgeSel(segs, face, f"edge of {face.letter}"))
-    if len(opts) == 2 and len(opts[0].segments) == len(opts[1].segments):
+        ring = face.edges
+        part = e if e in ring else e.reverse
+        index = ring.index(part)
+        corners = set(face.trueVertices)
+        segs = [part]
+        if corners:
+            while ring[index].tail not in corners:
+                index = (index - 1) % len(ring)
+            segs = [ring[index]]
+            while segs[-1].head not in corners:
+                index = (index + 1) % len(ring)
+                segs.append(ring[index])
+        opts.append(EdgeSel(segs, face, f"edge of {face.letter}"))
+    if len(opts) == 2 and opts[0]._segment_keys() == opts[1]._segment_keys():
         na, nb = opts[0].owner.letter, opts[1].owner.letter
         return [EdgeSel(opts[0].segments, None, f"edge between {na} and {nb}")]
     return opts
 
 
 # ============================================================
-# 7. TOOL DEFINITIONS  (seven verbs)
+# 7. TOOL DEFINITIONS
 # ============================================================
-TOOLS = ["find", "neighbors", "draw line", "intersect", "merge", "measure", "sort"]
+TOOLS = ["find", "neighbors", "draw line", "intersect", "cycle", "merge", "measure", "sort"]
 
 TOOL_LABELS = {
     "find":      "Find",
@@ -3303,67 +3475,20 @@ TOOL_LABELS = {
     "merge":     "Merge",
     "measure":   "Measure",
     "sort":      "Sort",
+    "cycle":     "Cycle",
 }
 
-INSTRUCTIONS = {
-    "find": (
-        "- **Select ONE Region** → find all its vertices or choose leftmost / rightmost / topmost / bottommost / sharpest / widest.\n"
-        "- **Select TWO OR MORE Regions** → find their meeting vertex or vertices. Choose Find Vertex and optionally filter by frame location.\n"
-        "- **Select the FRAME** → find one corner or all corners.\n"
-        "- **Select TWO OR MORE Regions** → find the unique edge they identify. Choose Find Edge.\n"
-        "- **Select ONE OR MORE Regions** → find their centers, labeled c1, c2, … . Choose Find Center."
-    ),
-    "vertex": (
-        "- **Select ONE Region** → find all its vertices or choose leftmost / rightmost / topmost / bottommost / sharpest / widest.\n"
-        "- **Select TWO OR MORE Regions** → find their meeting vertex or vertices.\n"
-        "- **Select the FRAME** → find one corner or all corners."
-    ),
-    "edge": (
-        "- **Select TWO OR MORE Regions** → find the unique edge identified by those Regions."
-    ),
-    "neighbors": (
-        "- **Select ONE Vertex** → find all regions that meet at that vertex.\n"
-        "- **Select ONE Edge** → find the diagram regions bordering that edge. \n"
-        "- **Select ONE Region** → find regions that share an edge or touch only at a vertex.\n"
-        "- **Select ONE Region + ONE of its Vertices** → list neighboring regions in boundary order, starting at that vertex and going clockwise or counterclockwise."
-    ),
-    "draw line": (
-        "- **Select TWO Vertices** → draw a line segment between them. \n"
-        "- **Select ONE Vertex** → draw a ray starting at that vertex that extends up / down / left / right.\n"
-        "- **Select ONE Edge** → extend the edge in both directions as a straight line, or choose one direction to extend it to the frame.\n"
-    ),
-    "intersect": (
-        "- **Select ONE drawn Line in settings** → find the regions whose interiors it passes through.\n"
-        "- **Select ONE drawn Line in settings** → find and count distinct vertices on it; automatically exclude the source edge endpoints.\n"
-        "- **Select ONE drawn Ray in settings** → count crossed edges. Edges at the start and frame edges do not count.\n"
-        "- **Select TWO drawn Lines in settings** → check whether they cross."
-    ),
-    "merge": (
-        "- **Select TWO OR MORE Regions** → merge them in one call. They must form one connected group through shared edges. \n"
-        "- **Select U and the Regions to add** → expand U. Only one union is allowed per diagram.\n"
-    ),
-    "measure": (
-        "- **Choose an extended edge in settings** → measure the original edge and its extension.\n"
-        "- **Select TWO OR MORE Vertices or TWO OR MORE Regions** → measure the distance from the first-selected object to each other object. For regions, use their closest points.\n"
-        "- **Select ONE Vertex and ONE Edge** → measure the shortest distance from the point to the finite edge.\n"
-        "- **Select ONE OR MORE Angles** → measure each angle in degrees.\n"
-        "- **Select ONE OR MORE Regions** → measure each region's area or edge count.\n"
-        "- **Select ONE Region and ONE full Line in settings** → measure the areas on each side of the line.\n"
-        "- **Select TWO Edges** → check whether they are parallel.\n"
-        "- **Select ONE Region or union** → check whether it is convex.\n"
-        "- **Select ONE diagram Vertex** → count its incident edges, including the frame; each edge leaving the point counts once.\n"
-        "- **Select the FRAME** → count the regions in the diagram.\n"
-        "- **Select THREE OR MORE Vertices** → determine whether the cycle is clockwise or counterclockwise in selection order.\n"
-    ),
-    "sort": (
-        "- **Select TWO OR MORE Edges** → order from shortest to longest.\n"
-        "- **Select TWO OR MORE Angles** → order from smallest to largest.\n"
-        "- **Select TWO OR MORE Regions** → order from smallest to largest by area.\n"
-        "- **Select TWO OR MORE Vertices** → order from left to right or bottom to top.\n"
-        "- **Select THREE OR MORE Vertices** → order the other vertices from nearest to farthest from the first-selected vertex.\n"
-        "\nEqual values are shown with “=”.\n"
-    ),
-}
+INSTRUCTIONS = {'find': 'Find vertices, shared edges, frame corners, or region centers.',
+ 'vertex': 'Find region vertices, shared vertices, or frame corners.',
+ 'edge': 'Find the edge shared by the selected regions.',
+ 'neighbors': 'Find neighboring regions by edge or vertex contact, or list neighbors in boundary order.',
+ 'draw line': 'Draw segments and rays, or extend edges to the frame.',
+ 'intersect': 'Find the regions or vertices a drawn path passes through, or count the edges it crosses.',
+ 'merge': 'Combine regions connected by shared edges into a union, or add regions to an existing union.',
+ 'measure': 'Measure lengths, distances, angles, and areas. Count edges, angles, or regions and check convexity.',
+ 'cycle': 'Find the orientation of a closed cycle or follow a region boundary between two vertices.',
+ 'sort': 'Order edges by length, angles by size, regions by area, center position, or edge count, or points by position or distance. Equal values '
+         'are shown with “=”.'}
 
 TOOL_GUIDE_TEXT = """
 **Selecting objects**
@@ -3376,50 +3501,54 @@ Choose a selection type, then click an object in the diagram to select it. You c
 - **Vertex—angle:** select one region to find its sharpest or widest vertex.
 - **Vertex—meeting point:** select two or more regions to find where they meet.
 - **Vertex—frame:** select the frame to find one or all frame corners.
-- **Edge:** select two or more regions that uniquely identify the edge.
+- **Edge:** select two or more regions that uniquely identify one whole edge of a region.
 - **Center:** select one or more regions to mark their centers as c1, c2, … . These points can be used for distance, drawing, sorting or cycle orientation.
 
 **Neighbors**
 
-- Select one vertex or edge to find the regions meeting there.
-- Select one region to find regions sharing an edge or touching only at a vertex.
-- Starting from a selected vertex of a region, list the neighboring regions in clockwise or counterclockwise order.
+- Choose **Find neighboring regions** and select a vertex or edge to find the regions meeting there. For a vertex, choose Order regions around the vertex, a starting region, and a direction to list them in that order.
+- Select one region and choose Shared edges only, Vertex only, or Both.
+- Choose **List neighbors in boundary order**, select a region and a starting vertex on its boundary, then choose the direction and contact type.
 
 **Draw Line**
 
 - Draw a segment between two vertices.
 - Draw a ray from one vertex in a chosen direction.
-- Extend an edge in both directions, or choose one direction along the edge to the frame. L1 names the whole extended result. Measure edge extension reports the original edge and added portion separately.
+- Extend one or more edges in both directions to the frame. Lines are numbered in selection order. Choose one direction to apply it to all selected edges. Use Measure → length to measure the original edge or its added portion.
 
 **Intersect**
 
 - Choose one drawn line in settings to find which regions' interiors it passes through.
-- Choose a drawn line and query the vertices it passes through. Each distinct point counts once; for an edge-derived line, automatically exclude the source edge endpoints.
-- Choose a drawn ray to count crossed edges. Edges at the start and frame edges do not count.
-- Choose two drawn lines in settings to check whether they cross.
+- Choose a drawn line and query the vertices it passes through. Each distinct point counts once; for an extended edge, count only vertices beyond the original edge.
+- Count interior edges crossed by a segment, ray, or extended line. Frame edges, endpoint touches, and overlaps are excluded.
 
 **Merge**
 
 - Combine two or more regions in one call. They must be connected through shared edges; touching only at a vertex does not count.
-- **To expand U:** select U and the regions to add. Only one union is allowed per diagram.
+- Create U₁, U₂, and so on by merging separate groups. To expand a union, select it together with the regions to add.
 
 **Measure**
 
-- **Distance:** select one vertex and one edge for their shortest distance. Select two or more vertices to measure from the first-selected vertex to each of the others. Select two or more regions to measure the shortest distance from the first-selected region to each of the others. To compare an edge with its extension, choose Measure → edge extension and select its label in settings.
+- **Length:** click an edge, a drawn segment, or the added part of an extension. Select one or more segments, then click Run to see each length.
+- **Distance:** select one vertex and one or more edges, or one edge and multiple vertices. Choose Closest point on the edge or Midpoint. To repeat a batch with the same candidates, select a new reference. Select two or more vertices to measure from the first-selected vertex to each of the others. Select two or more regions to measure the shortest distance from the first-selected region to each of the others. For regions, choose closest points or region centers. With one point and one or more regions, measure to each region center.
 - **Angle:** measure one or more selected angles in degrees in one call.
-- **Area:** measure the area of each selected region in one call. To measure a cut, enable areas on each side of a line and select one region and a full line. Choose Above/Below or Left/Right. The output gives both areas, without comparing them.
-- **Edge count:** count boundary edges for each selected region in one call.
-- **Parallel:** select two straight edges and check whether their supporting lines are parallel. Edges on the same line are not counted as parallel.
+- **Area:** measure the area of each selected region in one call. To measure a cut, choose Measure areas of cut pieces and select the full lines. One line gives Above/Below or Left/Right areas. Multiple lines give each piece’s area and the line labels forming its sides.
+- **Region edge count:** count boundary edges for each selected region in one call.
+- **Region angle count:** count the interior angles of each selected region.
 - **Convexity:** select one region or merged union to check whether it is convex (Yes/No).
 - **Incident edge count:** select one diagram vertex and count the edges leaving it, including frame edges. Each edge counts once; opposite directions along a straight boundary count separately. Center points are not diagram vertices.
 - **Region count:** count how many regions are in the entire diagram.
-- **Cycle orientation:** determine whether three or more selected vertices go clockwise or counterclockwise in the order clicked.
+
+**Cycle**
+
+- **Cycle orientation:** select at least three regions or at least three vertices in cycle order. For regions, the tool follows their centers.
+- **Trace boundary:** select a region, its start and end vertices, and a direction to list each step as Left or Right, or count the vertices or interior angles passed.
 
 **Sort**
 
 - **Select TWO OR MORE Edges:** shortest → longest.
 - **Select TWO OR MORE Angles:** smallest → largest.
-- **Select TWO OR MORE Regions:** smallest → largest by area.
+- **Select TWO OR MORE Regions:** order by area, center position, or edge count.
 - **Select TWO OR MORE Vertices:** left → right or bottom → top.
 - **Select THREE OR MORE Vertices:** nearest → farthest from the first-selected vertex.
 
@@ -3450,6 +3579,80 @@ def available_edge_extensions(lines, named_edges):
     return result
 
 
+def length_targets():
+    """Resolve canvas hits to the same endpoints used for the measurement."""
+    targets = {}
+
+    def add(key, a, b, description, edge=None, owner=None):
+        if Graph.vecDist(a, b) > 1e-9:
+            targets[key] = (a, b, description, edge, owner)
+
+    for name, line in available_edge_extensions(st.session_state.lines, st.session_state.named_edges):
+        a, b = line["source_edge_endpoints"]
+        source = line.get("source_edge_label") or name
+        if line.get("extension_part"):
+            parts = [(line["extension_direction"], *line["extension_part"])]
+        else:
+            start, end = _extend_to_frame(a, b)
+            from extension_directions import preferred_extension_axis
+            axis = preferred_extension_axis(a, b, line.get("question_extension_direction"))
+            low, high = ("left", "right") if axis == "x" else ("down", "up")
+            parts = [(low, a, start), (high, b, end)] if getattr(a, axis) < getattr(b, axis) else [(high, a, start), (low, b, end)]
+        for direction, start, end in parts:
+            add(f"{name}/{direction}", start, end, f"{direction.capitalize()} extension of {source}")
+    for name, line in st.session_state.lines:
+        if line["type"] == "segment" and not line.get("source_edge_endpoints"):
+            add(name, line["a"], line["b"], f"Length of {name}")
+    for segment in res_map.edges:
+        if segment.leftFace is None or not segment.leftFace.bounded:
+            continue
+        for edge in edge_options(segment):
+            a, b = edgesel_endpoints(edge)
+            key = "edge/" + "/".join(map(str, sorted((a.num, b.num))))
+            if key not in targets:
+                add(key, a.p, b.p, None, edge, edge.owner)
+    return targets
+
+
+def report_length(a, b, description):
+    value = Graph.vecDist(a, b)
+    call = f'measure({description!r}, what="length")'
+    add_program(call)
+    add_log(f"{description}: **{value:.4f}**")
+    record_tool_call("measure", "measure", call, {"type": "number", "value": value,
+                     "endpoints": [[a.x, a.y], [b.x, b.y]]}, f"{value:.4f}")
+    st.rerun()
+
+
+def report_labeled_measurements(heading, call, rows):
+    shown = "; ".join(f"{row['label']}: {row['value']:.4f}" for row in rows)
+    add_program(call)
+    add_log(f"{heading}: **{shown}**")
+    record_tool_call("measure", "measure", call, {"type": "measurements", "items": rows}, shown)
+
+
+def measure_edge_point_batch(vertices, edges, metric):
+    edge_reference = len(edges) == 1
+    reference = edges[0] if edge_reference else vertices[0]
+    candidates = vertices if edge_reference else edges
+    rows = []
+    for candidate in candidates:
+        vertex, edge = (candidate, reference) if edge_reference else (reference, candidate)
+        value = (distance_to_edge_midpoint(vertex, edge) if metric == "midpoint"
+                 else T.measure(vertex, edge, what="distance"))
+        rows.append({"label": code_name(candidate), "value": value, "object": _tool_output(candidate)})
+    name = code_name(reference)
+    if edge_reference:
+        heading = f"Distances to the midpoint of {name}" if metric == "midpoint" else f"Shortest distances to {name}"
+    else:
+        heading = f"Distances from {name} to edge midpoints" if metric == "midpoint" else f"Shortest distances from {name} to edges"
+    labels = ", ".join(row["label"] for row in rows)
+    call = f'measure([{labels}], reference={name}, what="{metric}_point_edge_distance")'
+    report_labeled_measurements(heading, call, rows)
+    remove_selection_item(st.session_state.selection.index(reference))
+    st.rerun()
+
+
 def validate(tool, modes):
     s = sel_sig()
     nR, nV, nE, nA, nF = (len(s["regions"]), len(s["vertices"]),
@@ -3475,10 +3678,8 @@ def validate(tool, modes):
         if nR >= 2:
             return (True, "")
         if IS_PRACTICE:
-            return (False, "Select ONE OR MORE Regions. "
-                           "(Vertices already in your buffer are kept.)")
-        return (False, "Select ONE OR MORE Regions or the FRAME. "
-                       "(Vertices already in your buffer are kept.)")
+            return (False, "Select one or more regions.")
+        return (False, "Select one or more regions or the frame.")
 
     if tool == "edge":
         if nR < 2 or nR != s["n"]:
@@ -3491,6 +3692,20 @@ def validate(tool, modes):
                 s["regions"][0], *s["regions"][1:], object="edge"
             )
         except ValueError:
+            if nR == 2:
+                first, second = s["regions"]
+                shared = [e for e in first.edges if e.reverse.leftFace is second]
+                if len(shared) == 1:
+                    edge = shared[0]
+                    if all(
+                        edge.tail not in face.trueVertices or edge.head not in face.trueVertices
+                        for face in (first, second)
+                    ):
+                        return (
+                            False,
+                            f"{first.letter} and {second.letter} share a boundary segment "
+                            "that covers only part of an edge of each region.",
+                        )
             return (
                 False,
                 "Those regions do not identify one unique edge.",
@@ -3498,6 +3713,11 @@ def validate(tool, modes):
         return (True, "")
 
     if tool == "neighbors":
+        boundary_pair = nR == 1 and nV == 1 and s["n"] == 2
+        if modes.get("boundary_order") and not boundary_pair:
+            return (False, "Select a region and a starting vertex on its boundary.")
+        if boundary_pair and not modes.get("boundary_order"):
+            return (False, "Choose List neighbors in boundary order to start at this vertex.")
         # one POINT (and nothing else) → regions meeting at that point
         if nV == 1 and s["n"] == 1:                    return (True, "")
         # one EDGE (and nothing else) → regions on either side of it
@@ -3547,7 +3767,7 @@ def validate(tool, modes):
                         "then choose Clockwise.",
                     )
             return (True, "")
-        return (False, "Select 1 vertex, 1 edge, 1 region, or 1 region + 1 of its corners.")
+        return (False, "Select one vertex, edge, or region.")
 
     if tool == "draw line":
         style = modes.get("style")
@@ -3556,7 +3776,18 @@ def validate(tool, modes):
         if style == "ray":
             return (s["n"] == 1 and nV == 1, "Ray needs exactly 1 vertex.")
         if style == "full line":
-            return (s["n"] == 1 and nE == 1, "Extend edge needs exactly 1 edge.")
+            direction = modes.get("extension_direction")
+            if direction:
+                axis = "x" if direction in ("left", "right") else "y"
+                for edge in s["edges"]:
+                    a, b = edgesel_endpoints(edge)
+                    lo, hi = sorted((getattr(a.p, axis), getattr(b.p, axis)))
+                    if hi - lo < 1e-9:
+                        return False, f"{display_labels(code_name(edge))} cannot extend {direction} along its line."
+                    limit = maxX if axis == "x" else maxY
+                    if (lo <= 1e-9 if direction in ("left", "down") else hi >= limit - 1e-9):
+                        return False, f"{display_labels(code_name(edge))} already reaches the frame in that direction."
+            return (s["n"] == nE and nE > 0, "Select one or more edges to extend.")
         ok = s["n"] == 2 and nV == 2
         if (
             ok
@@ -3597,8 +3828,6 @@ def validate(tool, modes):
                 is not st.session_state.get("practice_draw_line_ref")
         ):
             return (False, "For this practice step, select the segment created in the previous step.")
-        if modes.get("target") == "edges" and modes.get("line",(None,{}))[1].get("type") != "ray":
-            return (False, "Select a ray.")
         return (True, "")
 
     if tool == "merge":
@@ -3617,12 +3846,15 @@ def validate(tool, modes):
             return (False, "For this practice step, select Region A and Region E.")
         return (True, "")
 
-    if tool == "measure":
+    if tool in ("measure", "cycle"):
         w = modes.get("what")
-        if not w: return (False, "Pick what to measure.")
+        if not w: return (False, "Choose a cycle operation." if tool == "cycle" else "Pick what to measure.")
         if w == "area" and modes.get("cut_area"):
-            if not modes.get("line"):return (False,"Draw a full line first.")
-            return (nR==1 and s["n"]==1,"Select one region and a full line.")
+            if not (modes.get("line") or modes.get("lines")):return (False,"Extend an edge with Draw Line, then select its label under Cutting lines.")
+            return (nR==1 and s["n"]==1,"Select one region and the drawn extensions that cut it.")
+        if w == "length":
+            ready = bool(st.session_state.get("length_picks")) or (nE == 1 and s["n"] == 1)
+            return ready, "Select one or more segments, then click Run to see each length."
         if w == "parallel":
             return (nE == 2 and s["n"] == 2, "Select exactly two straight edges.")
         if w == "convexity":
@@ -3630,23 +3862,28 @@ def validate(tool, modes):
         if w == "incident_edge_count":
             valid = (nV == 1 and s["n"] == 1
                      and getattr(s["vertices"][0], "point_kind", None) != "centroid")
-            return (valid, "Select exactly one diagram vertex, not a center point. Frame edges are included.")
+            return (valid, "Select exactly one vertex to count its incident edges.")
         if w == "extension":
             return (bool(modes.get("line")), "Choose an extended edge in settings.")
         if w == "distance":
-            if nV == 1 and nE == 1 and s["n"] == 2: return (True, "")
+            if nV == 1 and nR >= 1 and s["n"] == nR + 1: return (True, "")
+            if min(nV, nE) == 1 and nV + nE == s["n"]: return (True, "")
             if nV >= 2 and s["n"] == nV:        return (True, "")
             if nR >= 2 and s["n"] == nR:        return (True, "")
-            return (False, "Measure distance between vertices, between a vertex and an edge, or between regions. You can also measure the original edge and its extension using Measure → edge extension.")
+            return (False, "Select points or regions. For point-to-edge distance, pair one point with edges or one edge with points.")
         if w == "angle":
-            return (nA >= 1 and s["n"] == nA, "Select one or more angles. Choose Angle under Selection, then click an angle arc.")
-        if w in ("area", "sides"):
+            return (nA >= 1 and s["n"] == nA, "Select one or more angles. Choose Angle under Selection, then click inside the corner or on its arc.")
+        if w in ("area", "sides", "angle_count"):
             return (nR >= 1 and s["n"] == nR, "Select one or more regions.")
         if w == "regions":
             return (nF == 1 and s["n"] == 1, "Select FRAME to count all regions in the diagram.")
+        if (tool == "cycle") != (w in ("orientation", "partial_cycle")):
+            return (False, "Choose an operation from the active tool.")
+        if w == "partial_cycle":
+            return (nR == 1 and nV == 2 and s["n"] == 3, "Select a region and two boundary vertices in start-to-end order.")
         if w == "orientation":
-            if nV < 3 or s["n"] != nV:
-                return (False, "Select at least three vertices in cycle order; do not repeat the first point.")
+            if max(nR, nV) < 3 or max(nR, nV) != s["n"]:
+                return (False, "Select 3+ regions or 3+ vertices in order.")
             if (
                 IS_PRACTICE
                 and PRACTICE_STEP == "tools"
@@ -3689,9 +3926,9 @@ def validate(tool, modes):
                     "Select TWO OR MORE saved Angles.")
         if by == "edge_length":
             return (len(s["edges"]) >= 2 and len(s["edges"]) == s["n"], "Select TWO OR MORE Edges.")
-        if by == "area":
+        if by in ("area", "edge_count") or by in REGION_CENTER_ORDERS:
             return (nR >= 2 and nR == s["n"], "Select TWO OR MORE Regions.")
-        if by in ("left_right", "bottom_top"):
+        if by in ("left_right", "top_bottom"):
             return (nV >= 2 and nV == s["n"], "Select TWO OR MORE Vertices.")
         if by == "distance":
             return (nV >= 3 and nV == s["n"],
@@ -3704,6 +3941,10 @@ def validate(tool, modes):
 # ============================================================
 def add_program(line): st.session_state.program.append(line)
 def add_log(text):     st.session_state.log.append(text)
+
+def line_kind_label(line):
+    return {"extend": "extended line", "segment": "segment", "ray": "ray"}[line["type"]]
+
 
 def natural_join(items):
     """Join short labels as natural English without changing their stored values."""
@@ -3748,7 +3989,7 @@ def participant_output_for_tool(tool, call_str, result, output_text=None):
             if no_result:
                 return f"No {property_name} vertex was found for {target_text}."
             if property_name == "all":
-                return f"Found and labeled all vertices of {target_text}: {emphasized_list}."
+                return f"Found and labeled all vertices of {target_text}: {emphasized_list}"
             return f"Found and labeled {emphasized_list} as the {property_name} vertex of {target_text}."
         meeting_match = re.match(
             r"(?:vertex|find)\((.+?)(?:,\s*object=\"vertex\")?,\s*"
@@ -3771,14 +4012,14 @@ def participant_output_for_tool(tool, call_str, result, output_text=None):
             return f"Found and labeled {emphasized_list} where Regions {region_text} meet. {location_sentence}"
         if no_result:
             return "No matching vertex was found."
-        return f"Found and labeled vertex {emphasized}."
+        return f"Found and labeled vertex {emphasized}"
 
     if tool == "edge" or (
         tool == "find" and 'object="edge"' in call_str
     ):
         if no_result:
             return "No uniquely matching edge was found."
-        return f"Found and labeled {emphasized}."
+        return f"Found and labeled {emphasized}"
 
     if tool == "neighbors":
         region_match = re.match(r'neighbors\(([A-Z][A-Za-z0-9]*),\s*"(edge|vertex)"\)', call_str)
@@ -3787,12 +4028,12 @@ def participant_output_for_tool(tool, call_str, result, output_text=None):
             if region_match.group(2) == "edge":
                 if no_result:
                     return f"No regions share an edge with Region {region_name}."
-                return f"Regions that share an edge with Region {region_name}: {emphasized}."
+                return f"Regions that share an edge with Region {region_name}: {emphasized}"
             if no_result:
                 return f"No regions touch Region {region_name} at a vertex without sharing an edge."
             return (
                 f"Regions that touch Region {region_name} at a vertex without sharing an edge: "
-                f"{emphasized}."
+                f"{emphasized}"
             )
         ordered_match = re.match(
             r'neighbors\(([A-Z][A-Za-z0-9]*),\s*"ordered",\s*start=([^,]+),\s*go_counterclockwise=(True|False)\)',
@@ -3807,7 +4048,7 @@ def participant_output_for_tool(tool, call_str, result, output_text=None):
                 )
             return (
                 f"Regions around Region {ordered_match.group(1)}, starting at "
-                f"{ordered_match.group(2).strip()} and moving {direction}: {emphasized}."
+                f"{ordered_match.group(2).strip()} and moving {direction}: {emphasized}"
             )
         single_match = re.match(r"neighbors\(([^\)]+)\)", call_str)
         if single_match:
@@ -3815,40 +4056,40 @@ def participant_output_for_tool(tool, call_str, result, output_text=None):
             if no_result:
                 return f"No neighboring regions were found for {selected}."
             if selected.startswith("v"):
-                return f"Regions meeting at {selected}: {emphasized}."
+                return f"Regions meeting at {selected}: {emphasized}"
             if selected.startswith("e"):
-                return f"Regions bordering {selected}: {emphasized}."
+                return f"Regions bordering {selected}: {emphasized}"
             if selected.startswith("["):
-                return f"Regions neighboring the selected objects: {emphasized}."
-            return f"Regions neighboring {selected}: {emphasized}."
+                return f"Regions neighboring the selected objects: {emphasized}"
+            return f"Regions neighboring {selected}: {emphasized}"
         if no_result:
             return "No neighboring regions were found."
-        return f"Neighboring regions: {emphasized}."
+        return f"Neighboring regions: {emphasized}"
 
     if tool == "intersect" and '"edges"' in call_str:
         line_name=call_str.split("(",1)[1].split(",",1)[0]
         count=result if isinstance(result,int) else len(result)
-        return f"Number of edges {line_name} crosses: **{count}**."
+        return f"Number of edges {line_name} crosses: **{count}**"
     if tool == "intersect" and '"vertices"' in call_str:
         vertices=result if isinstance(result,list) else []
         line_name = call_str.split("(", 1)[1].split(",", 1)[0]
-        return (f"Number of vertices {line_name} passes through: **{len(vertices)}**.\n\n"
-                f"Vertices: **{output_text if vertices else 'None'}**.")
+        noun = "vertex" if len(vertices) == 1 else "vertices"
+        return f"**{len(vertices)} {noun}** on {line_name}"
     if tool == "intersect":
         line_match = re.match(r'intersect\(([^,]+),\s*"faces"\)', call_str)
         if line_match:
             if no_result:
                 return f"{line_match.group(1).strip()} does not cross any regions."
-            return f"Regions crossed by {line_match.group(1).strip()}: {emphasized}."
+            return f"Regions crossed by {line_match.group(1).strip()}: {emphasized}"
         lines_match = re.match(r"intersect\(([^,]+),\s*([^\)]+)\)", call_str)
         if lines_match and isinstance(result, bool):
             first, second = lines_match.group(1).strip(), lines_match.group(2).strip()
-            return f"Do {first} and {second} intersect? **{'Yes' if result else 'No'}**."
+            return f"Do {first} and {second} intersect? **{'Yes' if result else 'No'}**"
         if no_result:
             return "No intersection was found."
-        return f"Intersection result: {emphasized}."
+        return f"Intersection result: {emphasized}"
 
-    if tool == "measure":
+    if tool in ("measure", "cycle"):
         what_match = re.search(r'what="([^"]+)"', call_str)
         what = what_match.group(1) if what_match else "measurement"
         args = call_str[len("measure("):].split(", what=", 1)[0]
@@ -3856,35 +4097,47 @@ def participant_output_for_tool(tool, call_str, result, output_text=None):
             original = result.get("original_edge",0)
             source = re.search(r'source_edge="([^"]+)"',call_str)
             source_name = " " + source.group(1) if source else ""
-            parts = [f"Original edge{source_name}: **{original:.4f}**."]
+            parts = [f"Original edge{source_name}: **{original:.4f}**"]
             extensions = [(key,value) for key,value in result.items() if key != "original_edge"]
-            parts += [f"{key.capitalize()} extension: **{value:.4f}**." for key,value in extensions]
-            return " ".join(parts)
+            parts += [f"{key.capitalize()} extension: **{value:.4f}**" for key,value in extensions]
+            return "  \n".join(parts)
         if what == "parallel":
-            return f"Are {args.replace(', ', ' and ')} parallel? **{'Yes' if result else 'No'}**."
+            return f"Are {args.replace(', ', ' and ')} parallel? **{'Yes' if result else 'No'}**"
         if what == "convexity":
-            return f"Is Region {args} convex? **{'Yes' if result else 'No'}**."
+            return f"Is Region {args} convex? **{'Yes' if result else 'No'}**"
         if what == "incident_edge_count":
-            return f"The number of edges incident to {args}, including frame edges: {emphasized}."
+            return f"The number of edges incident to {args}: {emphasized}"
+        if what == "area" and isinstance(result, dict) and "pieces" in result:
+            subscripts = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+            rows = []
+            for i, piece in enumerate(result["pieces"], 1):
+                labels = ", ".join(name.translate(subscripts) for name in piece["boundary_lines"])
+                boundary = "side" if len(piece["boundary_lines"]) == 1 else "sides"
+                rows.append(f"Piece {i} ({boundary} on {labels}) has area **{piece['area']:.3f}**")
+            return "\n\n".join(rows)
         if what == "area" and isinstance(result,dict) and ('above' in result or 'left' in result):
             line_name=re.search(r'line=([^,)]+)',call_str).group(1)
             labels=('above','below') if 'above' in result else ('left','right')
-            return " ".join(f"Area {label} of {line_name}: **{result[label]:.4f}**." if label in ('left','right') else f"Area {label} {line_name}: **{result[label]:.4f}**." for label in labels)
+            return "\n\n".join(f"Area {label} of {line_name}: **{result[label]:.4f}**" if label in ('left','right') else f"Area {label} {line_name}: **{result[label]:.4f}**" for label in labels)
         if what == "area":
-            return f"Area of Region {args}: {emphasized}."
+            return f"Area of Region {args}: {emphasized}"
+        if what == "angle_count":
+            return f"Interior angles in region {args}: {emphasized}"
         if what in ("sides", "edge_count"):
-            return f"The number of edges of Region {args}: {emphasized}."
+            return f"The number of edges of Region {args}: {emphasized}"
         if what == "regions":
-            return f"The number of regions in the frame: {emphasized}."
+            return f"The number of regions in the frame: {result}"
         if what == "orientation":
             vertices = args.replace(", ", " → ")
-            return f"Cycle orientation for {vertices}: {emphasized}."
+            return f"Cycle orientation for {vertices}: {emphasized}"
         if what == "distance":
             endpoints = natural_join(part.strip() for part in args.split(","))
-            return f"Distance between {endpoints}: {emphasized}."
+            if re.fullmatch(r"[A-Z]+, [A-Z]+", args):
+                return f"Shortest distance between regions {endpoints}: {emphasized}"
+            return f"Distance between {endpoints}: {emphasized}"
         if what == "angle":
-            return f"Angle measurement for {args} (degrees): {emphasized}."
-        return f"Measurement result: {emphasized}."
+            return f"Angle measurement for {args} (degrees): {emphasized}"
+        return f"Measurement result: {emphasized}"
 
     if tool == "sort":
         by_match = re.search(r'by="([^"]+)"', call_str)
@@ -3892,17 +4145,20 @@ def participant_output_for_tool(tool, call_str, result, output_text=None):
         lead = {
             "angle": "Angles from smallest to largest",
             "area": "Regions from smallest to largest by area",
+            "edge_count": "Regions from fewest to most edges",
             "left_right": "Vertices from left to right",
-            "bottom_top": "Vertices from bottom to top",
+            "top_bottom": "Vertices from top to bottom",
             "edge_length": "Edges from shortest to longest",
             "distance": "Vertices from nearest to farthest",
         }.get(by, "Sorted objects")
-        return f"{lead}: {emphasized}."
+        if by in REGION_CENTER_ORDERS:
+            lead = f"Regions from {REGION_CENTER_ORDERS[by].lower()} by center"
+        return f"{lead}: {emphasized}"
 
-    return f"Result: {emphasized}."
+    return f"Result: {emphasized}"
 
 def _tool_output(value):
-    if isinstance(value,dict) and ("original_edge" in value or set(value) in ({"above","below"},{"left","right"})):
+    if isinstance(value,dict) and ("pieces" in value or "original_edge" in value or set(value) in ({"above","below"},{"left","right"})):
         return {"type":"measurements","values":value}
     if isinstance(value, (list, tuple, set)):
         return {"type": "list", "items": [_tool_output(v) for v in value]}
@@ -3976,7 +4232,7 @@ def record_tool_call(
         visible_log = st.session_state.get("log", [])
         display_text = visible_log[-1] if visible_log else output_text
     normalized_function = function
-    if tool == "measure":
+    if tool in ("measure", "cycle"):
         if 'what="area"' in input_text:
             normalized_function = "area"
         elif 'what="distance"' in input_text:
@@ -3989,6 +4245,8 @@ def record_tool_call(
             normalized_function = "region_count"
         elif 'what="orientation"' in input_text:
             normalized_function = "cycle_orientation"
+        elif 'what="partial_cycle"' in input_text:
+            normalized_function = "boundary_walk"
     call = {
         "order": len(calls) + 1,
         "status": "active",
@@ -4029,7 +4287,7 @@ def record_tool_call(
         save_survey_results()
 
 # ---- single-step UNDO -------------------------------------------------------
-_UNDO_KEYS = ["selection", "selection_meta", "annotations", "lines", "angles", "named_edges",
+_UNDO_KEYS = ["length_picks", "selection", "selection_meta", "annotations", "lines", "angles", "named_edges",
               "unions", "union_consumed", "point_names", "counters",
               "program", "log"]
 
@@ -4137,7 +4395,7 @@ def visualize_result(result):
         st.session_state.annotations.append(
             {"kind": "region", "obj": result, "color": GRAY_SOLID})
 
-def finish(tool, call_str, result, assign_prefix="r", visualize=True, trace_details=None):
+def finish(tool, call_str, result, assign_prefix="r", visualize=True, trace_details=None, participant_message=None):
     if visualize:
         visualize_result(result)
     if assign_prefix:
@@ -4146,7 +4404,7 @@ def finish(tool, call_str, result, assign_prefix="r", visualize=True, trace_deta
     else:
         add_program(call_str)
     output_text = answer_like_text(result)
-    add_log(participant_output_for_tool(tool, call_str, result, output_text))
+    add_log(participant_message or participant_output_for_tool(tool, call_str, result, output_text))
     trace_output = _tool_output(result)
     if trace_details:
         trace_output.update(trace_details)
@@ -4182,7 +4440,7 @@ def finish(tool, call_str, result, assign_prefix="r", visualize=True, trace_deta
             st.session_state.practice_measure_area_done = True
             st.session_state.practice_pending_feedback = "area"
         elif (
-            tool == "measure"
+            tool == "cycle"
             and st.session_state.get("practice_measure_area_done", False)
             and 'what="orientation"' in call_str
         ):
@@ -4283,10 +4541,15 @@ def finish_edge(call_str, edge_selection, trace_tool="edge"):
     st.rerun()
 
 # ---- ranking display (shared by the Sort tool) ------------------------------
+REGION_CENTER_ORDERS = {
+    "center_left_right": "Left to right",
+    "center_top_bottom": "Top to bottom",
+}
+
 def _rank_value(it, by, ref):
     if by == "distance":   return map_helpers.dist(it, ref)
     if by == "left_right": return map_helpers.x_of(it)
-    if by == "bottom_top": return map_helpers.y_of(it)
+    if by == "top_bottom": return -map_helpers.y_of(it)
     if by == "area":       return map_helpers.area(it)
     if by == "edge_length": return T.edge_length(it)
     if by == "angle":
@@ -4299,7 +4562,7 @@ def _rank_fmt(by, v):
     return f"{v:.3f}"
 
 def ranking_finish(call_str, result, by, ref):
-    add_program(call_str + "   # smallest → largest")
+    add_program(call_str + ("   # top → bottom" if by == "top_bottom" else "   # smallest → largest"))
     groups = T.sort(result, by=by, reference=ref, grouped=True)
     label_groups = [[code_name(item) for item in group] for group in groups]
     ordered = ", ".join(" = ".join(labels) for labels in label_groups)
@@ -4311,7 +4574,7 @@ def ranking_finish(call_str, result, by, ref):
         {
             "type": "list",
             "items": [code_name(it) for it in result],
-            "order": "smallest_to_largest",
+            "order": "top_to_bottom" if by == "top_bottom" else "smallest_to_largest",
             "sort_by": by,
             "tie_groups": label_groups,
             "has_ties": any(len(group) > 1 for group in groups),
@@ -4340,19 +4603,28 @@ def measurement_batch_finish(objects, what, reference=None):
         call_str += f", reference={reference_label}"
     call_str += ")"
     rows = [
-        {"label": label, "value": int(value) if what in ("edge_count", "sides", "frame_edge_count") else float(value),
+        {"label": label, "value": int(value) if what in ("edge_count", "angle_count", "sides", "frame_edge_count") else float(value),
          "object": _tool_output(obj)}
         for obj, label, value in zip(objects, labels, values)
     ]
     unit = "degrees" if what == "angle" else None
     output = {"type": "measurements", "what": what, "items": rows,
               "reference": reference_label, "unit": unit, "measurement_count": len(rows)}
-    shown = "; ".join(f"{row['label']}: " + (str(row['value']) if what in ("edge_count", "sides", "frame_edge_count") else f"{row['value']:.4f}") + ('°' if unit else '') for row in rows)
+    shown = "; ".join(f"{row['label']}: " + (str(row['value']) if what in ("edge_count", "angle_count", "sides", "frame_edge_count") else f"{row['value']:.4f}") + ('°' if unit else '') for row in rows)
     heading = f"Distances from {reference_label}" if reference is not None else what.replace("_", " ").capitalize()
+    if what == "vertex_to_centers":
+        heading = f"Distances from {reference_label} to region centers"
+    elif what == "center_distance":
+        heading = f"Center-to-center distances from region {reference_label}"
+    elif reference is not None and is_region(reference):
+        heading = f"Shortest distances from region {reference_label}"
     add_program(call_str)
-    add_log(f"{heading}: **{shown}**.")
+    add_log(f"{heading}: **{shown}**")
     record_tool_call("measure", "measure", call_str, output, shown, "analysis")
-    clear_selection()
+    if what == "vertex_to_centers":
+        remove_selection_item(st.session_state.selection.index(reference))
+    else:
+        clear_selection()
     st.rerun()
 
 
@@ -4479,11 +4751,26 @@ def run_tool(tool, modes):
                         if len(names) > 1 else f"neighbors({names[0]})")
                 finish(tool, call, result)
 
+            elif modes.get("vertex_start") is not None:
+                vertex = s["vertices"][0]
+                start = modes["vertex_start"]
+                ccw = modes["vertex_ccw"]
+                ordered = T.neighbors(vertex, "ordered", start=start, go_counterclockwise=ccw)
+                merged = _consumed_to_union_map()
+                result = list(dict.fromkeys(merged.get(id(face), face) for face in ordered))
+                call = (f'neighbors({code_name(vertex)}, "ordered", start={start.letter}, '
+                        f'go_counterclockwise={ccw})')
+                direction = "counterclockwise" if ccw else "clockwise"
+                finish(tool, call, result, participant_message=(
+                    f"Regions {direction} around {code_name(vertex)}: **{answer_like_text(result)}**"))
+
             # several POINTS → union of the regions meeting at any of them
             elif s["vertices"] and not s["regions"]:
                 seen, result = set(), []
+                consumed_to_union = _consumed_to_union_map()
                 for v in s["vertices"]:
                     for face in T.neighbors(v):
+                        face = consumed_to_union.get(id(face), face)
                         if id(face) not in seen:
                             seen.add(id(face))
                             result.append(face)
@@ -4495,72 +4782,62 @@ def run_tool(tool, modes):
             elif s["regions"] and s["vertices"]:
                 reg, vtx = s["regions"][0], s["vertices"][0]
                 ccw = modes.get("ccw", True)
-                result = T.neighbors(reg, "ordered", start=vtx, go_counterclockwise=ccw)
-                finish(tool, f'neighbors({reg.letter}, "ordered", start={code_name(vtx)}, '
-                             f"go_counterclockwise={ccw})", result)
+                contact = modes.get("kind", "edge")
+                result = T.neighbors(reg, "ordered", start=vtx, go_counterclockwise=ccw, contact=contact)
+                call = (f'neighbors({reg.letter}, "ordered", start={code_name(vtx)}, '
+                        f"go_counterclockwise={ccw}, contact={contact!r})")
+                heading = {"edge": "Shared edges only", "vertex": "Vertex only", "both": "Edge and vertex contacts"}[contact]
+                direction = "counterclockwise" if ccw else "clockwise"
+                labels = answer_like_text(result) if result else "None"
+                finish(tool, call, result, participant_message=f"{heading} around {reg.letter} from {code_name(vtx)} ({direction}): **{labels}**")
 
             else:
                 reg = s["regions"][0]
                 kind = modes["kind"]
                 result = T.neighbors(reg, kind)
-                finish(tool, f'neighbors({reg.letter}, "{kind}")', result)
+                if kind == "both":
+                    labels = answer_like_text(result) if result else "None"
+                    finish(tool, f'neighbors({reg.letter}, "both")', result,
+                           participant_message=f"Edge and vertex neighbors of {reg.letter}: **{labels}**")
+                else:
+                    finish(tool, f'neighbors({reg.letter}, "{kind}")', result)
 
         # ---- DRAW LINE -----------------------------------------------------
         elif tool == "draw line":
             style = modes["style"]
-            if style == "ray":
+            drawings = []
+            if s["edges"]:
+                direction = modes.get("extension_direction")
+                for edge in s["edges"]:
+                    edge_label = code_name(edge)
+                    va, vb = edgesel_endpoints(edge)
+                    line = T.draw(va, vb, kind="full", extension_direction=direction)
+                    line["source_edge_endpoints"] = (va.p, vb.p)
+                    line["source_edge_label"] = edge_label
+                    option = f', extension_direction="{direction}"' if direction else ""
+                    call = f'draw({edge_label}, kind="full"{option})'
+                    message = f"Extended **{edge_label}** {direction or 'in both directions'} to the frame"
+                    drawings.append((line, call, message))
+            elif style == "ray":
                 d = modes["ray_direction"]
                 line = T.draw(sel[0], d)
                 call = f'draw({code_name(sel[0])}, "{d}")'
-            elif s["edges"]:
-                va, vb = edgesel_endpoints(s["edges"][0])
-                kind = "full" if style == "full line" else "segment"
-                line = T.draw(va, vb, kind=kind, extension_direction=modes.get("extension_direction"))
-                call = f'draw({code_name(s["edges"][0])}, kind="{kind}")'
-                if modes.get("extension_direction"):
-                    call = call[:-1] + f', extension_direction="{modes["extension_direction"]}")' 
-            else:
-                kind = "full" if style == "full line" else "segment"
-                line = T.draw(sel[0], sel[1], kind=kind)
-                call = f'draw({code_name(sel[0])}, {code_name(sel[1])}, kind="{kind}")'
-            if s["edges"]:
-                line['source_edge_endpoints'] = (va.p, vb.p)
-                line["source_edge_label"] = code_name(s["edges"][0])
-            name = next_name("L")
-            st.session_state.lines.append((name, line))
-            st.session_state.annotations.append({"kind": "line", "line": line, "label": name})
-            add_program(f"{name} = {call}")
-            if style == "ray":
                 article = "an" if d == "up" else "a"
-                add_log(
-                    f"Drew **{name}**, {article} {d}ward ray "
-                    f"from {code_name(sel[0])}."
-                )
-            elif modes.get("extension_direction"):
-                add_log(f'Extended **{code_name(s["edges"][0])}** {modes["extension_direction"]} to the frame. Extended edge: **{name}**.')
-            elif style == "full line":
-                if s["edges"]:
-                    add_log(
-                        f"Extended **{code_name(s['edges'][0])}** in both directions "
-                        f"as **{name}**."
-                    )
-                else:
-                    add_log(
-                        f"Drew **{name}**, a full line through "
-                        f"{code_name(sel[0])} and {code_name(sel[1])}."
-                    )
+                drawings.append((line, call, f"Drew {article} {d}ward ray from {code_name(sel[0])}"))
             else:
-                start_name = code_name(va) if s["edges"] else code_name(sel[0])
-                end_name = code_name(vb) if s["edges"] else code_name(sel[1])
-                add_log(f"Drew **{name}**, a segment between {start_name} and {end_name}.")
-            record_tool_call(
-                tool,
-                "draw",
-                call,
-                {"type": "annotation", "kind": "line", "label": name},
-                name,
-                "annotation",
-            )
+                line = T.draw(sel[0], sel[1], kind="segment")
+                call = f'draw({code_name(sel[0])}, {code_name(sel[1])}, kind="segment")'
+                drawings.append((line, call, f"Drew a segment between {code_name(sel[0])} and {code_name(sel[1])}"))
+
+            for line, call, message in drawings:
+                name = next_name("L")
+                st.session_state.lines.append((name, line))
+                st.session_state.annotations.append({"kind": "line", "line": line, "label": name})
+                add_program(f"{name} = {call}")
+                add_log(f"{message} as **{name}**")
+                record_tool_call(tool, "draw", call,
+                                 {"type": "annotation", "kind": "line", "label": name},
+                                 name, "annotation")
             if (
                 st.session_state.get("practice_step") == "tools"
                 and st.session_state.get("practice_ordered_neighbors_done", False)
@@ -4583,10 +4860,24 @@ def run_tool(tool, modes):
             elif modes["target"] == "vertices":
                 T.setup(st.session_state.res_map)
                 result=T.intersect(line,"vertices")
-                finish_vertex(f'intersect({lname}, "vertices")',result,trace_tool="intersect")
+                call = f'intersect({lname}, "vertices")'
+                annotations = st.session_state.annotations
+                annotations[:] = [a for a in annotations if not a.get("intersection_marker")]
+                annotations.extend({"kind": "point", "p": v.p, "intersection_marker": True} for v in result)
+                add_program(call)
+                add_log(participant_output_for_tool(tool, call, result, str(len(result))))
+                record_tool_call(tool, "intersect", call,
+                                 {"type": "list", "items": [_vertex_geometry(v) for v in result]},
+                                 str(len(result)))
+                clear_selection()
+                st.rerun()
             elif modes["target"] == "faces":
                 result = T.intersect(line, "faces")
-                finish(tool, f'intersect({lname}, "faces")', result, visualize=False)
+                message = None
+                if result and line["type"] != "extend":
+                    sequence = " → ".join(answer_like_text(region) for region in result)
+                    message = f"Regions in traversal order along {lname}: **{sequence}**"
+                finish(tool, f'intersect({lname}, "faces")', result, visualize=False, participant_message=message)
             else:
                 tname, tline = modes["target"]
                 result = T.intersect(line, tline)
@@ -4603,7 +4894,7 @@ def run_tool(tool, modes):
             fu, sources, existing_union = union_helpers.prepare_merge(
                 selected_regions, st.session_state.unions)
             source_names = [face.letter for face in sources]
-            uname = existing_union["name"] if existing_union else "U"
+            uname = existing_union["name"] if existing_union else next_name("U")
             fu.letter = uname
             label_point, label_clearance = _union_label_lp_d(fu, sources)
             union_helpers.replace_union(st.session_state,
@@ -4636,19 +4927,50 @@ def run_tool(tool, modes):
             st.rerun()
 
         # ---- MEASURE (scalar or batch, always one recorded call) -----------
-        elif tool == "measure":
+        elif tool in ("measure", "cycle"):
             w = modes["what"]
 
+            if w == "length" and st.session_state.get("length_picks"):
+                rows = []
+                targets = length_targets()
+                for key, label in st.session_state.length_picks.items():
+                    a, b = targets[key][:2]
+                    rows.append({"label": label, "value": Graph.vecDist(a, b),
+                                 "endpoints": [[a.x, a.y], [b.x, b.y]]})
+                if len(rows) == 1:
+                    st.session_state.length_picks = {}
+                    report_length(a, b, f"Length of {rows[0]['label']}")
+                labels = [row["label"] for row in rows]
+                report_labeled_measurements("Lengths", f'measure({labels!r}, what="length")', rows)
+                st.session_state.length_picks = {}
+                st.rerun()
+            if w == "length":
+                edge = s["edges"][0]
+                a, b = edgesel_endpoints(edge)
+                report_length(a.p, b.p, f"Length of {code_name(edge)}")
+            if w == "distance" and len(s["vertices"]) == 1 and s["regions"] and s["n"] == 1 + len(s["regions"]):
+                return measurement_batch_finish(s["regions"], "vertex_to_centers", s["vertices"][0])
+            if w == "distance" and modes.get("region_distance") == "center_distance":
+                regions = s["regions"]
+                return measurement_batch_finish(regions[1:], "center_distance", regions[0])
+            if w == "distance" and s["n"] > 2 and s["edges"] and s["vertices"]:
+                return measure_edge_point_batch(s["vertices"], s["edges"], modes.get("edge_distance", "closest"))
             if w == "distance" and s["n"] > 2:
                 objects = s["regions"] or s["vertices"]
                 reference, targets = objects[0], objects[1:]
                 return measurement_batch_finish(targets, "distance", reference)
             if w == "angle" and len(s["angles"]) > 1:
                 return measurement_batch_finish(s["angles"], "angle")
-            if w in ("area", "sides") and not modes.get("cut_area") and len(s["regions"]) > 1:
+            if w in ("area", "sides", "angle_count") and not modes.get("cut_area") and len(s["regions"]) > 1:
                 return measurement_batch_finish(s["regions"], "edge_count" if w == "sides" else w)
 
             if w == "area" and modes.get("cut_area"):
+                if modes.get("lines"):
+                    region = s["regions"][0]
+                    lines = modes["lines"]
+                    result = T.measure(region, what="area", lines=lines)
+                    return finish(tool, f'measure({region.letter}, what="area", lines=[{", ".join(lines)}])',
+                                  result, visualize=False)
                 lname,line=modes["line"];region=s["regions"][0]
                 sides=modes.get("area_sides","above_below")
                 result=T.measure(region,what="area",line=line,area_sides=sides)
@@ -4664,6 +4986,12 @@ def run_tool(tool, modes):
             elif w == "distance":
                 if len(s["vertices"]) == 1 and len(s["edges"]) == 1 and s["n"] == 2:
                     point, edge = s["vertices"][0], s["edges"][0]
+                    if modes.get("edge_distance") == "midpoint":
+                        value = distance_to_edge_midpoint(point, edge)
+                        point_label, edge_label = code_name(point), code_name(edge)
+                        return finish(tool, f'measure({point_label}, {edge_label}, what="midpoint_distance")',
+                                      value, visualize=False,
+                                      participant_message=f"Distance from {point_label} to the midpoint of {edge_label}: **{value:.4f}**")
                     value = T.measure(point, edge, what="distance")
                     finish(tool, f'measure({code_name(point)}, {code_name(edge)}, what="distance")',
                            value, visualize=False)
@@ -4720,8 +5048,19 @@ def run_tool(tool, modes):
                 finish(tool, 'measure("frame", what="regions")', val,
                        visualize=False)
 
+            elif w == "partial_cycle":
+                region = s["regions"][0]
+                start, end = s["vertices"]
+                direction, output = modes["direction"], modes["output"]
+                val = T.measure(region, start, end, what=w, direction=direction, output=output)
+                names = ", ".join(code_name(obj) for obj in (region, start, end))
+                call = f'measure({names}, what="partial_cycle", direction={direction!r}, output={output!r})'
+                result = ", ".join(val) if isinstance(val, list) else str(val)
+                finish(tool, call, val, visualize=False,
+                       participant_message=f"{code_name(region)}, {code_name(start)} → {code_name(end)} ({direction}), {output}: {result}")
+
             elif w == "orientation":
-                points = s["vertices"]
+                points = s["regions"] or s["vertices"]
                 names = ", ".join(code_name(v) for v in points)
                 call_str = f'measure({names}, what="orientation")'
                 val = T.measure(*points, what="orientation")
@@ -4747,11 +5086,11 @@ def run_tool(tool, modes):
                 arg = ", ".join(angle_name(a) for a in angles)
                 ranking_finish(f'sort([{arg}], by="angle")', result, "angle", None)
 
-            elif by == "area":
+            elif by in ("area", "edge_count") or by in REGION_CENTER_ORDERS:
                 regs = list(s["regions"])
-                result = T.sort(regs, by="area")
+                result = T.sort(regs, by=by)
                 arg = ", ".join(o.letter for o in regs)
-                ranking_finish(f'sort([{arg}], by="area")', result, "area", None)
+                ranking_finish(f'sort([{arg}], by="{by}")', result, by, None)
 
             elif by == "edge_length":
                 edges = list(s["edges"])
@@ -4759,7 +5098,7 @@ def run_tool(tool, modes):
                 arg = ", ".join(code_name(e) for e in edges)
                 ranking_finish(f'sort([{arg}], by="edge_length")', result, "edge_length", None)
 
-            elif by in ("left_right", "bottom_top"):
+            elif by in ("left_right", "top_bottom"):
                 pts = list(s["vertices"])
                 result = T.sort(pts, by=by)
                 arg = ", ".join(code_name(o) for o in pts)
@@ -4782,7 +5121,7 @@ def run_tool(tool, modes):
             f"❌ {tool_name} could not complete this operation. "
             "Check your selection and settings, then try again."
         )
-        if ((tool == "intersect" and modes.get("target") == "edges") or (tool == "measure" and modes.get("cut_area"))) and isinstance(ex, ValueError):
+        if (tool == "intersect" or (tool == "measure" and modes.get("cut_area"))) and isinstance(ex, ValueError):
             participant_message = f"❌ {tool_name}: {ex}"
         if tool == "merge" and isinstance(ex, ValueError):
             participant_message = f"❌ Merge: {ex}"
@@ -4860,7 +5199,7 @@ def show_completed_practice_step():
     elif stage == "ordered_neighbors":
         right_a = max(faces["A"].vertices, key=lambda vertex: vertex.p.x)
         select(faces["A"], right_a)
-        run_tool("neighbors", {"kind": "ordered", "ccw": False})
+        run_tool("neighbors", {"kind": "edge", "ccw": False})
     elif stage == "draw":
         left_b = min(faces["B"].vertices, key=lambda vertex: vertex.p.x)
         right_d = max(faces["D"].vertices, key=lambda vertex: vertex.p.x)
@@ -4882,7 +5221,7 @@ def show_completed_practice_step():
     elif stage == "orientation":
         ring = list(res_map.vertices[:8])
         select(ring[3], ring[0], ring[5])
-        run_tool("measure", {"what": "orientation"})
+        run_tool("cycle", {"what": "orientation"})
     elif stage == "sort":
         targets = [
             AngleSel(min(faces["B"].vertices, key=lambda vertex: vertex.p.x), faces["B"]),
@@ -5141,7 +5480,7 @@ def formal_survey_is_recordable():
 
 
 def save_survey_results():
-    if not formal_survey_is_recordable():
+    if NEW_TOOLS_PREVIEW or not formal_survey_is_recordable():
         return None
     compact_responses = {
         str(question_id): compact_response_record(question_id, response)
@@ -5580,12 +5919,12 @@ if IS_PRACTICE and PRACTICE_STEP == "tools" and not st.session_state.get("practi
         option_defaults = {
             "frame_count": {"rad_measure": "regions"},
             "rightmost": {"rad_find_object": "vertex", "rad_vtx_corner": "rightmost"},
-            "neighbors": {"rad_nbr_kind": "edge"},
-            "ordered_neighbors": {"rad_nbr_ccw": False},
+            "neighbors": {"nbr_operation": "Find neighboring regions", "rad_nbr_kind": "edge"},
+            "ordered_neighbors": {"nbr_operation": "List neighbors in boundary order", "rad_nbr_ccw": False},
             "draw": {"rad_style": "segment"},
-            "intersect": {"rad_intersect": "Which regions does it pass through?"},
+            "intersect": {"rad_intersect": "Which regions does it pass through, in order?"},
             "area": {"rad_measure": "area"},
-            "orientation": {"rad_measure": "orientation"},
+            "orientation": {"rad_cycle": "orientation"},
             "sort": {"rad_sort": "By angle size"},
             "merge": {},
         }
@@ -5593,7 +5932,7 @@ if IS_PRACTICE and PRACTICE_STEP == "tools" and not st.session_state.get("practi
             "frame_count": "measure", "rightmost": "find",
             "neighbors": "neighbors", "ordered_neighbors": "neighbors",
             "draw": "draw line", "intersect": "intersect",
-            "area": "measure", "orientation": "measure",
+            "area": "measure", "orientation": "cycle",
             "sort": "sort", "merge": "merge",
         }
         st.session_state.active_tool = tool_defaults[settings_stage]
@@ -5638,7 +5977,7 @@ if free_tool_practice:
 else:
     render_survey_header(
         "Tutorial · Answer practice" if answer_practice_step else ("Practice" if IS_PRACTICE else f"Question {question_number} of {len(QUESTION_BANK)}"),
-        "What is the letter of the blue region near the top?" if answer_practice_step else (practice_question_text_for_step(PRACTICE_STEP) if IS_PRACTICE else str(QUESTION.get("question_text", ""))),
+        "What is the letter of the blue region near the top?" if answer_practice_step else (practice_question_text_for_step(PRACTICE_STEP) if IS_PRACTICE else display_labels(str(QUESTION.get("question_text", "")))),
         practice=IS_PRACTICE and not answer_practice_step,
     )
 
@@ -5765,7 +6104,7 @@ with answer_panel.container(key="answer_panel_content"):
                     output = practice_last_output("measure", 'what="area"')
                     message = f"Very good — Measure found that Region B has area {output}."
                 elif pending_feedback == "orientation":
-                    output = practice_last_output("measure", 'what="orientation"')
+                    output = practice_last_output("cycle", 'what="orientation"') or practice_last_output("measure", 'what="orientation"')
                     message = (
                         f"Very good — the three vertices form a {output} cycle when followed "
                         "in the order in which you clicked them."
@@ -5790,7 +6129,7 @@ with answer_panel.container(key="answer_panel_content"):
                 elif practice_orientation_done:
                     render_practice_tool_instructions(PRACTICE_SORT_ANGLES_GUIDE_TEXT, 'Choose **Angle**')
                 elif practice_area_done:
-                    render_practice_tool_instructions(PRACTICE_MEASURE_ORIENTATION_GUIDE_TEXT, 'Choose **cycle orientation**')
+                    render_practice_tool_instructions(PRACTICE_MEASURE_ORIENTATION_GUIDE_TEXT, 'Choose **Cycle orientation**')
                 elif practice_intersection_done:
                     render_practice_tool_instructions(PRACTICE_MEASURE_AREA_GUIDE_TEXT, '**Region B** is already')
                 elif practice_draw_done:
@@ -5818,8 +6157,8 @@ with answer_panel.container(key="answer_panel_content"):
                     correct_answer = feedback.get("correct_answer_display", feedback.get("correct_answer", ""))
                     st.error(
                         f"**Incorrect.**  \n"
-                        f"**Your response:** {original_response}  \n"
-                        f"**Correct answer:** {correct_answer}"
+                        f"**Your response:** {display_labels(original_response)}  \n"
+                        f"**Correct answer:** {display_labels(str(correct_answer))}"
                     )
                 else:
                     st.success("Correct.")
@@ -5834,6 +6173,8 @@ with answer_panel.container(key="answer_panel_content"):
                         st.session_state.survey_completed = True
                     else:
                         st.session_state.survey_question_index += 1
+                        if NEW_TOOLS_PREVIEW:
+                            st.session_state.pending_preview_case = st.session_state.survey_question_index
                     save_survey_results()
                     st.rerun()
             else:
@@ -5841,26 +6182,50 @@ with answer_panel.container(key="answer_panel_content"):
                     st.markdown('<span id="survey-answer-style-anchor"></span>', unsafe_allow_html=True)
                     key = survey_answer_key(QUESTION)
                     existing = st.session_state.survey_responses.get(QUESTION.get("question_id", ""), {}).get("answer", "")
-                    answer_input_col, answer_submit_col = st.columns([3, 2], gap="small", vertical_alignment="bottom")
-                    with answer_input_col:
-                        if normalized_answer_type(QUESTION) == "two_choice":
-                            options = get_two_choice_options(QUESTION)
-                            current_index = options.index(existing) if existing in options else None
-                            answer_value = st.radio("Insert answer here", options, index=current_index, horizontal=True, key=f"{key}_choice")
-                        else:
-                            answer_value = st.text_area(
-                                "Insert answer here",
-                                value=existing,
-                                height=68,
-                                placeholder=QUESTION.get("answer_placeholder", ""),
-                                key=f"{key}_area",
+                    edge_ranking = QUESTION.get("condition_id", QUESTION.get("question_id")) == "C-034"
+                    if edge_ranking:
+                        st.write("Enter your answer")
+                        edges = sorted(c034_answer_scoring.edge_rows(QUESTION["answer"])) or [1]
+                        fields = st.columns(len(edges), gap="small")
+                        saved = c034_answer_scoring.edge_rows(existing)
+                        if len(edges) == 1 and not saved:
+                            saved = {1: existing}
+                        subscript_digits = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+                        entries = {}
+                        for edge, field in zip(edges, fields):
+                            entries[edge] = field.text_input(
+                                f"e{str(edge).translate(subscript_digits)} (closest → farthest)",
+                                value=saved.get(edge, ""),
+                                key=f"{key}_edge_{edge}",
+                            ).strip()
+                        answer_value = ""
+                        if all(entries.values()):
+                            answer_value = entries[1] if len(edges) == 1 else "; ".join(
+                                f"e{edge}: {value}" for edge, value in entries.items()
                             )
+                    else:
+                        submit_col, _ = st.columns([3, 2], gap="small", vertical_alignment="bottom")
+                        with submit_col:
+                            if normalized_answer_type(QUESTION) == "two_choice":
+                                options = get_two_choice_options(QUESTION)
+                                current_index = options.index(existing) if existing in options else None
+                                answer_value = st.radio("Select one answer", options, index=current_index, format_func=display_labels, horizontal=True, key=f"{key}_choice")
+                            else:
+                                answer_value = st.text_area(
+                                    "Enter your answer",
+                                    value=existing,
+                                    height=68,
+                                    placeholder=display_labels(QUESTION.get("answer_placeholder", "")),
+                                    key=f"{key}_area",
+                                )
                     is_last_question = st.session_state.survey_question_index >= len(QUESTION_BANK) - 1
                     button_label = "Start Survey" if IS_PRACTICE else "Confirm Answer"
-                    with answer_input_col:
-                        submitted = st.form_submit_button(button_label, type="primary")
-                    answer_hint = answer_hint_for(QUESTION)
-                    if answer_hint:
+                    button_container = st if edge_ranking else submit_col
+                    submitted = button_container.form_submit_button(button_label, type="primary")
+                    answer_hint = display_labels(answer_hint_for(QUESTION) or "")
+                    if edge_ranking:
+                        st.caption(f"**Answer format:** {answer_hint}")
+                    elif answer_hint:
                         safe_answer_hint = html.escape(answer_hint)
                         st.markdown(
                             '<div style="font-size:1rem; line-height:1.5; color:#374151; '
@@ -5948,6 +6313,8 @@ with action_panel:
             st.markdown(practice_definitions)
         else:
             st.markdown(DEFINITIONS_TEXT)
+            if NEW_TOOLS_PREVIEW:
+                st.markdown(tool_preview.DEFINITIONS)
 
     show_tool_guide = not (IS_PRACTICE and PRACTICE_STEP == "select")
     if show_tool_guide:
@@ -5961,7 +6328,7 @@ with action_panel:
             st.session_state["tool_guide_open"] = not tool_guide_open
             st.rerun()
         if st.session_state["tool_guide_open"]:
-            st.markdown(TOOL_GUIDE_TEXT)
+            st.markdown(display_labels(TOOL_GUIDE_TEXT))
 
     st.markdown(
         '<div class="survey-side-heading" data-section="Quick actions" style="font-size:1.25rem; font-weight:600; margin:0.4rem 0 0.25rem 0;">Quick actions</div>',
@@ -5986,6 +6353,7 @@ with action_panel:
         if qcols[1].button("Clear all", use_container_width=True):
             selection_before = list(st.session_state.selection)
             calls_before_clear = list(st.session_state.get("tool_calls", []))
+            st.session_state.length_picks = {}
             cleared_at = _ts()
             for call in calls_before_clear:
                 if not call.get("undone") and not call.get("cleared"):
@@ -6129,6 +6497,18 @@ with col_ctrl:
                 margin: 0;
                 width: 100% !important;
             }
+            .st-key-rad_measure [role="radiogroup"] > label:nth-of-type(n+7) {
+                grid-column: 1 / -1;
+            }
+            .st-key-rad_measure [role="radiogroup"] {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                align-items: start;
+            }
+            .st-key-rad_measure [role="radiogroup"] > label {
+                margin-right: 0;
+                align-items: flex-start;
+            }
             .st-key-tool_button_grid div[data-testid="stButton"] {
                 width: 100% !important;
             }
@@ -6246,7 +6626,25 @@ with col_ctrl:
             )
 
         elif tool == "neighbors":
-            if s["edges"] and not s["regions"] and not s["vertices"]:
+            operation = st.radio(
+                "Neighbor operation",
+                ["Find neighboring regions", "List neighbors in boundary order"],
+                key="nbr_operation", label_visibility="collapsed",
+            )
+            modes["boundary_order"] = operation == "List neighbors in boundary order"
+            if modes["boundary_order"] or (s["regions"] and not s["vertices"] and not s["edges"]):
+                contacts = {"edge": "Shared edges only", "vertex": "Vertex only", "both": "Both"}
+                modes["kind"] = st.radio("Contact type", list(contacts), format_func=contacts.get,
+                                         horizontal=True, key="rad_nbr_kind")
+                if modes["boundary_order"]:
+                    modes["ccw"] = st.radio(
+                        "Walk direction", [False, True],
+                        format_func=lambda b: "Counterclockwise" if b else "Clockwise",
+                        horizontal=True, key="rad_nbr_ccw")
+                    if modes["kind"] != "edge":
+                        settings_hints.append("At a shared vertex, follow the regions around the outside of the boundary from the incoming edge to the outgoing edge.")
+
+            elif s["edges"] and not s["regions"] and not s["vertices"]:
                 n = len(s["edges"])
                 if n == 1:
                     settings_hints.append("1 edge selected → diagram regions bordering that edge.")
@@ -6256,23 +6654,21 @@ with col_ctrl:
                 n = len(s["vertices"])
                 if n == 1:
                     settings_hints.append("1 vertex selected → every region meeting at that vertex.")
+                    vertex = s["vertices"][0]
+                    if getattr(vertex, "point_kind", None) != "centroid":
+                        merged = _consumed_to_union_map()
+                        starts = {}
+                        for face in T.neighbors(vertex):
+                            starts.setdefault(merged.get(id(face), face).letter, face)
+                        if starts and st.checkbox("Order regions around the vertex", key="nbr_vertex_order"):
+                            label = st.selectbox("Starting region", sorted(starts), key="nbr_vertex_start")
+                            modes["vertex_start"] = starts[label]
+                            modes["vertex_ccw"] = st.radio(
+                                "Direction", [False, True],
+                                format_func=lambda ccw: "Counterclockwise" if ccw else "Clockwise",
+                                horizontal=True, key="nbr_vertex_ccw")
                 else:
                     settings_hints.append("Select only 1 vertex for this tool.")
-            elif s["regions"] and s["vertices"]:
-                modes["kind"] = "ordered"
-                modes["ccw"] = st.radio(
-                    "Walk direction", [False, True],
-                    format_func=lambda b: "Counterclockwise" if b else "Clockwise",
-                    index=0,
-                    horizontal=True, key="rad_nbr_ccw")
-                settings_hints.append("Region + corner → the regions passed, in walking order.")
-            elif s["regions"]:
-                modes["kind"] = st.radio(
-                    "Neighbor type", ["edge", "vertex"],
-                    format_func=lambda k: "Share an edge" if k == "edge"
-                    else "Touch only at a corner",
-                    index=0,
-                    horizontal=True, key="rad_nbr_kind")
 
         elif tool == "draw line":
             modes["style"] = st.radio(
@@ -6283,15 +6679,11 @@ with col_ctrl:
                 horizontal=True,
                 key="rad_style",
             )
-            if modes["style"] == "full line" and len(s["edges"]) == 1:
-                va,vb=edgesel_endpoints(s["edges"][0])
-                directions=["both directions"]
-                if abs(va.p.x-vb.p.x)>1e-9:
-                    directions += ["left","right"]
-                if abs(va.p.y-vb.p.y)>1e-9:
-                    directions += ["up","down"]
-                direction=st.radio("Extension direction",directions,horizontal=True,key="extension_direction")
-                if direction != "both directions":modes["extension_direction"]=direction
+            if modes["style"] == "full line":
+                direction = st.radio("Extension direction", ["both directions", "left", "right", "up", "down"],
+                                     horizontal=True, key="extension_direction")
+                if direction != "both directions":
+                    modes["extension_direction"] = direction
             if modes["style"] == "ray":
                 modes["ray_direction"] = st.radio("Direction", ["up", "down", "left", "right"],
                                                   horizontal=True, key="rad_raydir")
@@ -6299,28 +6691,28 @@ with col_ctrl:
         elif tool == "intersect":
             if st.session_state.lines:
                 li = st.selectbox("Line to test", range(len(st.session_state.lines)),
-                                  format_func=lambda i: st.session_state.lines[i][0],
+                                  format_func=lambda i, lines=tuple(st.session_state.lines): f"{display_labels(lines[i][0])} ({line_kind_label(lines[i][1])})",
                                   key="sel_line")
                 modes["line"] = st.session_state.lines[li]
-                choice = st.radio("Question", ["Which regions does it pass through?",
+                region_choice = "Which regions does it pass through?" if modes["line"][1]["type"] == "extend" else "Which regions does it pass through, in order?"
+                choice = st.radio("Question", [region_choice,
                                                "Which vertices does it pass through?",
-                                               "Which edges does the ray cross?",
-                                               "Does it cross another line?"],
+                                               "How many edges does it cross?",
+                                               # "Does it cross another line?",
+                                               ],
                                   index=None if IS_PRACTICE and PRACTICE_STEP == "tools" else 0,
                                   key="rad_intersect")
-                if choice == "Which edges does the ray cross?":
+                if choice == "How many edges does it cross?":
                     modes["target"] = "edges"
-                    if modes["line"][1].get("type") != "ray":
-                        st.caption("Select a ray drawn with Draw Line → ray.")
                 elif choice == "Which vertices does it pass through?":
                     modes["target"] = "vertices"
-                elif choice == "Which regions does it pass through?":
+                elif choice == region_choice:
                     modes["target"] = "faces"
                 elif choice:
                     others = [j for j in range(len(st.session_state.lines)) if j != li]
                     if others:
                         lj = st.selectbox("Other line", others,
-                                          format_func=lambda j: st.session_state.lines[j][0],
+                                          format_func=lambda j: display_labels(st.session_state.lines[j][0]),
                                           key="sel_line2")
                         modes["target"] = st.session_state.lines[lj]
                     else:
@@ -6329,30 +6721,61 @@ with col_ctrl:
                 else:
                     modes["target"] = None
 
+        elif tool == "cycle":
+            modes["what"] = st.radio("Cycle operation", ["orientation", "partial_cycle"],
+                                     format_func=lambda key: {"orientation": "Cycle orientation", "partial_cycle": "Trace boundary"}[key],
+                                     index=None, horizontal=True, key="rad_cycle")
+            if modes["what"] == "partial_cycle":
+                modes["direction"] = st.radio("Traversal direction", ["clockwise", "counterclockwise", "left", "right"],
+                    format_func=lambda d: "Start " + d if d in ("left", "right") else d.capitalize(), horizontal=True)
+                modes["output"] = st.selectbox("Report", ["directions", "angles", "vertices"],
+                    format_func=lambda k: {"directions": "Left/right sequence", "angles": "Interior angles passed",
+                                           "vertices": "Vertices passed"}[k])
+                settings_hints.append("Select the region, then the start and end vertices. Corner and angle counts exclude endpoints and straight junctions.")
+            elif modes["what"] == "orientation":
+                settings_hints.append("Select each region or vertex once. The tool closes the cycle.")
+
         elif tool == "measure":
             modes["what"] = st.radio("Measure what?",
-                                     ["distance", "extension", "angle", "area", "sides", "incident_edge_count", "convexity", "parallel", "regions",
-                                      "orientation"],
+                                     ["distance", "length", "angle", "area", "convexity", "regions", "sides", "incident_edge_count", "angle_count"],
                                      format_func=lambda value: {
-                                         "sides": "edge count",
+                                         "sides": "region edge count",
+                                         "angle_count": "region angle count",
                                          "extension": "edge extension",
                                          "incident_edge_count": "incident edge count",
                                          "regions": "region count",
-                                         "orientation": "cycle orientation",
                                      }.get(value, value),
                                      index=None, horizontal=True, key="rad_measure")
+            if modes["what"] == "length":
+                picks = st.session_state.get("length_picks") or {}
+                if picks:
+                    st.caption(display_labels("Selected: " + ", ".join(picks.values())))
             if modes["what"] == "distance":
                 objects = s["regions"] or s["vertices"]
-                if len(s["vertices"]) == 1 and len(s["edges"]) == 1 and s["n"] == 2:
-                    settings_hints.append("Shortest distance from the point to the selected finite edge, including its endpoints.")
+                if min(len(s["vertices"]), len(s["edges"])) == 1 and s["n"] == len(s["vertices"]) + len(s["edges"]):
+                    modes["edge_distance"] = st.radio(
+                        "Measure to", ["closest", "midpoint"], horizontal=True,
+                        format_func=lambda key: "Closest point on the edge" if key == "closest" else "Midpoint",
+                        key="edge_distance_metric",
+                    )
+                elif len(s["vertices"]) == 1 and s["regions"] and s["n"] == 1 + len(s["regions"]):
+                    settings_hints.append("Measure from the selected point to each region center.")
+                elif s["regions"] and len(objects) == s["n"] and len(objects) >= 2:
+                    modes["region_distance"] = st.radio(
+                        "Measure between", ["distance", "center_distance"], horizontal=True,
+                        format_func=lambda key: "Closest points" if key == "distance" else "Region centers (centroids)",
+                        key="region_distance_metric",
+                    )
+                    settings_hints.append("Touching regions have distance 0." if modes["region_distance"] == "distance"
+                                          else "Measure from the first region’s area centroid to each other region’s centroid.")
                 elif len(objects) >= 2 and len(objects) == s["n"]:
                     settings_hints.append(f"Measure from {code_name(objects[0])} (selected first) to each of the other selected {'vertices' if s["vertices"] else 'regions'}.")
                 else:
-                    settings_hints.append("Measure distance between vertices, between a vertex and an edge, or between regions. You can also measure the original edge and its extension using Measure → edge extension.")
+                    settings_hints.append("Select points or regions. For point-to-edge distance, pair one point with edges or one edge with points.")
             elif modes["what"] == "extension":
                 extensions=available_edge_extensions(st.session_state.lines,st.session_state.named_edges)
                 if extensions:
-                    idx=st.selectbox("Extended edge",range(len(extensions)),format_func=lambda i:extensions[i][0],key="extension_line")
+                    idx=st.selectbox("Extended edge",range(len(extensions)),format_func=lambda i:display_labels(extensions[i][0]),key="extension_line")
                     modes["line"]=extensions[idx]
                 else:
                     settings_hints.append("Use Draw Line → extend edge first. Then choose its label here.")
@@ -6361,19 +6784,25 @@ with col_ctrl:
                     n = len(s["angles"])
                     settings_hints.append(f"{n} angle(s) selected — each will be measured in one call.")
                 else:
-                    settings_hints.append("Use Select: Angle above the map, then click an angle arc.")
+                    settings_hints.append("Choose Angle under Selection, then click inside the corner or on its arc.")
             elif modes["what"] == "area":
-                modes["cut_area"]=st.checkbox("Measure areas on each side of a line",key="measure_cut_area")
+                modes["cut_area"] = st.checkbox("Measure areas of cut pieces", key="measure_cut_area")
                 if modes["cut_area"]:
-                    side_label=st.radio("Sides",["Above / Below","Left / Right"],horizontal=True,key="cut_area_sides")
-                    modes["area_sides"]="above_below" if side_label=="Above / Below" else "left_right"
-                    available=[i for i,entry in enumerate(st.session_state.lines) if entry[1].get("type")=="extend"]
-                    if available:
-                        idx=st.selectbox("Line",available,format_func=lambda i:st.session_state.lines[i][0],key="cut_area_line")
-                        modes["line"]=st.session_state.lines[idx]
-                    settings_hints.append("Select one region and a full line that cuts it into two pieces.")
+                    available = map_helpers.area_cutting_lines(st.session_state.lines)
+                    selected = st.multiselect("Cutting lines", list(available), default=list(available)[:1],
+                                              format_func=display_labels, key="cut_area_lines")
+                    if len(selected) == 1:
+                        name = selected[0]
+                        modes["line"] = (name, available[name])
+                        side = st.radio("Sides", ["Above / Below", "Left / Right"], horizontal=True, key="cut_area_sides")
+                        modes["area_sides"] = "above_below" if side == "Above / Below" else "left_right"
+                    elif selected:
+                        modes["lines"] = {name: line for name, line in available.items() if name in selected}
+                    settings_hints.append("Select one region and choose its cutting lines. Each piece lists the lines that form its sides.")
                 else:
                     settings_hints.append("Select one or more regions to measure each area in one call.")
+            elif modes["what"] == "angle_count":
+                settings_hints.append("Select one or more regions to count their interior angles.")
             elif modes["what"] == "sides":
                 settings_hints.append("Select one or more regions to count each region's edges in one call.")
             elif modes["what"] == "parallel":
@@ -6381,11 +6810,9 @@ with col_ctrl:
             elif modes["what"] == "convexity":
                 settings_hints.append("Select one region or merged union to check whether it is convex.")
             elif modes["what"] == "incident_edge_count":
-                settings_hints.append("Select one diagram vertex. Count each edge leaving it once, including frame edges.")
+                settings_hints.append("Select one vertex to count its incident edges.")
             elif modes["what"] == "regions":
                 settings_hints.append("Select FRAME to count all regions in the diagram.")
-            elif modes["what"] == "orientation":
-                settings_hints.append("Select three or more vertices in cycle order. The last connects back to the first; do not repeat the first point. The cycle must not cross itself.")
 
         elif tool == "sort":
             opts = []   # (label, internal_value)
@@ -6394,9 +6821,9 @@ with col_ctrl:
             elif len(s["edges"]) >= 2 and len(s["edges"]) == s["n"]:
                 opts = [("By edge length", "edge_length")]
             elif len(s["regions"]) >= 2 and len(s["regions"]) == s["n"]:
-                opts = [("By area", "area")]
+                opts = [("By area", "area"), ("By center", "center"), ("By edge count", "edge_count")]
             elif len(s["vertices"]) >= 2 and len(s["vertices"]) == s["n"]:
-                opts = [("Left → right", "left_right"), ("Bottom → top", "bottom_top")]
+                opts = [("Left → right", "left_right"), ("Top to bottom", "top_bottom")]
                 if len(s["vertices"]) >= 3:
                     opts.append(("Distance from the first vertex", "distance"))
             if opts:
@@ -6408,14 +6835,21 @@ with col_ctrl:
                     key="rad_sort",
                 )
                 modes["by"] = label2val.get(choice)
+                if modes["by"] == "center":
+                    modes["by"] = st.selectbox(
+                        "Direction", list(REGION_CENTER_ORDERS),
+                        format_func=REGION_CENTER_ORDERS.__getitem__, key="region_sort_direction",
+                    )
+                if modes["by"] == "distance":
+                    settings_hints.append("Select the reference point first, then at least two points to rank.")
             else:
-                settings_hints.append("Select TWO OR MORE Angles, TWO OR MORE Vertices, TWO OR MORE Edges, or TWO OR MORE Regions.")
+                settings_hints.append("Select at least two objects of the same type.")
 
         elif tool == "merge" and st.session_state.unions:
             for remove_union_index, union in enumerate(st.session_state.unions):
                 union_name = union.get("name", "U")
                 if st.button(
-                    f"Clear Region {union_name}",
+                    display_labels(f"Clear Region {union_name}"),
                     key=f"remove_union_{remove_union_index}",
                     use_container_width=True,
                 ):
@@ -6435,7 +6869,7 @@ with col_ctrl:
                 st.caption(msg)
         else:
             for hint in dict.fromkeys(settings_hints):
-                st.caption(hint)
+                st.caption(display_labels(hint))
         if st.button("▶ RUN", type="primary", disabled=not ready,
                      use_container_width=True, key="run_active_tool"):
             push_undo()
@@ -6549,7 +6983,7 @@ with col_ctrl:
             for i, o in enumerate(st.session_state.selection):
                 row = st.container(key=f"sel_row_{i}")
                 with row:
-                    st.markdown(f"- {describe(o)}")
+                    st.markdown(f"- {display_labels(describe(o))}")
                     if st.button("✕", key=f"sel_remove_{i}", help="Remove from selection"):
                         push_undo()
                         remove_selection_item(i)
@@ -6610,6 +7044,20 @@ if not IS_PRACTICE:
     )
 diagram_panel = col_map.container(key="diagram_panel")
 with diagram_panel:
+    if (NEW_TOOLS_PREVIEW and QUESTION.get("question_id") == st.query_params.get("review_item")
+            and st.query_params.get("labels") == "1" and QUESTION.get("preview_edges")
+            and st.session_state.get("labeled_preview_item") != QUESTION["question_id"]):
+        model = st.session_state.res_map
+        visible_edges = {}
+        for edge in model.edges:
+            for option in edge_options(edge):
+                endpoints = frozenset(v.num for v in edgesel_endpoints(option))
+                visible_edges.setdefault(endpoints, option)
+        for i, endpoints in enumerate(QUESTION["preview_edges"], 1):
+            option = visible_edges.get(frozenset(endpoints))
+            if option is not None:
+                st.session_state.named_edges.append((f"e{i}", option))
+        st.session_state.labeled_preview_item = QUESTION["question_id"]
     display_img = render().resize((DISPLAY_SIDE, DISPLAY_SIDE), Image.Resampling.LANCZOS)
 
     # encode the rendered map + serialize hover geometry, then hand both to the
@@ -6621,11 +7069,21 @@ with diagram_panel:
         f"map_click_{st.session_state.survey_question_index}_"
         f"{question_id_for(QUESTION, st.session_state.survey_question_index)}"
     )
+    shapes = build_hover_shapes()
+    length_mode = tool == "measure" and st.session_state.get("rad_measure") == "length"
+    if length_mode:
+        targets = length_targets()
+        def canvas_point(point):
+            x, y = DrawGraph.V2P(point)
+            return [x * DISPLAY_SIDE / img_size[0], y * DISPLAY_SIDE / img_size[1]]
+        shapes["lengths"] = [{"key": key, "a": canvas_point(a), "b": canvas_point(b),
+                              "owner": id(owner) if owner else None}
+                             for key, (a, b, _, _, owner) in targets.items()]
     coords = geo_canvas(
         _img_b64,
-        build_hover_shapes(),
+        shapes,
         DISPLAY_SIDE,
-        select_type=select_mode.lower(),
+        select_type="length" if length_mode else select_mode.lower(),
         key=canvas_question_key,
     )
 
@@ -6662,7 +7120,7 @@ with diagram_panel:
                     + html.escape(TUTORIAL_BLUE_BOX_GUIDE) + '</div>',
                     unsafe_allow_html=True,
                 )
-            st.info(instruction_text)
+            st.info(display_labels(instruction_text))
 
     if (
         not PRACTICE_CONCEPT_REVIEW
@@ -6673,7 +7131,30 @@ with diagram_panel:
         st.session_state.click_targets = None
         st.session_state.pending_angle_vertex = None
         st.session_state.pending_edge_options = []
-        kind, obj = hit_test_by_mode(coords["x"], coords["y"], select_mode)
+        if length_mode and coords.get("length_key") in targets:
+            a, b, description, edge, _ = targets[coords["length_key"]]
+            push_undo()
+            if edge is not None:
+                name = edge_name(edge)
+                if name is None:
+                    name = next_name("e")
+                    st.session_state.named_edges.append((name, edge))
+                description = f"Length of {name}"
+            picks = dict(st.session_state.get("length_picks") or {})
+            key = coords["length_key"]
+            if key in picks:
+                del picks[key]
+            else:
+                picks[key] = description.removeprefix("Length of ")
+            st.session_state.length_picks = picks
+            st.rerun()
+        if select_mode == "Angle" and not length_mode and "angle_key" in coords:
+            key = coords["angle_key"]
+            obj = next((AngleSel(v, f) for v, f in selectable_angle_targets()
+                        if [f.letter, v.num] == key), None)
+            kind = "angle" if obj is not None else None
+        else:
+            kind, obj = (None, None) if length_mode else hit_test_by_mode(coords["x"], coords["y"], select_mode)
         if obj is not None:
             push_undo()
             if kind != "edge" and deselect_if_selected(obj, coords):
@@ -6721,7 +7202,7 @@ with diagram_panel:
 
     pending_edges = st.session_state.get("pending_edge_options", [])
     if pending_edges:
-        st.caption("Which side of this edge?")
+        st.caption("Choose the region whose full edge you want.")
         for i, edge_obj in enumerate(pending_edges):
             if st.button(edge_obj.text, key=f"edge_side_{i}", use_container_width=True):
                 push_undo()
@@ -6764,4 +7245,4 @@ with col_io:
         st.caption("(results will appear here)")
     else:
         for entry in reversed(st.session_state.log[-25:]):
-            st.markdown(entry)
+            st.markdown(display_labels(entry))
