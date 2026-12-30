@@ -19,11 +19,12 @@ def edge_label_position(draw, start, end, label, font, preferred, stroke_width=2
                                start[1]+t*dy+side*offset*ny))
     width, height = draw._image.size
     def bounds(p):return (p[0]+box[0],p[1]+box[1],p[0]+box[2],p[1]+box[3])
+    obstacles = [q for _, q in placed.values()] + getattr(draw, "_point_marker_boxes", [])
     def score(p):
         b=bounds(p)
         overlap=sum(max(0,min(b[2]+margin,q[2])-max(b[0]-margin,q[0])) *
                     max(0,min(b[3]+margin,q[3])-max(b[1]-margin,q[1]))
-                    for _,q in placed.values())
+                    for q in obstacles)
         overflow=max(0,-b[0])+max(0,-b[1])+max(0,b[2]-width)+max(0,b[3]-height)
         return overlap*10000+overflow*10000+math.dist(p,preferred)
     chosen=min(candidates,key=score)

@@ -21,18 +21,17 @@ class RayEdgeTests(unittest.TestCase):
         self.assertEqual(len(t.intersect(ray,'edges')),2)
         self.assertEqual(len(t.intersect(t.draw(self.point(.5,2),'down'),'edges')),1)
         self.assertEqual(t.intersect(t.draw(self.point(.5,.5),'down'),'edges'),[])
-    def test_ambiguous_vertex_overlap_and_nonray_rejected(self):
+    def test_ambiguous_vertex_and_overlap(self):
         self.assertEqual(t.intersect(t.draw(self.point(1,3),'down'),'edges'),[])
         # A diagonal isn't part of cardinal-ray API. Test a point hit without overlap
         # using a vertical ray through a native triangle's top vertex.
         p=self.point(.5,1.5);self.m.vertices.append(p)
         with self.assertRaisesRegex(ValueError,'passes through a vertex'):t.intersect(t.draw(self.point(.5,3),'down'),'edges')
-        with self.assertRaisesRegex(ValueError,'Select a ray'):t.intersect(t.draw(self.point(.2,0),self.point(1.8,3)),'edges')
-    def test_full_line_and_segment_rejected(self):
-        a,b=self.point(.5,.5),self.point(.5,2.5)
-        for kind in ['full','segment']:
-            with self.assertRaisesRegex(ValueError,'Select a ray'):
-                t.intersect(t.draw(a,b,kind=kind),'edges')
+        with self.assertRaisesRegex(ValueError,'passes through a vertex'):t.intersect(t.draw(self.point(.5,0),self.point(.5,3)),'edges')
+    def test_full_line_and_segment_use_their_drawn_extent(self):
+        a, b = self.point(.5, .5), self.point(.5, 1.5)
+        self.assertEqual(len(t.intersect(t.draw(a, b, kind="segment"), "edges")), 1)
+        self.assertEqual(len(t.intersect(t.draw(a, b, kind="full"), "edges")), 2)
 
     def test_model_dispatch_and_persistent_edge_names(self):
         spec=importlib.util.spec_from_file_location('ray_edge_env','geo_agent/geo_env.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)

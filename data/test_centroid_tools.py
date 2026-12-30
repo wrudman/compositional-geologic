@@ -62,7 +62,7 @@ class CentroidTests(unittest.TestCase):
             spec=importlib.util.spec_from_file_location(name,file);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
         envmod=module('centroid_env',ROOT/'geo_agent/geo_env.py')
         tree=ast.parse((ROOT/'geo_agent/geo_agent.py').read_text())
-        ns={}
+        ns={"geo_env":envmod}
         exec(compile(ast.Module(body=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ('dispatch','_vertex_by_name','_edge_by_name','_line_by_name')],type_ignores=[]),'agent_dispatch','exec'),ns)
         agent=SimpleNamespace(**ns)
         with contextlib.redirect_stdout(io.StringIO()):env=envmod.Env(5,6100,structure_complexity='high')
@@ -84,7 +84,7 @@ class CentroidTests(unittest.TestCase):
 
     def test_human_handlers_retain_points_and_log_geometry(self):
         source=(ROOT/'compositional_survey.py').read_text();tree=ast.parse(source)
-        names={'is_vertex','is_region','is_angle','is_edgesel','sel_sig','next_name','point_name','point_name_with_meta','code_name','finish_vertex','run_tool','_point_coordinates','_vertex_geometry','_tool_output','validate'}
+        names={'is_vertex','is_region','is_angle','is_edgesel','edge_name','sel_sig','next_name','point_name','point_name_with_meta','code_name','finish_vertex','run_tool','_point_coordinates','_vertex_geometry','_tool_output','validate'}
         funcs=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in names]
         class State(dict):
             __getattr__=dict.__getitem__
@@ -93,7 +93,7 @@ class CentroidTests(unittest.TestCase):
         class Rerun(BaseException):pass
         def rerun():raise Rerun()
         recorded=[]
-        ns={'st':SimpleNamespace(session_state=state,rerun=rerun),'T':tools,'Graph':Graph,'IS_PRACTICE':False,
+        ns={'st':SimpleNamespace(session_state=state,rerun=rerun),'T':tools,'map_helpers':tools._engine,'Graph':Graph,'IS_PRACTICE':False,
             'add_to_selection':lambda obj,meta:(state.selection.append(obj),state.selection_meta.append(meta)),
             'add_program':Mock(),'add_log':Mock(),'answer_like_text':lambda r:'centroid',
             'participant_output_for_tool':lambda *a:'centroid found',
@@ -109,5 +109,19 @@ class CentroidTests(unittest.TestCase):
         output=recorded[0][3]
         self.assertEqual(output['point_kind'],'centroid');self.assertEqual(output['source_region'],'A')
         self.assertEqual(output['coordinates'],[1.,1.])
+
+        from sel_types import EdgeSel
+        segment = SimpleNamespace(tail=region.vertices[0], head=region.vertices[1])
+        segment.reverse = None
+        edge = EdgeSel([segment], region, "bottom")
+        state.named_edges = [("e1", edge)]
+        state.selection = [edge]
+        state.selection_meta = [None]
+        self.assertTrue(ns['validate']('find', {'object':'centroid'})[0])
+        with self.assertRaises(Rerun):
+            ns['run_tool']('find', {'object':'centroid'})
+        self.assertEqual(len(state.selection), 1)
+        self.assertPoint(state.selection[0], 1, 0)
+        self.assertEqual(recorded[-1][3]['point_kind'], 'midpoint')
 
 if __name__=='__main__':unittest.main()

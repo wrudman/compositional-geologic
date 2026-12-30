@@ -75,6 +75,31 @@ class CentroidPoint:
         self.num = None
 
 
+def edge_midpoint(edge):
+    """Midpoint of the whole straight edge, including a multi-segment edge."""
+    segments = getattr(edge, "segments", edge)
+    vertices = [v for segment in segments for v in (segment.tail, segment.head)]
+    a, b = max(((a, b) for a in vertices for b in vertices),
+               key=lambda pair: Graph.vecDist(pair[0].p, pair[1].p))
+    x, y = (a.p.x + b.p.x) / 2, (a.p.y + b.p.y) / 2
+    for vertex in vertices:
+        if abs(vertex.p.x - x) < 1e-12 and abs(vertex.p.y - y) < 1e-12:
+            return vertex
+    point = CentroidPoint(x, y, None)
+    point.point_kind = "midpoint"
+    return point
+
+
+def named_edge_midpoint(edge, annotations):
+    point = edge_midpoint(edge)
+    if getattr(point, "point_kind", None) == "midpoint":
+        for annotation in annotations:
+            old = annotation.get("obj")
+            if getattr(old, "point_kind", None) == "midpoint" and old.p.x == point.p.x and old.p.y == point.p.y:
+                return old
+    return point
+
+
 def centroid(region):
     """Area centroid of a simple polygon (including a supported merged region).
 
@@ -113,7 +138,7 @@ def incident_edge_count(vertex, merged_regions=()):
     two (e.g. a T-junction has three incident edges). Workspace unions hide
     internal edges, without mutating the original map topology.
     """
-    if getattr(vertex, "point_kind", None) == "centroid" or not hasattr(vertex, "outarcs"):
+    if getattr(vertex, "point_kind", None) in ("centroid", "midpoint") or not hasattr(vertex, "outarcs"):
         raise ValueError("Select a diagram vertex, not a center point, for incident edge count.")
     merged_sources = [set(getattr(region, "source_faces", (region,)))
                       for region in merged_regions]
@@ -246,6 +271,17 @@ def area_cutting_lines(named_lines):
             if line.get("type") == "extend" or _is_directional_cut(line)}
 
 
+def _piece_geometry(polygons):
+    from taxonomy_geometry_20261112 import centroid, poly_area
+    import math
+
+    fragments = [(poly_area(poly), centroid(poly)) for poly in polygons]
+    area = math.fsum(weight for weight, _ in fragments)
+    center = tuple(math.fsum(weight * point[axis] for weight, point in fragments) / area
+                   for axis in (0, 1))
+    return {"area": area, "centroid": center}
+
+
 def _drawn_cut_pieces(region, lines):
     """Partition into cells, then reconnect across portions beyond the drawn cuts."""
     import math
@@ -314,7 +350,7 @@ def _drawn_cut_pieces(region, lines):
             groups[current] = len(pieces)
             members.append(current)
             stack.extend(neighbors[current])
-        pieces.append({"area": math.fsum(poly_area(cells[n][0]) for n in members),
+        pieces.append({**_piece_geometry(cells[n][0] for n in members),
                        "positive": cells[i][1][0], "labels": set()})
     for i,j,names in barriers:
         if groups[i] != groups[j]:
@@ -328,8 +364,18 @@ def _drawn_cut_pieces(region, lines):
 
 
 def _ordered_cut_pieces(pieces):
-    # Stable participant-facing numbering, independent of edge endpoint order.
-    return {"pieces": sorted(pieces, key=lambda p: (-round(p["area"], 12), p["boundary_lines"]))}
+    # Diagram coordinates increase upward. Round away clipping noise on level cuts.
+    ordered = sorted(pieces, key=lambda p: (-round(p["centroid"][1], 12),
+                                            round(p["centroid"][0], 12)))
+    return {"pieces": [{"boundary_lines": p["boundary_lines"], "area": p["area"]} for p in ordered]}
+
+
+def describe_boundary_count(count, region, start, end, direction, output):
+    noun, verb = {"edges": ("edge", "traversed"), "angles": ("interior angle", "passed")}[output]
+    if count != 1:
+        noun += "s"
+    return (f"**{count} {noun} {verb}** along the boundary of {region}, "
+            f"{direction} from {start} to {end}.")
 
 
 def describe_cut_pieces(result):
@@ -351,7 +397,7 @@ def partition_region_areas(region, lines):
         raise ValueError("Select one region and at least two full lines.")
     if any(_is_directional_cut(line) for line in lines.values()):
         return _ordered_cut_pieces([{"boundary_lines": [name for name in lines if name in p["labels"]],
-                            "area": p["area"]} for p in _drawn_cut_pieces(region, lines)])
+                            "area": p["area"], "centroid": p["centroid"]} for p in _drawn_cut_pieces(region, lines)])
     cuts = []
     for label, line in lines.items():
         if line.get("type") != "extend":
@@ -415,7 +461,7 @@ def partition_region_areas(region, lines):
                 stack.extend(adjacent)
             labels = set().union(*(boundaries[i] for i in component))
             pieces.append({"boundary_lines": [name for name in lines if name in labels],
-                           "area": math.fsum(poly_area(polygons[i]) for i in component)})
+                           **_piece_geometry(polygons[i] for i in component)})
     if not math.isclose(sum(p["area"] for p in pieces), poly_area(boundary), abs_tol=1e-9):
         raise ValueError("Could not verify the total area of the pieces.")
     return _ordered_cut_pieces(pieces)
@@ -476,7 +522,7 @@ def ray_crossed_edges(line):
     return crossed_edges(line)
 
 
-def line_vertices(line, exclude_source_endpoints=False):
+def line_vertices(line, exclude_source_endpoints=False, *, vertices=None):
     """Distinct native map vertices exactly on segment/ray/full line (tol 1e-9).
 
     Exclusion is valid only when draw stored the original edge endpoints.
@@ -504,7 +550,10 @@ def line_vertices(line, exclude_source_endpoints=False):
     if exclude_source_endpoints and (line['type'] == 'extend' or line.get('extension_part')):
         source_span = sorted(((q.x-a.x)*dx + (q.y-a.y)*dy)/length for q in source)
     seen=[];found=[]
-    for vertex in _MAP.vertices:
+    candidates = _MAP.vertices if vertices is None else vertices
+    if vertices is not None and any(v not in _MAP.vertices for v in candidates):
+        raise ValueError("Select diagram vertices.")
+    for vertex in candidates:
         p=vertex.p
         if abs(dx*(p.y-a.y)-dy*(p.x-a.x))/length>1e-9:continue
         t=((p.x-a.x)*dx+(p.y-a.y)*dy)/(length*length)
@@ -515,7 +564,9 @@ def line_vertices(line, exclude_source_endpoints=False):
         elif exclude_source_endpoints and any(math.hypot(p.x-q.x,p.y-q.y)<=1e-9 for q in source):continue
         if any(math.hypot(p.x-q.x,p.y-q.y)<=1e-9 for q in seen):continue
         seen.append(p);found.append((t,vertex))
-    return [v for _,v in sorted(found,key=lambda item:item[0])]
+    if vertices is None:
+        found.sort(key=lambda item: item[0])
+    return [vertex for _, vertex in found]
 
 
 def edges_parallel(first, second):
@@ -1002,6 +1053,28 @@ class AmbiguousMeetingVertex(ValueError):
     """Several vertices satisfy the current meeting-region filters."""
 
 
+def _meeting_vertices(regions, only):
+    if len(regions) < 2:
+        raise ValueError("Meeting-vertex selection requires at least two regions.")
+    common = set(regions[0].vertices)
+    for region in regions[1:]:
+        common.intersection_update(region.vertices)
+    selected = set(regions)
+    seen = set()
+    for v in regions[0].vertices:
+        if v not in common or id(v) in seen:
+            continue
+        seen.add(id(v))
+        if only and {face for face in v.faces if face.bounded} != selected:
+            continue
+        has_outside = any(not f.bounded for f in v.faces)
+        yield v, has_outside
+
+
+def meeting_frame_filter_available(regions):
+    return len({on_frame for _, on_frame in _meeting_vertices(regions, only=True)}) == 2
+
+
 def vertex_overlap(*regions, on_frame=None, only=False):
     """Return the unique shared boundary vertex of all supplied regions.
 
@@ -1011,30 +1084,15 @@ def vertex_overlap(*regions, on_frame=None, only=False):
     None; multiple matches raise an explicit ambiguity error.
     Boundary topology vertices are used, not only geometric corners.
     """
-    if len(regions) < 2:
-        raise ValueError("Meeting-vertex selection requires at least two regions.")
-    common = set(regions[0].vertices)
-    for region in regions[1:]:
-        common.intersection_update(region.vertices)
-    selected = set(regions)
-    candidates = []
-    seen = set()
-    for v in regions[0].vertices:
-        if v not in common or id(v) in seen:
-            continue
-        seen.add(id(v))
-        if only and {face for face in v.faces if face.bounded} != selected:
-            continue
-        has_outside = any(not f.bounded for f in v.faces)
-        if on_frame is None or has_outside == on_frame:
-            candidates.append(v)
+    candidates = [v for v, frame in _meeting_vertices(regions, only)
+                  if on_frame is None or frame == on_frame]
     if not candidates:
         return None
     if len(candidates) > 1:
         labels = ", ".join(str(getattr(r, "letter", "?")) for r in regions)
-        hint = ("Select another region or specify whether the vertex is on the frame."
-                if only else
-                'Select another region, or check “Only the selected regions meet here” if the question excludes other regions.')
+        hint = "The selected regions do not identify a unique vertex."
+        if only and on_frame is None and meeting_frame_filter_available(regions):
+            hint = "Specify whether the vertex is on the frame."
         raise AmbiguousMeetingVertex(
             f"Regions {labels} meet at {len(candidates)} matching vertices. {hint}"
         )
@@ -1400,7 +1458,7 @@ def angle_at(vertex, region):
     Example:
         sort(vertices(A), key=lambda v: angle_at(v, A))
     """
-    if getattr(vertex, "point_kind", None) == "centroid":
+    if getattr(vertex, "point_kind", None) in ("centroid", "midpoint"):
         raise ValueError("A centroid is a point, not a boundary vertex with an interior angle.")
     return Graph.angleAtFace(vertex, region)
 
@@ -1549,7 +1607,7 @@ def regions_at(point):
     Example:
         regions_at(p)
     """
-    if getattr(point, "point_kind", None) == "centroid":
+    if getattr(point, "point_kind", None) in ("centroid", "midpoint"):
         raise ValueError("A centroid is not a contact vertex; select a region for neighbor queries.")
     return [f for f in point.faces if f.bounded]
 

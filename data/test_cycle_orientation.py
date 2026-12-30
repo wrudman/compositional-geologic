@@ -32,14 +32,17 @@ class CycleOrientationTests(unittest.TestCase):
     def test_actual_model_dispatch_and_trace(self):
         spec=importlib.util.spec_from_file_location('cycle_env','geo_agent/geo_env.py')
         m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
-        ns=load_functions('geo_agent/geo_agent.py',{'dispatch','_vertex_by_name','_edge_by_name','_line_by_name'})
+        import sys
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "geo_agent"))
+        from geo_agent import dispatch
         with contextlib.redirect_stdout(io.StringIO()):e=m.Env(5,6100,structure_complexity='high')
         corners=[min(e.res_map.vertices,key=lambda v:(v.p.x,v.p.y)),
                  max(e.res_map.vertices,key=lambda v:(v.p.x,-v.p.y)),
                  max(e.res_map.vertices,key=lambda v:(v.p.x,v.p.y)),
                  min(e.res_map.vertices,key=lambda v:(v.p.x,-v.p.y))]
         labels=[e.point_name(v) for v in corners]
-        result=ns['dispatch'](e,'measure',{'what':'orientation','vertices':labels})
+        result=dispatch(e,'cycle',{'operation':'orientation','vertices':labels})
         self.assertIn('Counterclockwise',result)
         self.assertTrue(all(label in e.tool_calls[-1]['input'] for label in labels))
         self.assertFalse(e.selection)
@@ -56,8 +59,8 @@ class CycleOrientationTests(unittest.TestCase):
         def finish(tool,call,result,**kw):
             out.append((call,result));raise Rerun()
         ns.update(finish=finish,code_name=lambda v:'v'+str(next(i for i,x in enumerate(p,1) if x is v)))
-        self.assertTrue(ns['validate']('measure',{'what':'orientation'})[0])
-        with self.assertRaises(Rerun):ns['run_tool']('measure',{'what':'orientation'})
+        self.assertTrue(ns['validate']('cycle',{'what':'orientation'})[0])
+        with self.assertRaises(Rerun):ns['run_tool']('cycle',{'what':'orientation'})
         self.assertEqual(out,[('measure(v1, v2, v3, v4, v5, what="orientation")','Counterclockwise')])
 
 if __name__=='__main__':unittest.main()

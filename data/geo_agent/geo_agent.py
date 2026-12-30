@@ -118,8 +118,8 @@ TOOLS = [
         "function": {
             "name": "find",
             "description": (
-                "Find a described vertex, edge, or region centroid.\n\n"
-                "With object=\"centroid\": find the area centroid of each distinct selected region, labeled c1, c2, etc. These are points usable in distance, sort, draw and orientation, not boundary vertices or angles.\n\n"
+                "Find a described vertex, edge, region centroid, or edge midpoint.\n\n"
+                "With object=\"centroid\": pass one or more distinct named edges for their midpoints (m1, m2, etc.) in selection order or find the area centroid of each distinct selected region, labeled c1, c2, etc. These are points usable in distance, sort, draw and orientation, not boundary vertices or angles.\n\n"
                 "Returns a vertex (or, with which=\"all\", every vertex).\n\n"
                 "ONE REGION            -> a corner of it, chosen by `which`:\n"
                 "    \"all\", \"leftmost\", \"rightmost\", \"topmost\", \"bottommost\",\n"
@@ -127,7 +127,7 @@ TOOLS = [
                 "THE FRAME (\"frame\")   -> a frame corner, chosen by `which`:\n"
                 "    \"all\", \"top_left\", \"top_right\", \"bottom_left\", \"bottom_right\"\n"
                 "TWO OR MORE REGIONS   -> the unique vertex where exactly those labeled regions meet\n"
-                "                         (omit on_frame for either location, or select true or false).\n\n"
+                "                         (use on_frame only if matches occur both on and off the frame).\n\n"
                 "With object=\"edge\": supply two named diagram vertices in objs to find their existing edge, or find a shared boundary. For two matching edges, use left/right or upper/lower when clearly separated. For a frame edge, supply one region and frame_side. "
                 "A returned edge can contain several collinear topology "
                 "segments but behaves as one question-level edge.\n\n"
@@ -145,7 +145,7 @@ TOOLS = [
                     "position": {"type": "string", "enum": ["left","right","upper","lower"], "description": "Choose by position when two edges match."},
                     "objs": {
                         "type": "array", "items": {"type": "string"},
-                        "description": "Region letters, or two named vertices such as ['v1','v2'] for an edge. "
+                        "description": "Region letters, named edges for midpoints, or two named vertices such as ['v1','v2'] for an edge. "
                                        "Use ['frame'] to find frame vertices.",
                     },
                     "object": {
@@ -162,7 +162,7 @@ TOOLS = [
                     "on_frame": {
                         "type": "boolean",
                         "description": "For two or more regions: whether the meeting "
-                                       "point lies on the frame. Omit to allow either location.",
+                                       "point lies on the frame. Supply only when there are matches both on and off the frame.",
                     },
                 },
                 "required": ["objs"],
@@ -262,11 +262,12 @@ TOOLS = [
             "description": (
                 "Find the regions or vertices on a drawn path, or count proper edge crossings. "
                 "Frame edges, endpoint touches, and overlaps do not count as crossings. "
-                "For edge extensions the vertex query excludes the entire original edge."
+                "For target vertices, supply one or more distinct diagram vertex labels to test."
             ),
             "parameters": {
                 "type": "object",
                 "properties": {
+                    "vertices": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": True},
                     "line": {"type": "string", "description": "Line name, e.g. 'L1'."},
                     "target": {
                         "type": "string",
@@ -337,7 +338,7 @@ TOOLS = [
                     "regions": {"type": "array", "uniqueItems": True, "items": {"type": "string"}},
                     "vertices": {
                         "type": "array", "uniqueItems": True, "items": {"type": "string"},
-                        "description": "Labeled point names (v1 or centroid c1). Centroids support distance and orientation, not interior-angle measurement or incident edge count.",
+                        "description": "Labeled point names (v1, midpoint m1, or centroid c1). Centroids support distance and orientation, not interior-angle measurement or incident edge count.",
                     },
                     "edges": {"type":"array","uniqueItems":True,"items":{"type":"string"},"description":"Named edges for length or point-to-edge distances."},
                     "lines": {"type":"array","uniqueItems":True,"items":{"type":"string"},"description":"Existing edge extensions for cutting an area. For length, select drawn segments or individual added portions, e.g. L1/left, L1/right, L1/up or L1/down."},
@@ -366,6 +367,7 @@ TOOLS = [
                 "by:\n"
                 "    \"angle\"       saved angle objects by interior angle\n"
                 "    \"area\"        regions, by area\n"
+                "    \"neighbor_count\" regions, fewest to most neighbors including point contacts\n"
                 "    \"left_right\"  points, left to right\n"
                 "    \"top_bottom\"  points, top to bottom\n"
                 "    \"distance\"    points, by distance from `reference` (a point)\n\n"
@@ -380,7 +382,7 @@ TOOLS = [
                 "properties": {
                     "by": {
                         "type": "string",
-                        "enum": ["angle", "area", "edge_length", "left_right", "top_bottom", "distance", "edge_count", "center_left_right", "center_top_bottom"],
+                        "enum": ["angle", "area", "edge_length", "left_right", "top_bottom", "distance", "edge_count", "neighbor_count", "center_left_right", "center_top_bottom"],
                     },
                     "edges": {"type": "array", "items": {"type": "string"}, "minItems": 2, "uniqueItems": True, "description": "Two or more edge labels for by=edge_length, ordered shortest to longest."},
                     "regions": {"type": "array", "minItems": 2, "uniqueItems": True, "items": {"type": "string"}},
@@ -419,7 +421,7 @@ TOOLS.append({
                 "vertices": {"type": "array", "items": {"type": "string"}},
                 "regions": {"type": "array", "items": {"type": "string"}},
                 "direction": {"type": "string", "description": "For trace_boundary only. Defaults to clockwise.", "enum": ["clockwise", "counterclockwise", "left", "right"]},
-                "output": {"type": "string", "description": "For trace_boundary only. Defaults to directions (the left/right sequence).", "enum": ["directions", "vertices", "angles"]},
+                "output": {"type": "string", "description": "For trace_boundary only. Use edges for the number of traversed edges. Defaults to directions (the left/right sequence).", "enum": ["directions", "edges", "vertices", "angles"]},
             },
             "required": ["operation"],
             "if": {"properties": {"operation": {"const": "orientation"}}},
@@ -437,6 +439,8 @@ def _vertex_by_name(env, name):
     points = list(env.res_map.vertices) + [a["obj"] for a in env.annotations if "obj" in a]
     for v in points:
         if env.point_names.get(id(v)) == name:
+            if geo_env.union_helpers.vertex_inside_union(v, env._consumed_to_union_map()):
+                raise ValueError(f"{name} is inside a merged region. Clear that union to use it again.")
             return v
     raise ValueError(f"No vertex named {name!r}. Find and label it first with find_vertex.")
 
@@ -450,14 +454,10 @@ def _line_by_name(env, name):
 
 def _select_angles(env, pairs):
     resolved = []
-    unions = env._consumed_to_union_map()
     for region, label in pairs:
         face = env.region(region)
         vertex = _vertex_by_name(env, label)
-        if vertex not in face.trueVertices or any(
-            all(unions.get(id(source)) is union["face"] for source in vertex.faces)
-            for union in env.unions
-        ):
+        if vertex not in face.trueVertices:
             raise ValueError(f"{label} is not a selectable corner of {region}.")
         resolved.append((vertex, face))
     for vertex, face in resolved:
@@ -485,7 +485,14 @@ def dispatch(env, name, args):
                 raise ValueError("Choose true or false for on_frame, or omit it.")
         if args.get("object") == "centroid":
             if set(args) - {"objs", "object"}:
-                raise ValueError("Find Center accepts only a selection of regions.")
+                raise ValueError("Select one or more edges or one or more regions for Find Center.")
+            if any(label.startswith("e") and label[1:].isdigit() for label in objs):
+                if len(set(objs)) != len(objs):
+                    raise ValueError("Select each edge only once.")
+                edges = [_edge_by_name(env, label) for label in objs]
+                for edge in edges:
+                    env.select_edge(edge)
+                return env.run("centroid", {})
             if not objs or any(r in ("frame", "Outside") for r in objs):
                 raise ValueError("Select one or more bounded regions for centroids.")
             regions = [env.region(label) for label in objs]
@@ -500,7 +507,7 @@ def dispatch(env, name, args):
                 raise ValueError("Unsupported Find Edge option: " + ", ".join(sorted(unsupported)))
             if len(objs) < 2 and not args.get("frame_side"):
                 raise ValueError("Select regions sharing an edge, or one region and a frame_side.")
-            if any(re.fullmatch(r"[vcr]\d+", name) for name in objs):
+            if any(re.fullmatch(r"[vcmr]\d+", name) for name in objs):
                 if len(objs) != 2 or set(args) - {"object", "objs"}:
                     raise ValueError("Select two endpoints without region filters.")
                 vertices = [_vertex_by_name(env, name) for name in objs]
@@ -525,6 +532,8 @@ def dispatch(env, name, args):
         if len(regions) >= 2:
             if args.get("only") is False:
                 raise ValueError("Find Vertex requires exactly the selected labeled regions.")
+            if "on_frame" in args and not geo_env.map_helpers.meeting_frame_filter_available(regions):
+                raise ValueError("Use on_frame only when matches occur both on and off the frame.")
             vertex = geo_env.T.find(*regions, object="vertex", only=True, on_frame=args.get("on_frame"))
             if vertex is None:
                 raise ValueError("No vertex matches the selected regions and frame setting.")
@@ -542,7 +551,7 @@ def dispatch(env, name, args):
         obj = args.get("obj")
         if not isinstance(obj, str) or not obj:
             raise ValueError("Select one region, vertex, or named edge.")
-        if re.fullmatch(r"c[0-9]+", obj) or re.fullmatch(r"c[0-9]+", str(args.get("start", ""))):
+        if re.fullmatch(r"[cm][0-9]+", obj) or re.fullmatch(r"[cm][0-9]+", str(args.get("start", ""))):
             raise ValueError("Select a diagram vertex to find neighboring regions.")
         ccw = args.get("go_counterclockwise", False)
         ordered = args.get("kind") == "ordered"
@@ -627,8 +636,18 @@ def dispatch(env, name, args):
     if name == "intersect":
         line = _line_by_name(env, args["line"])
         target = args.get("target", "faces")
-        if target not in ("faces", "vertices", "edges") or args.keys() - {"line", "target"}:
+        allowed = {"line", "target", "vertices"} if target == "vertices" else {"line", "target"}
+        if target not in ("faces", "vertices", "edges") or args.keys() - allowed:
             raise ValueError("Choose faces, vertices, or edges for one drawn line.")
+        if target == "vertices":
+            labels = args.get("vertices")
+            if not isinstance(labels, list) or not labels or not all(isinstance(v, str) for v in labels) or len(set(labels)) != len(labels):
+                raise ValueError("Supply one or more distinct diagram vertex labels.")
+            vertices = [_vertex_by_name(env, label) for label in labels]
+            if any(v not in env.res_map.vertices for v in vertices):
+                raise ValueError("Select diagram vertices.")
+            for vertex in vertices:
+                env.select_vertex(vertex)
         return env.run("intersect", {"line": line, "target": target})
 
     if name == "merge":
@@ -657,8 +676,8 @@ def dispatch(env, name, args):
                 raise ValueError("Choose one region and two distinct boundary vertices in start-to-end order.")
             direction = args.get("direction", "clockwise")
             output = args.get("output", "directions")
-            if output not in ("directions", "angles", "vertices"):
-                raise ValueError("Choose directions, angles, or vertices as the trace output.")
+            if output not in ("directions", "edges", "angles", "vertices"):
+                raise ValueError("Choose directions, edges, angles, or vertices as the trace output.")
             env.select_region(regions[0])
             for vertex in vertices:
                 env.select_vertex(_vertex_by_name(env, vertex))
@@ -705,7 +724,7 @@ def dispatch(env, name, args):
             if len(args.get("vertices", [])) != 1 or args.get("regions") or args.get("line"):
                 raise ValueError("Incident edge count requires exactly one diagram vertex.")
             vertex = _vertex_by_name(env, args["vertices"][0])
-            if getattr(vertex, "point_kind", None) == "centroid":
+            if getattr(vertex, "point_kind", None) in ("centroid", "midpoint"):
                 raise ValueError("Select exactly one vertex to count its incident edges.")
             env.select_vertex(vertex)
             return env.run("measure", {"what": what})
@@ -725,7 +744,7 @@ def dispatch(env, name, args):
             field = "angles"
         elif by == "edge_length":
             field = "edges"
-        elif by in ("area", "edge_count", "center_left_right", "center_top_bottom"):
+        elif by in ("area", "edge_count", "neighbor_count", "center_left_right", "center_top_bottom"):
             field = "regions"
         elif by in ("left_right", "top_bottom", "distance"):
             field = "vertices"
@@ -755,7 +774,7 @@ def dispatch(env, name, args):
             for label in args["edges"]:
                 env.select_edge(_edge_by_name(env, label))
             return env.run("sort", {"by": by})
-        if by in ("area", "edge_count", "center_left_right", "center_top_bottom"):
+        if by in ("area", "edge_count", "neighbor_count", "center_left_right", "center_top_bottom"):
             for r in args["regions"]:
                 env.select_region(r)
             return env.run("sort", {"by": by})

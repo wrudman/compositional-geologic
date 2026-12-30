@@ -70,6 +70,9 @@ def find(*objs, object="vertex", which="all", on_frame=None, only=None, position
         find(A, "Outside", object="edge")
     """
     if object == "centroid":
+        if objs and all(hasattr(obj, "segments") or isinstance(obj, (list, tuple)) for obj in objs):
+            points = [_engine.edge_midpoint(edge) for edge in objs]
+            return points[0] if len(points) == 1 else points
         if not objs or any(not _is_region(o) or not o.bounded for o in objs):
             raise ValueError("Select one or more bounded regions for centroid finding.")
         points = [_engine.centroid(region) for region in objs]
@@ -235,11 +238,21 @@ def draw(a, b=None, kind="segment", extension_direction=None):
 # VERB 4 — INTERSECT     (ask a line what it hits)
 # ==============================================================================
 
-def intersect(line, target="faces"):
+def selected_vertices_message(line, selected, hits):
+    count = len(hits)
+    if len(selected) == 1:
+        verb = "lies" if hits else "does not lie"
+        return f"**{selected[0]}** {verb} on {line}."
+    verb = "lies" if count == 1 else "lie"
+    labels = f": **{', '.join(hits)}**" if hits else ""
+    return f"**{count} of {len(selected)} selected vertices** {verb} on {line}{labels}."
+
+
+def intersect(line, target="faces", *, vertices=None):
     """
     target = "faces"       -> regions the line passes through, in travel order
                               (a full/infinite line returns them unordered).
-    target = "vertices"    -> distinct vertices; edge extensions report only vertices outside the original edge
+    target = "vertices"    -> selected diagram vertices lying on the path, in selection order
     target = another line  -> True/False: do the two lines cross?
 
     Examples:
@@ -251,7 +264,9 @@ def intersect(line, target="faces"):
         edges=_engine.crossed_edges(line)
         return [EdgeSel([e],e.leftFace if e.leftFace.bounded else e.reverse.leftFace,"crossed edge") for e in edges]
     if target == "vertices":
-        return _engine.line_vertices(line, exclude_source_endpoints=bool(line.get("source_edge_endpoints")))
+        if not vertices or len(set(map(id, vertices))) != len(vertices):
+            raise ValueError("Select one or more distinct diagram vertices.")
+        return _engine.line_vertices(line, vertices=vertices)
     if target == "faces":
         if isinstance(line, dict) and line.get("type") == "extend":
             return sorted(_engine.regions_crossed(line), key=lambda face: face.letter)
@@ -475,7 +490,12 @@ def edge_length(edge):
     return math.fsum(_engine.dist(e.tail, e.head) for e in unique.values())
 
 
-def sort(items, by, reference=None, *, grouped=False):
+def neighbor_rank_message(regions, contact):
+    rows = ", ".join(f"{r.letter} ({len(neighbors(r, contact))})" for r in regions)
+    return f"Regions from fewest to most neighbors: **{rows}**."
+
+
+def sort(items, by, reference=None, *, grouped=False, contact="both"):
     """
     Put several objects in and get them back in order, smallest -> largest.
     Sort only ranks things that have a numeric size.
@@ -514,6 +534,10 @@ def sort(items, by, reference=None, *, grouped=False):
         key = edge_length
     elif by == "area":
         key = _engine.area
+    elif by == "neighbor_count":
+        if contact not in ("edge", "vertex", "both"):
+            raise ValueError("Choose edge, vertex, or both for neighbor contact.")
+        key = lambda region: len(neighbors(region, contact))
     elif by == "edge_count":
         key = _engine.side_count
     elif by in ("center_left_right", "center_right_left", "center_top_bottom", "center_bottom_top"):
@@ -643,6 +667,8 @@ def _partial_cycle(face, start, end, direction, output):
         vertex = vertices[index]
         if vertex in corners or vertex is end:
             path.append(vertex)
+    if output == "edges":
+        return len(path) - 1
     if output in ("vertices", "angles"):
         return len(path) - 2
     if output == "regions":

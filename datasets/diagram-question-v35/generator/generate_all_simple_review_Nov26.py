@@ -380,13 +380,16 @@ def stream(V,table,need):
    evidence=dict(evidence,**quality);checks=list(checks)+[C067_POLICY]
    if len({a['region'] for a in inputs['angles']}) != 1:return
    checks=list(checks)+['All candidate angles must belong to one region.']
-   q='Which of the following angles is the largest?\n\n'+q.removesuffix(' Which angle is largest?')
+   owner=inputs['angles'][0]['region']
+   q=f'Which of the following interior angles of region {owner} is the largest?\n\n'+q.removesuffix(' Which angle is largest?')
   if cid=='C-065':
    from c065_angle_ranking import assess as assess_angle_ranking,POLICY as C065_POLICY
    quality=assess_angle_ranking(evidence['angles_degrees'])
    if not quality['angle_ranking_acceptable']:return
    if not quality['angle_ranking_preferred'] and rng.random()>=.2:return
    evidence=dict(evidence,**quality);checks=list(checks)+[C065_POLICY]
+   owner=inputs['angles'][0]['region']
+   q=f'Order the following interior angles of region {owner} from smallest to largest.\n\n'+q.removesuffix(' Order these angles from smallest to largest.')
   if cid=='C-063':
    from c063_angle_comparison import assess as assess_angle_gap,POLICY as C063_GAP_POLICY
    quality=assess_angle_gap(evidence['angle_values_degrees'])
@@ -987,7 +990,9 @@ def stream(V,table,need):
     if ratio>getattr(V,'c118_preview_max_ratio',float('inf')):continue
     if on_candidate and rng.random()>=.2:continue
     if ratio>MAX_MIDPOINT_DISTANCE_RATIO+1e-9:continue
-    yield from emit('C-118',len(shared),f'Let v1 be {description}. Consider each edge of region {f.letter} that borders a single labeled region along its entire length. Which neighboring region shares the edge whose midpoint is closest to v1?',min(ds,key=ds.get).letter,[f,rf]+list(ds),{'target_region':f.letter,'reference_region':rf.letter,'reference_vertex_id':ref.num},{'compared_shared_edge_count':len(shared),'target_boundary_edge_count':len(V.cv[f]),'midpoint_distances':{g.letter:d for g,d in ds.items()},'reference_on_candidate_boundary':on_candidate,'second_nearest_ratio':ratio,'reference_location':'interior' if insideframe(ref) else 'frame'},checks=['One shared geometric edge per neighbor; unique closest midpoint.',C118_REFERENCE_POLICY])
+    for corner in ('top left','top right','bottom left','bottom right'):
+     if description==f'the vertex at the {corner} of the overall diagram':description='the '+corner.replace(' ','-')+' corner of the frame'
+    yield from emit('C-118',len(shared),f'Let v1 be {description}. Ignore frame edges. Consider each edge of region {f.letter} that borders a single neighbor along its entire length. Which neighbor shares the edge whose midpoint is closest to v1?',min(ds,key=ds.get).letter,[f,rf]+list(ds),{'target_region':f.letter,'reference_region':rf.letter,'reference_vertex_id':ref.num},{'compared_shared_edge_count':len(shared),'target_boundary_edge_count':len(V.cv[f]),'midpoint_distances':{g.letter:d for g,d in ds.items()},'reference_on_candidate_boundary':on_candidate,'second_nearest_ratio':ratio,'reference_location':'interior' if insideframe(ref) else 'frame'},checks=['One shared geometric edge per neighbor; unique closest midpoint.',C118_REFERENCE_POLICY])
   if want('C-121'):
    group=list(V.edge_ns[f]);k=len(group)
    if k not in pvals('C-121'):continue
@@ -996,7 +1001,7 @@ def stream(V,table,need):
    if vals is None or len(vals)<2 or not distinct(vals.values()):continue
    ordered_lengths=sorted(vals.values());preferred=all(b/a>=1.4 for a,b in zip(ordered_lengths,ordered_lengths[1:]))
    if not preferred and rng.random()>=.2:continue
-   yield from emit('C-121',k,f'Order the regions that share an edge with region {f.letter} by the length of their shared edge, from shortest to longest.',labels(g.letter for g in sorted(vals,key=vals.get)),[f]+group,{'target_region':f.letter,'candidate_regions':[g.letter for g in group],'edge_neighbors':[g.letter for g in group]},{'shared_lengths':{g.letter:l for g,l in vals.items()},'shared_length_ratios_preferred':preferred},feat=None,checks=['All edge-neighbors ranked; no candidate list. Exactly one shared geometric edge per pair; no ties. Prefer adjacent length ratios >=1.4, retaining hard minimum >=1.2.'])
+   yield from emit('C-121',k,f'Order the labeled regions that share an edge with region {f.letter} from shortest to longest shared edge.',labels(g.letter for g in sorted(vals,key=vals.get)),[f]+group,{'target_region':f.letter,'candidate_regions':[g.letter for g in group],'edge_neighbors':[g.letter for g in group]},{'shared_lengths':{g.letter:l for g,l in vals.items()},'shared_length_ratios_preferred':preferred},feat=None,checks=['All edge-neighbors ranked; no candidate list. Exactly one shared geometric edge per pair; no ties. Prefer adjacent length ratios >=1.4, retaining hard minimum >=1.2.'])
  # Interior junction angle ordering and angle direction/size tasks.
  anglepool=[]
  for f in fs:

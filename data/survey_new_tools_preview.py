@@ -14,7 +14,7 @@ GUIDE = {
     "C-017": ("Convexity", "Select the source regions and run Merge. Select the resulting union, then run Measure → convexity."),
     "C-034": ("Point-to-edge distance", "In Measure → Distance, select the named vertices and one reference edge. Run with Closest point on the edge, then select the next edge and run again. Enter a separate vertex ranking for each edge."),
     "C-043": ("Area of cut pieces", "Extend each named edge in both directions, in question order. Select the target region, choose Measure → area → Measure areas of cut pieces, and select the full lines. For one line, choose the sides named in the question. For multiple lines, enter the boundary-line labels of the largest piece."),
-    "C-092": ("Line through vertices", "Extend the specified edge in both directions. Run Intersect on the line with vertices as the target. Check the named candidates individually. Count only the named candidates on the line. The output count refers to all returned vertices and excludes the source endpoints."),
+    "C-092": ("Line through vertices", "Extend the specified edge in both directions. Select the named candidate vertices. In Intersect, choose the drawn line and check which selected vertices lie on it."),
     "C-106": ("Edge extension length", "Choose Measure → length and click the reference edge. Extend each remaining edge to the right, then click its added portion in length mode. Hover shows the portion being measured."),
     "C-107": ("Sort by edge length", "Select the named edges and run Sort → By edge length. Match the output labels to the edges named in the question."),
 }

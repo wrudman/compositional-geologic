@@ -2,6 +2,21 @@
 import tools_human as tools
 
 
+def vertex_inside_union(vertex, consumed):
+    faces = getattr(vertex, "faces", ())
+    if not faces or not consumed:
+        return False
+    owner = consumed.get(id(faces[0]))
+    return owner is not None and all(consumed.get(id(face)) is owner for face in faces)
+
+
+def visible_annotations(annotations, consumed, live_faces):
+    visible_faces = {id(face) for face in live_faces}
+    return [mark for mark in annotations
+            if not (mark["kind"] == "point" and vertex_inside_union(mark.get("obj"), consumed))
+            and not (mark["kind"] == "angle" and id(mark["face"]) not in visible_faces)]
+
+
 def selected_unions(regions, unions):
     return [u for u in unions if any(r is u["face"] for r in regions)]
 

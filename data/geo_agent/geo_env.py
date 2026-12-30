@@ -26,6 +26,7 @@ Usage:
 """
 
 import math
+from point_label_layout import point_label_positions
 from edge_label_layout import edge_label_position
 import os
 import random
@@ -185,7 +186,7 @@ class Env:
             return self.point_names[key]
         if not create:
             return None
-        name = self.next_name("c" if getattr(v, "point_kind", None) == "centroid" else "v")
+        name = self.next_name({"centroid": "c", "midpoint": "m"}.get(getattr(v, "point_kind", None), "v"))
         self.point_names[key] = name
         self.annotations.append({"kind": "point", "p": v.p, "label": name, "obj": v})
         return name
@@ -598,15 +599,13 @@ class Env:
             self.draw_union_label(odraw, union["label_xy"], union["name"], font_big)
 
         # PASS 2 — markers
-        for ann in self.annotations:
+        cmap = self._consumed_to_union_map()
+        visible_annotations = union_helpers.visible_annotations(self.annotations, cmap, self.faces.values())
+        markers = [(DrawGraph.V2P(a["p"]), a.get("label")) for a in visible_annotations if a["kind"] == "point"]
+        odraw._point_marker_boxes = [(x-16, y-16, x+16, y+16) for (x, y), _ in markers]
+        for ann in visible_annotations:
             kind = ann["kind"]
-            if kind == "point":
-                self.highlight_vertex_x(odraw, ann["p"])
-                if ann.get("label"):
-                    px, py = DrawGraph.V2P(ann["p"])
-                    odraw.text((px + 16, py - 32), ann["label"], fill=BLUE, font=font,
-                               stroke_width=2, stroke_fill=(255, 255, 255, 255))
-            elif kind == "line":
+            if kind == "line":
                 a, b = self.line_endpoints_math(ann["line"])
                 pa, pb = DrawGraph.V2P(a), DrawGraph.V2P(b)
                 line_width = 5 if ann["line"]["type"] == "extend" else 6
@@ -637,7 +636,6 @@ class Env:
                                          label=ann.get("label"))
 
         # named edges persist after the selection clears
-        cmap = self._consumed_to_union_map()
         for edge_label, edge_selection in self.named_edges:
             visible = [seg for seg in edge_selection.segments
                        if not self._edge_interior_to_union(seg, cmap)]
@@ -673,6 +671,11 @@ class Env:
             elif is_vertex(o):
                 self.highlight_vertex_x(odraw, o.p, ring=True)
 
+        for ann in visible_annotations:
+            if ann["kind"] == "point":
+                self.highlight_vertex_x(odraw, ann["p"])
+        for label, xy in point_label_positions(odraw, markers, self.img_size, font, 2, 16):
+            odraw.text(xy, label, fill=BLUE, font=font, anchor="mm", stroke_width=2, stroke_fill="white")
         img.alpha_composite(overlay)
         if side:
             return img.convert("RGB").resize((side, side), Image.Resampling.LANCZOS)
@@ -718,7 +721,7 @@ class Env:
         """Vertex keeps previously found points in the buffer; regions/frame are consumed."""
         keep, seen = [], set()
         for o in self.selection:
-            if o == "frame" or is_region(o):
+            if o == "frame" or is_region(o) or (is_edgesel(o) and 'object="centroid"' in call_str):
                 continue
             keep.append(o)
             if is_vertex(o):
@@ -759,13 +762,18 @@ class Env:
                                 "output_text": output_text, "display_text": message})
         return message
 
-    def _ranking_finish(self, call_str, result, by, reference=None):
+    def _ranking_finish(self, call_str, result, by, reference=None, *, contact="both"):
         self.program.append(call_str + "   # smallest -> largest")
         ordered = self.answer_like_text(result)
         edge_groups = [[self.code_name(item) for item in group]
-                       for group in T.sort(result, by=by, reference=reference, grouped=True)]
+                       for group in T.sort(result, by=by, reference=reference, grouped=True, contact=contact)]
         ordered = ", ".join(" = ".join(group) for group in edge_groups)
-        message = participant_output_for_tool(self, "sort", call_str, result, ordered)
+        if by == "neighbor_count":
+            message = T.neighbor_rank_message(result, contact)
+        elif by == "distance":
+            message = f"Points from nearest to farthest from {self.code_name(reference)}: **{ordered}**."
+        else:
+            message = participant_output_for_tool(self, "sort", call_str, result, ordered)
         self.log.append(message)
         self.tool_calls.append({"tool": "sort", "input": call_str,
                                 "output_text": ordered, "display_text": message})
@@ -903,6 +911,12 @@ class Env:
         try:
             # ---- CENTROID (Find mode) ----
             if tool == "centroid":
+                if s["edges"] and not (s["regions"] or s["frame"] or s["angles"]):
+                    points = [map_helpers.named_edge_midpoint(edge, self.annotations) for edge in s["edges"]]
+                    labels = ", ".join(self.edge_name(edge) for edge in s["edges"])
+                    call = f'find({labels}, object="centroid")'
+                    result = points[0] if len(points) == 1 else points
+                    return self._finish_vertex(call, result, "find")
                 if not s["regions"] or s["frame"] or s["edges"] or s["angles"]:
                     raise ValueError("Select one or more regions to find centroids.")
                 points = []
@@ -1010,11 +1024,15 @@ class Env:
                     return message
                 if modes.get("target") == "vertices":
                     T.setup(self.res_map)
-                    result=T.intersect(line,"vertices")
+                    vertices = s["vertices"]
+                    result = T.intersect(line, "vertices", vertices=vertices)
+                    labels = [self.code_name(v) for v in vertices]
+                    hits = [self.code_name(v) for v in result]
                     self.annotations = [a for a in self.annotations if not a.get("intersection_marker")]
-                    self.annotations.extend({"kind": "point", "p": v.p, "intersection_marker": True} for v in result)
-                    return self._finish(tool, f'intersect({lname}, "vertices")', len(result), visualize=False,
-                                        message=f"Number of vertices on {lname}: {len(result)}.")
+                    self.annotations.extend({"kind": "point", "p": v.p, "obj": v, "intersection_marker": True} for v in result)
+                    call = f'intersect({lname}, "vertices", vertices=[{", ".join(labels)}])'
+                    return self._finish(tool, call, len(result), visualize=False,
+                                        message=T.selected_vertices_message(lname, labels, hits))
                 if modes.get("target") == "faces":
                     result = T.intersect(line, "faces")
                     return self._finish(tool, f'intersect({lname}, "faces")',
@@ -1094,7 +1112,11 @@ class Env:
                     value = T.measure(face, start, end, what=w, direction=direction, output=output)
                     names = ", ".join(self.code_name(obj) for obj in (face, start, end))
                     call = f'measure({names}, what="partial_cycle", direction={direction!r}, output={output!r})'
-                    return self._finish(tool, call, value, visualize=False)
+                    message = None
+                    if output in ("edges", "angles"):
+                        message = map_helpers.describe_boundary_count(
+                            value, self.code_name(face), self.code_name(start), self.code_name(end), direction, output)
+                    return self._finish(tool, call, value, visualize=False, message=message)
                 if w == "area" and modes.get("line"):
                     if s["n"]!=1 or len(s["regions"])!=1:
                         raise ValueError("Select one region and one full line.")
@@ -1226,11 +1248,13 @@ class Env:
                     result = T.sort(angles, by="angle")
                     arg = ", ".join(self.angle_name(a) for a in angles)
                     return self._ranking_finish(f'sort([{arg}], by="angle")', result, "angle")
-                elif by in ("area", "edge_count", "center_left_right", "center_top_bottom"):
+                elif by in ("area", "edge_count", "neighbor_count", "center_left_right", "center_top_bottom"):
                     regs = list(s["regions"])
-                    result = T.sort(regs, by=by)
+                    contact = "both"
+                    result = T.sort(regs, by=by, contact=contact)
+                    option = f', contact="{contact}"' if by == "neighbor_count" else ""
                     arg = ", ".join(o.letter for o in regs)
-                    return self._ranking_finish(f'sort([{arg}], by="{by}")', result, by)
+                    return self._ranking_finish(f'sort([{arg}], by="{by}"{option})', result, by, contact=contact)
                 elif by == "edge_length":
                     edges = list(s["edges"])
                     result = T.sort(edges, by="edge_length")
@@ -1333,6 +1357,11 @@ def participant_output_for_tool(env, tool, call_str, result, output_text=None):
     emphasized_list = f"**{shown_as_list}**"
 
     if 'object="centroid"' in call_str:
+        if call_str.startswith("find(e"):
+            labels = call_str[5:].split(', object=')[0].split(", ")
+            points = result if isinstance(result, list) else [result]
+            return "Found and labeled " + natural_join(
+                f"{env.code_name(point)} as the midpoint of {edge}" for edge, point in zip(labels, points)) + "."
         points = result if isinstance(result, list) else [result]
         return "Found and labeled " + "; ".join(
             f"{env.code_name(p)} as the centroid of Region {p.source_region.letter}"
@@ -1492,7 +1521,6 @@ def participant_output_for_tool(env, tool, call_str, result, output_text=None):
             "area": "Regions from smallest to largest by area",
             "left_right": "Vertices from left to right",
             "edge_length": "Edges from shortest to longest",
-            "distance": "Vertices from nearest to farthest",
         }.get(by, "Sorted objects")
         return f"{lead}: {emphasized}."
 

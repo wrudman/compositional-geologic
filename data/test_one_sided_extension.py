@@ -52,7 +52,10 @@ class ExtensionTests(unittest.TestCase):
   env.select_edge(EdgeSel([edge],None,'example'))
   msg=env.run('draw line',{'style':'full line','extension_direction':'right'})
   self.assertIn('Extended edge',msg);self.assertEqual(env.lines[-1][1]['type'],'segment')
-  ns=load_functions('geo_agent/geo_agent.py',{'dispatch','_line_by_name'})
-  msg=ns['dispatch'](env,'measure',{'what':'extension','line':env.lines[-1][0]})
+  import sys
+  from pathlib import Path
+  sys.path.insert(0, str(Path(__file__).resolve().parent / "geo_agent"))
+  from geo_agent import dispatch
+  msg=dispatch(env,'measure',{'what':'length','lines':[env.lines[-1][0]+'/right']})
   self.assertNotIn('could not',msg);self.assertNotIn('error',env.tool_calls[-1])
 if __name__=='__main__':unittest.main()

@@ -85,10 +85,11 @@ class MapView:
         if any(x<-EPS or x>1+EPS for x in ahead):return 0
         ts=[(side-p[k])/d[k] for k in [0,1] if abs(d[k])>EPS for side in [0,1] if (side-p[k])/d[k]>EPS]
         return min(ts) if ts else 0
-    def boundary_order(self,f,start,point_contacts=False):
+    def boundary_order(self,f,start,point_contacts=False,first_edge_start=False):
         boundary=self.bound[f];i=boundary.index(start);ordered=f.edges[i:]+f.edges[:i];result=[]
-        for e in ordered:
-            if point_contacts:
+        for j,e in enumerate(ordered+([ordered[0]] if point_contacts and first_edge_start else [])):
+            if j==len(ordered):return_count=len(result)
+            if point_contacts and not (first_edge_start and j==0):
                 arcs=sorted(e.tail.outarcs,key=lambda a:math.atan2(a.head.p.y-e.tail.p.y,a.head.p.x-e.tail.p.x))
                 incoming=next(x for x in f.edges if x.head is e.tail);cursor=arcs.index(incoming.reverse);stop=arcs.index(e)
                 for _ in range(len(arcs)):
@@ -98,9 +99,11 @@ class MapView:
                         name=other.letter if other.bounded else 'Outside'
                         if not result or result[-1]!=name:result.append(name)
                     cursor=(cursor+1)%len(arcs)
+            if j==len(ordered):
+                if len(result)>return_count and result[-1]==result[0]:result.pop()
+                break
             other=e.reverse.leftFace;name=other.letter if other.bounded else 'Outside'
             if not result or result[-1]!=name:result.append(name)
-        if len(result)>1 and result[0]==result[-1]:result.pop()
         return result
 
 def spaced_subset(values,n,minimum=0.0,ratio=None):

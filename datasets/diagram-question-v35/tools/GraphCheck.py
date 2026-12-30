@@ -76,13 +76,27 @@ def EdgesCheck(vertices,edges,faces):
             ea = geometric_edges[i]
             eb = geometric_edges[j]
             if (not(EdgesMeet(ea,eb)) and
-                Graph.crossLines(ea.tail.p, ea.head.p,
-                                 eb.tail.p, eb.head.p)):
+                SegmentsIntersect(ea, eb)):
                 print("Edges Cross", i, j)
                 Graph.ShowEdge(ea)
                 Graph.ShowEdge(eb)
                 return False
     return True
+
+def SegmentsIntersect(ea, eb):
+    """Finite segments can intersect only where their coordinate ranges overlap."""
+    for axis in ("x", "y"):
+        a, b = sorted(getattr(v.p, axis) for v in (ea.tail, ea.head))
+        c, d = sorted(getattr(v.p, axis) for v in (eb.tail, eb.head))
+        if b < c or d < a:
+            return False
+    def side(p, q, r):
+        return (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x)
+
+    a, b = ea.tail.p, ea.head.p
+    c, d = eb.tail.p, eb.head.p
+    return side(a, b, c) * side(a, b, d) <= 0 and side(c, d, a) * side(c, d, b) <= 0
+
 
 def EdgeCheck(e,vertices,edges,faces):
     if e.tail not in vertices:

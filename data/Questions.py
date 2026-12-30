@@ -1346,8 +1346,6 @@ def Question30Compute(face, start, counterclockwise):
             answer.append(neighbor)
     if not counterclockwise:
         answer.reverse()
-    if len(answer) > 1 and answer[0] == answer[-1]:
-        answer.pop()
     return answer
 
 

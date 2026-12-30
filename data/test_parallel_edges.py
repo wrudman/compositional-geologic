@@ -5,6 +5,7 @@ import io
 from types import SimpleNamespace
 import unittest
 import tools_human as tools
+from map_helpers import edges_parallel
 from sel_types import EdgeSel
 from test_point_edge_distance import segment
 from test_incident_edge_count import load_functions
@@ -16,14 +17,14 @@ class ParallelTests(unittest.TestCase):
                            (segment((0,0),(0,2)),False),
                            (segment((3,0),(4,0)),False),
                            (segment((0,1),(2,2)),False)]:
-            self.assertIs(tools.measure(a,b,what='parallel'),expected)
+            self.assertIs(edges_parallel(a,b),expected)
         diagonal=segment((0,0),(2,2))
-        self.assertTrue(tools.measure(diagonal,segment((1,2),(3,4)),what='parallel'))
+        self.assertTrue(edges_parallel(diagonal,segment((1,2),(3,4))))
         for b in [segment((0,0),(0,0)),EdgeSel([],None,'empty'),
                   EdgeSel([segment((0,0),(1,0)),segment((1,0),(1,1))],None,'bent')]:
-            with self.assertRaises(ValueError):tools.measure(a,b,what='parallel')
+            with self.assertRaises(ValueError):edges_parallel(a,b)
         chain=EdgeSel([segment((0,0),(1,0)),segment((1,0),(2,0))],None,'straight')
-        self.assertTrue(tools.measure(chain,segment((0,1),(1,1)),what='parallel'))
+        self.assertTrue(edges_parallel(chain,segment((0,1),(1,1))))
 
     def test_model_dispatch_and_trace(self):
         spec=importlib.util.spec_from_file_location('parallel_env','geo_agent/geo_env.py')
@@ -33,9 +34,10 @@ class ParallelTests(unittest.TestCase):
         face=next(f for f in e.res_map.faces if f.bounded)
         first=EdgeSel([face.edges[0]],face,'first');second=EdgeSel([face.edges[1]],face,'second')
         e.select_edge(first);e.select_edge(second);labels=[e.edge_name(x) for x in (first,second)];e.clear_selection()
-        msg=ns['dispatch'](e,'measure',{'what':'parallel','edges':labels})
-        self.assertIn('parallel?',msg);self.assertIn('Yes' if tools.measure(first,second,what='parallel') else 'No',msg)
-        self.assertFalse(e.selection);self.assertEqual(e.tool_calls[-1]['tool'],'measure')
+        with self.assertRaises(ValueError):
+            ns['dispatch'](e,'measure',{'what':'parallel','edges':labels})
+        with self.assertRaises(ValueError):
+            tools.measure(first,second,what='parallel')
         with self.assertRaises(ValueError):ns['dispatch'](e,'measure',{'what':'parallel','edges':labels[:1]})
 
     def test_survey_handler(self):
@@ -47,8 +49,6 @@ class ParallelTests(unittest.TestCase):
         load_functions('compositional_survey.py',{'validate','sel_sig','is_vertex','is_region','is_angle','is_edgesel','run_tool'},ns)
         def finish(tool,call,value,**kw):out.append((call,value));raise Rerun()
         ns.update(finish=finish,code_name=lambda x:'e1' if x is a else 'e2')
-        self.assertTrue(ns['validate']('measure',{'what':'parallel'})[0])
-        with self.assertRaises(Rerun):ns['run_tool']('measure',{'what':'parallel'})
-        self.assertEqual(out,[('measure(e1, e2, what="parallel")',True)])
+        self.assertFalse(ns['validate']('measure',{'what':'parallel'})[0])
 
 if __name__=='__main__':unittest.main()

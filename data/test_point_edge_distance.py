@@ -36,16 +36,19 @@ class PointEdgeDistanceTests(unittest.TestCase):
     def test_model_dispatch_and_trace(self):
         spec=importlib.util.spec_from_file_location('point_edge_env','geo_agent/geo_env.py')
         m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
-        ns=load_functions('geo_agent/geo_agent.py',{'dispatch','_vertex_by_name','_edge_by_name','_line_by_name'})
+        import sys
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "geo_agent"))
+        from geo_agent import dispatch
         with contextlib.redirect_stdout(io.StringIO()):e=m.Env(5,6100,structure_complexity='high')
         face=next(f for f in e.res_map.faces if f.bounded)
         edge=EdgeSel([face.edges[0]],face,'test');e.select_edge(edge);label=e.edge_name(edge);e.clear_selection()
         p=face.vertices[2];name=e.point_name(p)
         expected=round(tools.measure(p,edge,what='distance'),4)
-        msg=ns['dispatch'](e,'measure',{'what':'distance','vertices':[name],'edge':label})
+        msg=dispatch(e,'measure',{'what':'distance','vertices':[name],'edge':label})
         self.assertIn(str(expected),msg);self.assertIn(label,e.tool_calls[-1]['input'])
         self.assertFalse(e.selection)
-        with self.assertRaises(ValueError):ns['dispatch'](e,'measure',{'what':'distance','vertices':[name,name],'edge':label})
+        with self.assertRaises(ValueError):dispatch(e,'measure',{'what':'distance','vertices':[name,name],'edge':label})
 
     def test_survey_validation_and_handler(self):
         class State(dict):__getattr__=dict.__getitem__

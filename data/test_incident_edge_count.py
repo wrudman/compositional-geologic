@@ -51,19 +51,20 @@ class IncidentCountTests(unittest.TestCase):
     def test_model_dispatch_schema_and_numeric_trace(self):
         spec=importlib.util.spec_from_file_location('incident_env',ROOT/'geo_agent/geo_env.py')
         envmodule=importlib.util.module_from_spec(spec);spec.loader.exec_module(envmodule)
-        ns=load_functions(ROOT/'geo_agent/geo_agent.py',{'dispatch','_vertex_by_name','_edge_by_name','_line_by_name'})
+        import sys
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "geo_agent"))
+        from geo_agent import TOOLS, dispatch
         with contextlib.redirect_stdout(io.StringIO()):env=envmodule.Env(5,6100,structure_complexity='high')
         v=min(env.res_map.vertices,key=lambda v:(v.p.x,v.p.y));label=env.point_name(v)
         expected=engine.incident_edge_count(v)
-        msg=ns['dispatch'](env,'measure',{'what':'incident_edge_count','vertices':[label]})
+        msg=dispatch(env,'measure',{'what':'incident_edge_count','vertices':[label]})
         self.assertIn(str(expected),msg);self.assertIn('incident',msg)
         self.assertEqual(env.tool_calls[-1]['tool'],'measure');self.assertEqual(env.tool_calls[-1]['output_text'],str(expected))
         self.assertFalse(env.selection)
         env.undo();self.assertFalse(env.tool_calls)
-        with self.assertRaises(ValueError):ns['dispatch'](env,'measure',{'what':'incident_edge_count','vertices':[label,label]})
-        tree=ast.parse((ROOT/'geo_agent/geo_agent.py').read_text())
-        schemas=ast.literal_eval(next(n.value for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='TOOLS' for t in n.targets)))
-        measure=next(s['function'] for s in schemas if s['function']['name']=='measure')
+        with self.assertRaises(ValueError):dispatch(env,'measure',{'what':'incident_edge_count','vertices':[label,label]})
+        measure = next(s['function'] for s in TOOLS if s['function']['name'] == 'measure')
         self.assertIn('incident_edge_count',measure['parameters']['properties']['what']['enum'])
 
     def test_human_validation_execution_and_trace(self):

@@ -76,12 +76,17 @@ class MergeTests(unittest.TestCase):
         self.assertIs(state['unions'][0]['face'], old)
         self.assertEqual(state['union_consumed'], [a, b])
 
-    def test_survey_rejects_second_union_or_disconnected_extension(self):
+    def test_survey_keeps_second_union_and_rejects_disconnected_extension(self):
         a, b, c, d = grid(4, 1)
         old = tools.merge(a, b)
         record = {'face': old, 'name': 'U', 'pair': (a, b)}
-        with self.assertRaisesRegex(ValueError, 'Only one union'):
-            survey.prepare_merge((c, d), [record])
+        state = {'unions': [record], 'union_consumed': [a, b], 'annotations': []}
+        face, sources, existing = survey.prepare_merge((c, d), state['unions'])
+        self.assertIsNone(existing)
+        second = {'face': face, 'name': 'U2', 'pair': sources}
+        survey.replace_union(state, second, existing)
+        self.assertEqual(state['unions'], [record, second])
+        self.assertEqual(set(state['union_consumed']), {a, b, c, d})
         with self.assertRaisesRegex(ValueError, 'shared edges'):
             survey.prepare_merge((old, d), [record])
         self.assertEqual(old.area, 2)
