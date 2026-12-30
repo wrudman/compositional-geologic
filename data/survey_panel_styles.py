@@ -66,9 +66,6 @@ def question_paragraphs(text):
                     edges = [rename(sentence) for sentence in edges]
                     rest = rename(rest)
                 groups.append(". ".join(vertices) + ".")
-            edges = [re.sub(r"the edge of region ([A-Z]) that meets region ([A-Z])$",
-                            r"the edge shared by regions \1 and \2", sentence)
-                     for sentence in edges]
             if edges:
                 groups.append(". ".join(edges) + ".")
             return groups + [rest]

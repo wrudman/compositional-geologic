@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import Bounds,LinearConstraint,milp
 from scipy.sparse import coo_matrix
+from shared_edge_wording import clarify_shared_edges
 from reference_label_numbering import internal
 from review_answer_sampling import categories,classify,category_weights
 from unique_diagram_policy_Dec03 import signature
@@ -60,6 +61,7 @@ def prepare(item,root,graph=None):
  if x['condition_id']=='C-106':
   from c106_edge_locators import apply_edge_descriptions
   apply_edge_descriptions(x,graph)
+ clarify_shared_edges(x,graph)
  x['diagram_signature']=signature(graph);x['layout_metadata']=describe(graph,x)
  if x['layout_metadata']['region_count']!=x['region_count']:raise ValueError('Recorded region count does not match graph')
  x['answer_quota_category']=primary(x)

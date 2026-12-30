@@ -983,10 +983,14 @@ def _line_endpoints(line):
 # Return a single point (vertex) on the diagram.
 # ==============================================================================
 
-def vertex_overlap(*regions, on_frame=None):
+class AmbiguousMeetingVertex(ValueError):
+    """Several vertices satisfy the current meeting-region filters."""
+
+
+def vertex_overlap(*regions, on_frame=None, only=False):
     """Return the unique shared boundary vertex of all supplied regions.
 
-    Other regions may meet at the same point; they need not be supplied.
+    Set only=True to exclude points incident to other labeled regions.
     Omit on_frame to search both frame and interior points; True/False filters
     whether the point also meets Outside. No match returns
     None; multiple matches raise an explicit ambiguity error.
@@ -997,12 +1001,15 @@ def vertex_overlap(*regions, on_frame=None):
     common = set(regions[0].vertices)
     for region in regions[1:]:
         common.intersection_update(region.vertices)
+    selected = set(regions)
     candidates = []
     seen = set()
     for v in regions[0].vertices:
         if v not in common or id(v) in seen:
             continue
         seen.add(id(v))
+        if only and {face for face in v.faces if face.bounded} != selected:
+            continue
         has_outside = any(not f.bounded for f in v.faces)
         if on_frame is None or has_outside == on_frame:
             candidates.append(v)
@@ -1010,10 +1017,12 @@ def vertex_overlap(*regions, on_frame=None):
         return None
     if len(candidates) > 1:
         labels = ", ".join(str(getattr(r, "letter", "?")) for r in regions)
-        raise ValueError(
-            f"Ambiguous vertex selection: Regions {labels} share "
-            f"{len(candidates)} matching boundary points. "
-            "Specify additional regions or a more precise selection.")
+        hint = ("Select another region or specify whether the vertex is on the frame."
+                if only else
+                'Select another region, or check “Only the selected regions meet here” if the question excludes other regions.')
+        raise AmbiguousMeetingVertex(
+            f"Regions {labels} meet at {len(candidates)} matching vertices. {hint}"
+        )
     return candidates[0]
 
 
@@ -1223,7 +1232,97 @@ def edge_by_meeting(region, *meeting_objects):
     return matches[0]["segments"]
 
 
-def edge_among(*regions):
+def shared_edge_candidates(first, second):
+    """Straight shared runs split at a corner of either region."""
+    corners = set(first.trueVertices) | set(second.trueVertices)
+    edges = first.edges
+    runs = []
+    for i, edge in enumerate(edges):
+        if edge.reverse.leftFace is not second:
+            continue
+        if edge.tail not in corners and edges[i-1].reverse.leftFace is second:
+            continue
+        run = [edge]
+        for offset in range(1, len(edges)):
+            following = edges[(i + offset) % len(edges)]
+            if following.tail in corners or following.reverse.leftFace is not second:
+                break
+            run.append(following)
+        runs.append(run)
+    return runs
+
+
+def edge_from_vertices(first, second):
+    """Match a complete region edge or straight shared run by its two endpoints."""
+    if first is second or any(v not in _MAP.vertices for v in (first, second)):
+        raise ValueError("Select two distinct diagram vertices.")
+    ends = {first, second}
+    matches = {}
+    common = [f for f in first.faces if f.bounded and f in second.faces]
+    def consider(run):
+        if {run[0].tail, run[-1].head} == ends:
+            key = frozenset(frozenset((s.tail, s.head)) for s in run)
+            matches[key] = run
+    for i, face in enumerate(common):
+        for group in described_edges(face, unique_only=False):
+            consider(group["segments"])
+        for other in common[i + 1:]:
+            for run in shared_edge_candidates(face, other):
+                consider(run)
+    if len(matches) != 1:
+        raise ValueError("Select the two endpoints of one existing edge.")
+    return next(iter(matches.values()))
+
+
+def region_edge_on_frame(region, side):
+    """Return a whole edge lying on the specified side of the outside face."""
+    if side not in ("top", "bottom", "left", "right"):
+        raise ValueError("Choose a side of the frame.")
+    axis = "x" if side in ("left", "right") else "y"
+    extreme = min if side in ("left", "bottom") else max
+    matches = []
+    for group in described_edges(region, unique_only=False):
+        if not group["meets_outside"] or group["meets"]:
+            continue
+        segments = group["segments"]
+        outside = segments[0].reverse.leftFace
+        limit = extreme(getattr(v.p, axis) for v in outside.vertices)
+        if all(abs(getattr(v.p, axis) - limit) < 1e-9
+               for segment in segments for v in (segment.tail, segment.head)):
+            matches.append(segments)
+    if len(matches) != 1:
+        raise ValueError(f"{len(matches)} edges of {region.letter} lie on the {side} of the frame. Select a unique edge.")
+    return matches[0]
+
+
+def edge_among(*regions, position=None):
+    if len(regions) == 2 and "Outside" not in regions:
+        candidates = shared_edge_candidates(*regions)
+    elif position is None:
+        return _unqualified_edge_among(*regions)
+    else:
+        raise ValueError("Select two regions for a shared edge.")
+    if not candidates:
+        raise ValueError("No edge matches the selected regions.")
+    if position is not None:
+        if position not in ("left", "right", "upper", "lower") or len(candidates) != 2:
+            raise ValueError("Choose a position only when exactly two edges match.")
+        axis = "x" if position in ("left", "right") else "y"
+        spans = sorted((min(getattr(run[0].tail.p, axis), getattr(run[-1].head.p, axis)),
+                        max(getattr(run[0].tail.p, axis), getattr(run[-1].head.p, axis)), i)
+                       for i, run in enumerate(candidates))
+        low, high = spans
+        if low[1] <= high[0] + 1e-9 and low[0] < high[0] - 1e-9 and low[1] < high[1] - 1e-9:
+            return candidates[(low if position in ("left", "lower") else high)[2]]
+        raise ValueError("The matching edges have no unique " + position + " edge.")
+    if len(candidates) != 1:
+        if len(candidates) == 2:
+            raise ValueError("Two shared edges match. Select one by position or choose its endpoints.")
+        raise ValueError("Several shared edges match. Select the endpoints of the desired edge.")
+    return candidates[0]
+
+
+def _unqualified_edge_among(*regions):
     """Return the unique geometric edge identified by an unordered region set."""
     if len(regions) < 2:
         raise ValueError("Finding an edge requires two or more regions.")

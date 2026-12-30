@@ -58,8 +58,11 @@ def setup(map):
 # VERB 1 — VERTEX     (get a point)
 # ==============================================================================
 
-def find(*objs, object="vertex", which="all", on_frame=None):
+def find(*objs, object="vertex", which="all", on_frame=None, only=None, position=None, frame_side=None):
     """Find a described vertex, edge, or an area centroid.
+
+    For a meeting vertex, only the selected labeled regions may meet by default.
+    Pass only=False to allow additional regions.
 
     Examples:
         find(A, object="vertex", which="rightmost")
@@ -72,15 +75,25 @@ def find(*objs, object="vertex", which="all", on_frame=None):
         points = [_engine.centroid(region) for region in objs]
         return points[0] if len(points) == 1 else points
     if object == "edge":
+        if only is not None:
+            raise ValueError("The only option applies to vertices.")
+        if any(not _is_region(obj) and obj != "Outside" for obj in objs):
+            if len(objs) != 2 or only or position or frame_side:
+                raise ValueError("Select two endpoints without region filters.")
+            return _engine.edge_from_vertices(*objs)
+        if frame_side is not None:
+            if len(objs) != 1 or not _is_region(objs[0]) or only or position:
+                raise ValueError("Select one region to find its edge on the frame.")
+            return _engine.region_edge_on_frame(objs[0], frame_side)
         if len(objs) < 2:
             raise ValueError("Finding an edge requires two or more regions.")
-        return _engine.edge_among(*objs)
+        return _engine.edge_among(*objs, position=position)
     if object != "vertex":
         raise ValueError('object must be "vertex", "edge", or "centroid".')
-    return vertex(*objs, which=which, on_frame=on_frame)
+    return vertex(*objs, which=which, on_frame=on_frame, only=True if only is None else only)
 
 
-def vertex(*objs, which="all", on_frame=None):
+def vertex(*objs, which="all", on_frame=None, only=False):
     """
     Returns a vertex (or, with which="all", every vertex).
 
@@ -102,7 +115,7 @@ def vertex(*objs, which="all", on_frame=None):
         return _frame_corner(which)
     if len(objs) == 1:
         return _region_corner(objs[0], which)
-    return _engine.vertex_overlap(*objs, on_frame=on_frame)
+    return _engine.vertex_overlap(*objs, on_frame=on_frame, only=only)
 
 
 # ==============================================================================

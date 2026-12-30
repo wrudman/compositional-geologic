@@ -1,69 +1,14 @@
 """Describe whole C-106 region edges from the released polygon boundaries."""
-from collections import defaultdict
 
 
 def edge_descriptions(graph, inputs):
-    owner = inputs["target_region"]
-    opposite = defaultdict(list)
-    points = {v["id"]: (v["x"], v["y"]) for v in graph["vertices"]}
-    for region in graph["regions"]:
-        ring = region["vertex_ids"]
-        if region["label"] == owner:
-            boundary = ring
-            corners = region["corner_vertex_ids"]
-        else:
-            for a, b in zip(ring, ring[1:] + ring[:1]):
-                opposite[frozenset((a, b))].append(region["label"])
-    edges = {}
-    for a, b in zip(corners, corners[1:] + corners[:1]):
-        i = boundary.index(a)
-        neighbors = set()
-        while boundary[i] != b:
-            j = (i + 1) % len(boundary)
-            neighbors.update(opposite[frozenset((boundary[i], boundary[j]))])
-            i = j
-        if not neighbors:
-            side = next(name for axis, value, name in [(0, 0, "left"), (0, 1, "right"), (1, 0, "bottom"), (1, 1, "top")]
-                        if all(abs(points[v][axis] - value) < 1e-9 for v in (a, b)))
-            relation = f"of region {owner} on the {side} side of the frame"
-        elif len(neighbors) == 1:
-            relation = f"shared by regions {owner} and {next(iter(neighbors))}"
-        else:
-            labels = sorted(neighbors)
-            joined = ", ".join(labels[:-1]) + " and " + labels[-1]
-            relation = f"of region {owner} that borders regions {joined}"
-        edges[frozenset((a, b))] = relation
-
-    descriptions = []
-    for pair in [inputs["reference_edge"], *inputs["extension_edges"]]:
-        key = frozenset(pair)
-        relation = edges[key]
-        peers = [edge for edge in edges if edges[edge] == relation]
-        qualifier = ""
-        if len(peers) > 1:
-            for axis, low, high in [(0, "left", "right"), (1, "lower", "upper")]:
-                spans = sorted((min(points[v][axis] for v in e), max(points[v][axis] for v in e), e) for e in peers)
-                if len(peers) == 2 and spans[0][1] <= spans[1][0] + 1e-9:
-                    qualifier = (low if spans[0][2] == key else high) + " "
-                    break
-            else:
-                # Rank only edges with identical neighbors, along their clearest axis.
-                def midpoint(edge, axis):
-                    return sum(points[v][axis] for v in edge) / 2
-                def gap(axis):
-                    values = sorted(midpoint(e, axis) for e in peers)
-                    return min(b - a for a, b in zip(values, values[1:]))
-                axis = max((0, 1), key=gap)
-                if gap(axis) <= 1e-8:
-                    raise ValueError("Indistinguishable midpoint coordinates")
-                ordered = sorted(peers, key=lambda e: midpoint(e, axis))
-                rank = ordered.index(key)
-                direction = "left" if axis == 0 else "bottom"
-                ordinal = ["first", "second", "third", "fourth", "fifth", "sixth"][rank]
-                descriptions.append(f"the {ordinal} edge from the {direction} among the edges {relation}, comparing their midpoints")
-                continue
-        descriptions.append(f"the {qualifier}edge {relation}")
-    return descriptions
+    from shared_edge_wording import edge_locators
+    lookup = edge_locators(graph)
+    pairs = [inputs["reference_edge"], *inputs["extension_edges"]]
+    try:
+        return [lookup[frozenset(pair)][0] for pair in pairs]
+    except KeyError as error:
+        raise ValueError("Choose another edge with a clear Find Edge description.") from error
 
 
 def clockwise_extensions(item, graph, start):

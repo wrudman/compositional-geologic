@@ -58,8 +58,11 @@ def setup(map):
 # VERB 1 — VERTEX     (get a point)
 # ==============================================================================
 
-def find(*objs, object="vertex", which="all", on_frame=None):
+def find(*objs, object="vertex", which="all", on_frame=None, only=None, position=None, frame_side=None):
     """Find a described vertex, edge, or an area centroid.
+
+    For a meeting vertex, only the selected labeled regions may meet by default.
+    Pass only=False to allow additional regions.
 
     Examples:
         find(A, object="vertex", which="rightmost")
@@ -72,15 +75,25 @@ def find(*objs, object="vertex", which="all", on_frame=None):
         points = [_engine.centroid(region) for region in objs]
         return points[0] if len(points) == 1 else points
     if object == "edge":
+        if only is not None:
+            raise ValueError("The only option applies to vertices.")
+        if any(not _is_region(obj) and obj != "Outside" for obj in objs):
+            if len(objs) != 2 or only or position or frame_side:
+                raise ValueError("Select two endpoints without region filters.")
+            return _engine.edge_from_vertices(*objs)
+        if frame_side is not None:
+            if len(objs) != 1 or not _is_region(objs[0]) or only or position:
+                raise ValueError("Select one region to find its edge on the frame.")
+            return _engine.region_edge_on_frame(objs[0], frame_side)
         if len(objs) < 2:
             raise ValueError("Finding an edge requires two or more regions.")
-        return _engine.edge_among(*objs)
+        return _engine.edge_among(*objs, position=position)
     if object != "vertex":
         raise ValueError('object must be "vertex", "edge", or "centroid".')
-    return vertex(*objs, which=which, on_frame=on_frame)
+    return vertex(*objs, which=which, on_frame=on_frame, only=True if only is None else only)
 
 
-def vertex(*objs, which="all", on_frame=None):
+def vertex(*objs, which="all", on_frame=None, only=False):
     """
     Returns a vertex (or, with which="all", every vertex).
 
@@ -102,7 +115,7 @@ def vertex(*objs, which="all", on_frame=None):
         return _frame_corner(which)
     if len(objs) == 1:
         return _region_corner(objs[0], which)
-    return _engine.vertex_overlap(*objs, on_frame=on_frame)
+    return _engine.vertex_overlap(*objs, on_frame=on_frame, only=only)
 
 
 # ==============================================================================
@@ -129,13 +142,11 @@ def edge(region, *meets):
 # VERB 3 — NEIGHBORS     (get regions)
 # ==============================================================================
 
-def neighbors(obj, kind="edge", start=None, go_counterclockwise=True, contact="edge"):
+def neighbors(obj, kind="edge", start=None, go_counterclockwise=True):
     """
     Returns the regions related to the selection.
 
     A POINT                  -> every region that meets at that point.
-    A POINT, kind="ordered"  -> incident regions around the point, beginning
-        with the selected region (start). Choose either direction.
     AN EDGE                  -> the labeled regions inside the frame on either
                                 side of the edge.
     A REGION, kind="edge"    -> regions sharing a full edge (a border).
@@ -153,27 +164,16 @@ def neighbors(obj, kind="edge", start=None, go_counterclockwise=True, contact="e
         neighbors(A, "ordered", start=p, go_counterclockwise=True)
     """
     if _is_point(obj):
-        regions = _engine.regions_at(obj)
-        if kind == "ordered":
-            # RebuildActiveTopology stores incident faces counterclockwise.
-            if start not in regions:
-                raise ValueError("Select a starting region that meets the vertex.")
-            if not go_counterclockwise:
-                regions.reverse()
-            first = regions.index(start)
-            return regions[first:] + regions[:first]
-        return regions
+        return _engine.regions_at(obj)
     if _is_edge(obj):
         return _engine.regions_along_edge(obj)
     if kind == "edge":
         return _engine.edge_neighbors(obj)
     if kind == "vertex":
         return _engine.vertex_only_neighbors(obj)
-    if kind == "both":
-        return _engine.edge_neighbors(obj) | _engine.vertex_only_neighbors(obj)
     if kind == "ordered":
-        return _boundary_walk(obj, start, go_counterclockwise, contact)
-    raise ValueError('kind must be "edge", "vertex", "both", or "ordered".')
+        return _boundary_walk(obj, start, go_counterclockwise)
+    raise ValueError('kind must be "edge", "vertex", or "ordered".')
 
 
 # ==============================================================================
@@ -275,7 +275,7 @@ def merge(*regions):
 # VERB 6 — MEASURE     (one object or a batch -> numeric values)
 # ==============================================================================
 
-def measure(*args, what, reference=None, merged_regions=(), line=None, area_sides="above_below", lines=None, direction=None, output=None):
+def measure(*args, what, reference=None, merged_regions=(), line=None, area_sides="above_below", direction=None, output=None):
     """
     Measure one object, or a list of objects in one call.
 
@@ -324,25 +324,9 @@ def measure(*args, what, reference=None, merged_regions=(), line=None, area_side
     if what == "parallel":
         raise ValueError("Parallel measurement is temporarily disabled.")
     items = list(args)
-    if what == "vertex_to_centers":
-        if not (_is_point(reference) and len(items) == 1 and isinstance(items[0], list)
-                and items[0] and all(_is_region(region) for region in items[0])):
-            raise ValueError("Select one point and one or more regions.")
-        return [measure(reference, find(region, object="centroid"), what="distance") for region in items[0]]
-    if what == "center_distance":
-        if reference is not None and len(items) == 1 and isinstance(items[0], list):
-            origin = find(reference, object="centroid")
-            return [measure(origin, find(region, object="centroid"), what="distance") for region in items[0]]
-        if len(items) != 2 or reference is not None:
-            raise ValueError("Select two regions or a reference region and a list of regions.")
-        return measure(*(find(region, object="centroid") for region in items), what="distance")
     if what == "extension":
         if len(items)!=1 or not isinstance(items[0],dict):raise ValueError("Choose an edge extension.")
         return _engine.edge_extension_lengths(items[0])
-    if lines is not None:
-        if what != "area" or len(items) != 1 or line is not None:
-            raise ValueError("Select one region and the full lines to measure its pieces.")
-        return _engine.partition_region_areas(items[0], lines)
     if line is not None:
         if what != "area" or len(items)!=1 or not _is_region(items[0]) or reference is not None:
             raise ValueError("Area by line requires one region and one full line.")
@@ -437,14 +421,12 @@ def measure(*args, what, reference=None, merged_regions=(), line=None, area_side
         return _engine.region_count()
 
     if what == "orientation":
-        if items and all(_is_region(obj) and obj.bounded for obj in items):
-            items = [find(region, object="centroid") for region in items]
         if len(items) < 3 or not all(_is_point(p) for p in items):
-            raise ValueError('what="orientation" requires at least three ordered points or three ordered regions.')
+            raise ValueError('what="orientation" requires at least three ordered points.')
         return _engine.orientation(*items)
 
     raise ValueError(
-        'what must be one of: distance, angle, area, edge_count, '
+        'what must be one of: distance, angle, area, angle_count, edge_count, '
         'frame_edge_count, incident_edge_count, convexity, parallel, regions, orientation.'
     )
 
@@ -477,11 +459,8 @@ def sort(items, by, reference=None, *, grouped=False):
                       (or corners of a region with `reference` set to that region)
         "area"        regions, by area
         "edge_count"  regions, fewest to most edges
-        "center_left_right", "center_right_left", "center_top_bottom",
-        "center_bottom_top"  regions, by area-centroid position
         "edge_length" selected edges, shortest to longest
         "left_right"  points, left to right
-        "top_bottom"  points, top to bottom
         "bottom_top"  points, bottom to top
         "distance"    points, by distance from `reference` (a point)
 
@@ -504,21 +483,14 @@ def sort(items, by, reference=None, *, grouped=False):
         key = _engine.area
     elif by == "edge_count":
         key = _engine.side_count
-    elif by in ("center_left_right", "center_right_left", "center_top_bottom", "center_bottom_top"):
-        def key(region):
-            center = _engine.centroid(region).p
-            return {"center_left_right": center.x, "center_right_left": -center.x,
-                    "center_top_bottom": -center.y, "center_bottom_top": center.y}[by]
     elif by == "left_right":
         key = _engine.x_of
-    elif by == "top_bottom":
-        key = lambda point: -_engine.y_of(point)
     elif by == "bottom_top":
         key = _engine.y_of
     elif by == "distance":
         key = lambda v: _engine.dist(v, reference)
     else:
-        raise ValueError('by must be one of: angle, area, edge_length, left_right, top_bottom, bottom_top, distance.')
+        raise ValueError('by must be one of: angle, area, edge_length, left_right, bottom_top, distance.')
     ordered = sorted(items, key=key)
     if not grouped:
         return ordered
@@ -635,54 +607,34 @@ def _partial_cycle(face, start, end, direction, output):
     raise ValueError("Choose a partial cycle output.")
 
 
-def _boundary_walk(face, start_vertex, go_counterclockwise, contact="edge"):
-    """Follow boundary half-edges, sweeping exterior sectors at each junction."""
-    import math
-    import Graph
-
+def _boundary_walk(face, start_vertex, go_counterclockwise):
+    import Graph as _g
     edges = face.edges
-    start = next((i for i, edge in enumerate(edges)
-                  if edge.tail is start_vertex or (hasattr(edge.tail, "p") and hasattr(start_vertex, "p")
-                      and Graph.vecDist(edge.tail.p, start_vertex.p) < 1e-9)), None)
-    if start is None:
+    n = len(edges)
+    if n == 0:
         return []
-    if contact not in {"edge", "vertex", "both"}:
-        raise ValueError("Choose a valid contact type.")
-    order = list(range(start, len(edges))) + list(range(start))
-    if not go_counterclockwise:
-        order.reverse()
 
-    def fan(index):
-        incoming, outgoing = edges[index - 1], edges[index]
-        vertex = outgoing.tail
-        arcs = sorted(vertex.outarcs, key=lambda arc: math.atan2(
-            arc.head.p.y - vertex.p.y, arc.head.p.x - vertex.p.x))
-        first, last = arcs.index(incoming.reverse), arcs.index(outgoing)
-        sectors = [arcs[(first + j) % len(arcs)].leftFace
-                   for j in range((last - first) % len(arcs))]
-        return sectors if go_counterclockwise else reversed(sectors)
-
-    if contact == "vertex":
-        eligible = _engine.vertex_only_neighbors(face)
-        result = []
-        for index in order:
-            arrival = index if go_counterclockwise else (index + 1) % len(edges)
-            result.extend(region for region in fan(arrival) if region in eligible)
-        return result
+    start_idx = None
+    for i, e in enumerate(edges):
+        if e.tail == start_vertex:
+            start_idx = i
+            break
+    if start_idx is None:
+        for i, e in enumerate(edges):
+            if _g.vecDist(e.tail.p, start_vertex.p) < 1e-9:
+                start_idx = i
+                break
+    if start_idx is None:
+        return []
 
     result = []
-    for index in order:
-        neighbor = edges[index].reverse.leftFace
-        if not result or result[-1] is not neighbor:
-            result.append(neighbor)
-        if contact == "both":
-            arrival = (index + 1) % len(edges) if go_counterclockwise else index
-            before = len(result)
-            for region in fan(arrival):
-                if result[-1] is not region:
-                    result.append(region)
-            if arrival == start and len(result) > before and result[-1] is result[0]:
-                result.pop()
+    for k in range(n):
+        e = edges[(start_idx + k) % n]
+        nb = e.reverse.leftFace
+        if not result or result[-1] != nb:
+            result.append(nb)
+    if not go_counterclockwise:
+        result.reverse()
     return result
 
 

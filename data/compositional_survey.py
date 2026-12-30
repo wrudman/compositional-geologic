@@ -2181,7 +2181,7 @@ def continue_after_practice_feedback(stage):
         start_tutorial_step(TUTORIAL_GUIDED_STAGES[current_index + 1])
         practice_mode_resets = {
             "frame_count": "rad_vtx_corner",
-            "rightmost": "rad_vtx_onframe",
+            "rightmost": "chk_vtx_filter_frame",
             "ordered_neighbors": "rad_style",
             "draw": "rad_intersect",
             "intersect": "rad_measure",
@@ -2190,7 +2190,7 @@ def continue_after_practice_feedback(stage):
         }
         mode_key = practice_mode_resets.get(stage)
         if mode_key:
-            st.session_state[mode_key] = None
+            st.session_state[mode_key] = False if mode_key == "chk_vtx_filter_frame" else None
         if stage == "neighbors":
             faces = {face.letter: face for face in res_map.faces if getattr(face, "bounded", False)}
             region_a = faces["A"]
@@ -3680,40 +3680,35 @@ def validate(tool, modes):
         if nR == 1:
             return (modes.get("which") is not None, "Choose which corner to find.")
         if nR >= 2:
-            return (True, "")
+            try:
+                vertex = T.find(*s["regions"], object="vertex",
+                                only=True, on_frame=modes.get("on_frame"))
+            except map_helpers.AmbiguousMeetingVertex as error:
+                return False, str(error)
+            if vertex is None:
+                return False, "No vertex matches the selected regions and settings."
+            return True, ""
         if IS_PRACTICE:
             return (False, "Select one or more regions.")
         return (False, "Select one or more regions or the frame.")
 
     if tool == "edge":
-        if nR < 2 or nR != s["n"]:
+        if nV == s["n"] == 2:
+            try:
+                T.find(*s["vertices"], object="edge")
+            except ValueError as error:
+                return False, str(error)
+            return True, ""
+        if (nR < 2 and not modes.get("frame_side")) or nR != s["n"]:
             return (
                 False,
-                "Select two or more regions that identify the edge.",
+                "Select two endpoints or regions that share an edge. To find an edge on the frame, select a region and choose a side of the frame.",
             )
         try:
-            T.find(
-                s["regions"][0], *s["regions"][1:], object="edge"
-            )
-        except ValueError:
-            if nR == 2:
-                first, second = s["regions"]
-                shared = [e for e in first.edges if e.reverse.leftFace is second]
-                if len(shared) == 1:
-                    edge = shared[0]
-                    if all(
-                        edge.tail not in face.trueVertices or edge.head not in face.trueVertices
-                        for face in (first, second)
-                    ):
-                        return (
-                            False,
-                            f"{first.letter} and {second.letter} share a boundary segment "
-                            "that covers only part of an edge of each region.",
-                        )
-            return (
-                False,
-                "Those regions do not identify one unique edge.",
-            )
+            T.find(*s["regions"], object="edge",
+                   position=modes.get("position"), frame_side=modes.get("frame_side"))
+        except ValueError as error:
+            return False, str(error)
         return (True, "")
 
     if tool == "neighbors":
@@ -3997,7 +3992,7 @@ def participant_output_for_tool(tool, call_str, result, output_text=None):
             return f"Found and labeled {emphasized_list} as the {property_name} vertex of {target_text}."
         meeting_match = re.match(
             r"(?:vertex|find)\((.+?)(?:,\s*object=\"vertex\")?,\s*"
-            r"on_frame=(True|False|None)\)",
+            r"on_frame=(True|False|None)(?:, only=(?:True|False))?\)",
             call_str,
         )
         if meeting_match:
@@ -4006,7 +4001,8 @@ def participant_output_for_tool(tool, call_str, result, output_text=None):
             location = {"True": " on the frame", "False": " not on the frame", "None": ""}[frame_mode]
             region_text = natural_join(regions)
             if no_result:
-                return f"No vertex was found where Regions {region_text} meet{location}."
+                qualifier = "only " if "only=True" in call_str else ""
+                return f"No vertex was found where {qualifier}regions {region_text} meet{location}."
             location_sentence = (
                 "This vertex is on the frame."
                 if meeting_match.group(2) == "True"
@@ -4666,13 +4662,13 @@ def run_tool(tool, modes):
             elif len(s["regions"]) >= 2:
                 onf = modes.get("on_frame")
                 result = T.find(
-                    *s["regions"], object="vertex", on_frame=onf
+                    *s["regions"], object="vertex", on_frame=onf, only=True
                 )
                 args = ", ".join(o.letter for o in s["regions"])
                 call_str = (
-                    f'find({args}, object="vertex", on_frame={onf})'
+                    f'find({args}, object="vertex", on_frame={onf}, only=True)'
                     if trace_tool == "find"
-                    else f"vertex({args}, on_frame={onf})"
+                    else f"vertex({args}, on_frame={onf}, only=True)"
                 )
                 finish_vertex(call_str, result,
                               "v" if not isinstance(result, list) else "r",
@@ -4697,38 +4693,52 @@ def run_tool(tool, modes):
             tool == "find" and modes.get("object") == "edge"
         ):
             trace_tool = "find" if tool == "find" else "edge"
-            region = s["regions"][0]
-            meeting_objects = s["regions"][1:]
-            segments = T.find(
-                region, *meeting_objects, object="edge"
-            )
-            selected_labels = [obj.letter for obj in s["regions"]]
-            description = (
-                "the edge identified by Regions "
-                + natural_join(selected_labels)
-            )
-            edge_selection = EdgeSel(
-                segments,
-                None,
-                description,
-            )
-            argument_text = ", ".join(
-                (
-                    f'"{obj}"'
-                    if isinstance(obj, str)
-                    else obj.letter
+            if s["vertices"]:
+                vertices = s["vertices"]
+                segments = T.find(*vertices, object="edge")
+                names = [code_name(v) for v in vertices]
+                finish_edge(f'find({", ".join(names)}, object="edge")',
+                            EdgeSel(segments, None, "edge between " + natural_join(names)), trace_tool)
+            else:
+                region = s["regions"][0]
+                meeting_objects = s["regions"][1:]
+                segments = T.find(
+                    region, *meeting_objects, object="edge",
+                    position=modes.get("position"), frame_side=modes.get("frame_side")
                 )
-                for obj in meeting_objects
-            )
-            finish_edge(
-                (
-                    f'find({region.letter}, {argument_text}, object="edge")'
-                    if trace_tool == "find"
-                    else f"edge({region.letter}, {argument_text})"
-                ),
-                edge_selection,
-                trace_tool,
-            )
+                selected_labels = [obj.letter for obj in s["regions"]]
+                description = (
+                    "the edge identified by Regions "
+                    + natural_join(selected_labels)
+                )
+                edge_selection = EdgeSel(
+                    segments,
+                    None,
+                    description,
+                )
+                argument_text = ", ".join(
+                    (
+                        f'"{obj}"'
+                        if isinstance(obj, str)
+                        else obj.letter
+                    )
+                    for obj in meeting_objects
+                )
+                options = ""
+                if modes.get("position"):
+                    options = f', position={modes.get("position")!r}'
+                if modes.get("frame_side"):
+                    options = f', frame_side={modes["frame_side"]!r}'
+                arguments = ", ".join(selected_labels)
+                finish_edge(
+                    (
+                        f'find({arguments}, object="edge"{options})'
+                        if trace_tool == "find"
+                        else f"edge({region.letter}, {argument_text})"
+                    ),
+                    edge_selection,
+                    trace_tool,
+                )
 
         # ---- NEIGHBORS -----------------------------------------------------
         elif tool == "neighbors":
@@ -5129,6 +5139,8 @@ def run_tool(tool, modes):
             participant_message = f"❌ {tool_name}: {ex}"
         if tool == "merge" and isinstance(ex, ValueError):
             participant_message = f"❌ Merge: {ex}"
+        if isinstance(ex, map_helpers.AmbiguousMeetingVertex):
+            participant_message = str(ex)
         add_log(participant_message)
         record_tool_call(
             tool,
@@ -5138,7 +5150,7 @@ def run_tool(tool, modes):
             participant_message,
             "error",
         )
-        if tool != "merge":
+        if tool != "merge" and not isinstance(ex, map_helpers.AmbiguousMeetingVertex):
             clear_selection()
         st.rerun()
 
@@ -6583,30 +6595,32 @@ with col_ctrl:
             if modes["object"] == "centroid":
                 settings_hints.append("Select one or more Regions. Their centers will be labeled c1, c2, … .")
             elif modes["object"] == "edge":
-                if len(s["regions"]) >= 2 and len(s["regions"]) == s["n"]:
-                    selected_labels = natural_join(
-                        region.letter for region in s["regions"]
-                    )
-                    settings_hints.append(
-                        f"Will find the edge identified by Regions "
-                        f"{selected_labels}."
-                    )
+                if len(s["regions"]) == s["n"] == 1:
+                    if st.checkbox("The edge is on the frame", key="find_edge_on_frame"):
+                        modes["frame_side"] = st.radio(
+                            "Which side of the frame?", ["top", "bottom", "left", "right"],
+                            format_func=str.capitalize, index=None, horizontal=True, key="find_frame_side")
+                if len(s["regions"]) == s["n"] == 2:
+                    positions = []
+                    for direction in ("left", "right", "upper", "lower"):
+                        try:
+                            T.find(*s["regions"], object="edge", position=direction)
+                        except ValueError:
+                            continue
+                        positions.append(direction)
+                    if positions:
+                        labels = "_".join(sorted(face.letter for face in s["regions"]))
+                        modes["position"] = st.radio(
+                            "Which edge?", positions, index=None, format_func=str.capitalize,
+                            horizontal=True, key=f"find_edge_position_{labels}")
             elif s["frame"]:
                 modes["which"] = st.radio(
                     "Which frame corner?",
                     ["all", "top_left", "top_right", "bottom_left", "bottom_right"],
                     horizontal=True, key="rad_vtx_frame")
             elif len(s["regions"]) >= 2:
-                filter_frame = st.checkbox(
-                    "Filter by frame location (optional)",
-                    value=False, key="chk_vtx_filter_frame")
-                modes["on_frame"] = None
-                if filter_frame:
-                    modes["on_frame"] = st.radio(
-                        "Is the meeting vertex on the frame?", [False, True],
-                        format_func=lambda b: "Yes" if b else "No",
-                        index=0,
-                        horizontal=True, key="rad_vtx_onframe")
+                on_frame = st.checkbox("The vertex is on the frame", key="chk_vtx_filter_frame")
+                modes["on_frame"] = True if on_frame else None
             else:
                 vertex_options = [
                     "all", "leftmost", "rightmost", "topmost", "bottommost",

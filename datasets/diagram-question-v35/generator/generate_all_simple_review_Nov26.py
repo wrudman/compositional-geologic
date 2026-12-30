@@ -84,6 +84,10 @@ def stream(V,table,need):
  review_quota_targets={}
  c036_preferred_count=rng.choice((2,3,4)) if 'C-036' in need else None
  c043_gap_targets={}
+ from shared_edge_wording import edge_locators, target_edges, DECLARATION, clarify_shared_edges
+ locator_graph={'vertices':[dict(id=v.num,x=v.p.x,y=v.p.y) for v in V.m.vertices],
+                'regions':[dict(label=f.letter,vertex_ids=[v.num for v in V.bound[f]],corner_vertex_ids=[v.num for v in V.cv[f]]) for f in fs]}
+ locator_index=edge_locators(locator_graph)
  def emit(cid,p,q,a,targets,inputs,evidence=None,feat=None,checks=()):
   if cid not in need or (p,feat) not in need[cid]:return
   if not q or '{' in q:return
@@ -430,7 +434,11 @@ def stream(V,table,need):
   if cid=='C-067':
    from angle_owner_wording import shared_region_angle_prompt
    q=shared_region_angle_prompt(q,inputs['angles'][0]['region'])
-  yield attach_display(number_reference_labels(dict(condition_id=cid,property_level=p,feature_level=feat,question=q,answer=str(a),target_regions=sorted({f.letter for f in targets}),question_inputs=inputs,evidence=evidence or {},checks=list(checks),edge_locator_checks=locator_checks)))
+  result=attach_display(number_reference_labels(dict(condition_id=cid,property_level=p,feature_level=feat,question=q,answer=str(a),target_regions=sorted({f.letter for f in targets}),question_inputs=inputs,evidence=evidence or {},checks=list(checks),edge_locator_checks=locator_checks)))
+  if DECLARATION.search(result['question']):
+   if any(frozenset(pair) not in locator_index for pair in target_edges(result)):return
+   clarify_shared_edges(result,locator_graph)
+  yield result
  def nslabel(s):return labels(sorted(f.letter for f in s))
  def pointsdecl(vs,start=1):
   texts=[ids.vertex(v,no_angle=True) for v in vs]
@@ -447,23 +455,14 @@ def stream(V,table,need):
     if text and k not in seen:out.append((f,e,text));seen.add(k)
   return out
  def longest_edge_pool(owner):
-  from c106_edge_locators import edge_descriptions
   pool=[]
   for edge in V.edges[owner]:
-   text=ids.edge(owner,edge,prefer_owner=True)
-   if not text or ' between ' in text:
-    pair=[edge['a'].num,edge['b'].num]
-    try:
-     text=edge_descriptions(edge_graph,dict(target_region=owner.letter,reference_edge=pair,extension_edges=[]))[0]
-    except (ValueError,IndexError):
-     continue
-    if 'midpoints' in text:continue
+   pair=[edge['a'].num,edge['b'].num]
+   entry=locator_index.get(frozenset(pair))
+   if entry:
+    text=entry[0]
     ids.edge_checks[text]=dict(kind='edge',description=text,owner=owner.letter,endpoint_ids=pair,unique=True,endpoint_descriptions=None)
-   from c109_edge_wording import clarify
-   clarified=clarify(owner,edge,text,V.edges[owner])
-   if clarified!=text:
-    ids.edge_checks[clarified]=dict(ids.edge_checks[text],description=clarified)
-   pool.append((owner,edge,clarified))
+    pool.append((owner,edge,text))
   return pool
  def edgedecl(es):return ' '.join(f'Let e{i+1} be {t}.' for i,(_,e,t) in enumerate(es))
  def choose(seq,n,limit=45):
@@ -536,7 +535,7 @@ def stream(V,table,need):
   from c008_sampling import target_kind,CONSTRAINT
   for v in sorted(described,key=lambda v:({'interior':0,'frame_boundary':1,'frame_corner':2,'bare_frame_corner':3}[target_kind(v)],rng.random())):
    description=ids.vertex(v,no_angle=True)
-   yield from emit('C-008',None,f'Let v1 be {description}. How many diagram edges, including the frame, are incident to v1? Count each edge leaving the point once.',len(v.outarcs),[f for f in v.faces if f.bounded],{'vertex_id':v.num,'target_kind':target_kind(v)},{'incident_edge_count':len(v.outarcs)},feat=len(v.outarcs),checks=['Frame edges included; each outgoing edge counted once.',CONSTRAINT])
+   yield from emit('C-008',None,f'Let v1 be {description}. How many edges, including frame edges, are incident to v1? Count each edge leaving the point once.',len(v.outarcs),[f for f in v.faces if f.bounded],{'vertex_id':v.num,'target_kind':target_kind(v)},{'incident_edge_count':len(v.outarcs)},feat=len(v.outarcs),checks=['Frame edges included; each outgoing edge counted once.',CONSTRAINT])
  for f in fs:
   n=len(V.cv[f]);name=f.letter;top=ex(f,1);bot=ex(f,1,False);right=ex(f,0)
   for cid,noun in [('C-005','interior angles'),('C-011','edges')]:yield from emit(cid,n,f'How many {noun} does region {name} have?',n,[f],{'target_region':name},{'corner_vertex_ids':[v.num for v in V.cv[f]]})
@@ -1323,11 +1322,11 @@ def stream(V,table,need):
       desired=c043_gap_targets[quota_key]
      if desired is not None and quality['gap_band']!=desired:continue
      if quality['gap_band']=='outside_preferred_range' and rng.random()>=.1:continue
-     from c043_partition_identifiers import identify as identify_partitions,response_instruction
+     from c043_partition_identifiers import identify as identify_partitions,response_instruction,multiline_prompt
      identifiers=identify_partitions(V.points[f],[(xy(e['a']),xy(e['b'])) for g,e,t in group])
      if identifiers is None:continue
      answer=identifiers['answer']
-     yield from emit('C-043',k,edgedecl(group)+' '+extension_text(len(group))+(' This line divides' if len(group)==1 else ' These lines divide')+f' region {f.letter} into pieces. Which piece has the largest area? '+response_instruction(identifiers),answer,[f]+[g for g,e,t in group],{'target_region':f.letter,'cut_edges':[[e['a'].num,e['b'].num] for g,e,t in group]},{'piece_areas':areas,'piece_sides':[s for p,s in parts],'partition_identifiers':identifiers,**quality},checks=['Convex targets only in this adapter; each line adds exactly one piece; area conserved; unique largest piece.','Single-line answers use the axis most appropriate to line slope: steep lines Left/Right, shallow lines Above/Below. Multi-line partitions must have mutually distinct positive-length boundary-line sets.',C043_POLICY])
+     yield from emit('C-043',k,multiline_prompt(edgedecl(group)+' '+extension_text(len(group))+(' This line divides' if len(group)==1 else ' These lines divide')+f' region {f.letter} into pieces. Which piece has the largest area? '+response_instruction(identifiers)),answer,[f]+[g for g,e,t in group],{'target_region':f.letter,'cut_edges':[[e['a'].num,e['b'].num] for g,e,t in group]},{'piece_areas':areas,'piece_sides':[s for p,s in parts],'partition_identifiers':identifiers,**quality},checks=['Convex targets only in this adapter; each line adds exactly one piece; area conserved; unique largest piece.','Single-line answers use the axis most appropriate to line slope: steep lines Left/Right, shallow lines Above/Below. Multi-line partitions must have mutually distinct positive-length boundary-line sets.',C043_POLICY])
 
 def write_json(path,value):
  path.write_text(json.dumps(value,indent=2,ensure_ascii=False,default=lambda x:float(x) if hasattr(x,'item') else str(x)))

@@ -375,33 +375,16 @@ class Env:
             raise ValueError(f"Regions {letter_a} and {letter_b} share no edge.")
         return EdgeSel(segs, None, f"edge between {letter_a} and {letter_b}")
 
-    def qualified_edge(self, region, side, points):
-        face = self.region(region)
-        matches = []
-        limits = {"top": ("y", self.maxY), "bottom": ("y", 0),
-                  "left": ("x", 0), "right": ("x", self.maxX)}
-        for group in map_helpers.described_edges(face, unique_only=False):
-            segments = group["segments"]
-            ends = (segments[0].tail, segments[-1].head)
-            if side is not None:
-                axis, limit = limits[side]
-                if not group["meets_outside"] or any(abs(getattr(v.p, axis) - limit) > 1e-9 for v in ends):
-                    continue
-            elif points is None or len(points) != 2 or set(ends) != set(points):
-                continue
-            matches.append(segments)
-        if len(matches) != 1:
-            raise ValueError("The description must identify one whole edge. Select its two endpoints.")
-        return EdgeSel(matches[0], face, f"edge of {region}")
-
-    def edge_among(self, *letters):
+    def edge_among(self, *letters, position=None, frame_side=None):
         """Build the EdgeSel for the edge of the first region meeting the rest.
 
         Mirrors tools_human.find(..., object="edge") / edge(region, *meets).
-        Accepts the string "Outside" for the outside of the frame.
+        For a frame edge, select one bounded region and specify frame_side.
         """
-        objs = [l if l == "Outside" else self.region(l) for l in letters]
-        result = T.find(*objs, object="edge")
+        if "Outside" in letters:
+            raise ValueError("For a frame edge, select one region and specify frame_side.")
+        objs = [self.region(letter) for letter in letters]
+        result = T.find(*objs, object="edge", position=position, frame_side=frame_side)
         if result is None:
             raise ValueError(f"No edge found among {', '.join(letters)}.")
         segs = list(result) if isinstance(result, (list, tuple)) else [result]
@@ -874,9 +857,9 @@ class Env:
                     return self._finish_vertex(f'vertex("frame", which="{which}")', result)
                 elif len(s["regions"]) >= 2:
                     onf = modes.get("on_frame")
-                    result = T.vertex(*s["regions"], on_frame=onf)
+                    result = T.vertex(*s["regions"], on_frame=onf, only=True)
                     args = ", ".join(o.letter for o in s["regions"])
-                    return self._finish_vertex(f"vertex({args}, on_frame={onf})", result)
+                    return self._finish_vertex(f"vertex({args}, on_frame={onf}, only=True)", result)
                 else:
                     reg = s["regions"][0]
                     which = modes["which"]
@@ -889,6 +872,8 @@ class Env:
                 letters = modes.get("letters", [])
                 call = (f'find({", ".join(letters)}, object="edge")'
                         if letters else 'find(object="edge")')
+                if modes.get("frame_side"):
+                    call = f'find({letters[0]}, object="edge", frame_side={modes["frame_side"]!r})'
                 return self._finish_edge(call, es)
 
             # ---- NEIGHBORS ----
@@ -1194,6 +1179,8 @@ class Env:
             self.undo()
             message = (f"This tool could not complete this operation. "
                        f"Check your selection and settings, then try again.")
+            if isinstance(ex, map_helpers.AmbiguousMeetingVertex):
+                message = str(ex)
             self.log.append(message)
             self.tool_calls.append({"tool": tool, "input": f"run {tool}",
                                     "output_text": message, "display_text": message,
@@ -1285,7 +1272,7 @@ def participant_output_for_tool(env, tool, call_str, result, output_text=None):
                 return f"Found and labeled all vertices of {target_text}: {emphasized_list}."
             return (f"Found and labeled {emphasized_list} as the {property_name} "
                     f"vertex of {target_text}.")
-        meeting_match = re.match(r"vertex\((.+),\s*on_frame=(True|False)\)", call_str)
+        meeting_match = re.match(r"vertex\((.+),\s*on_frame=(True|False)(?:, only=(?:True|False))?\)", call_str)
         if meeting_match:
             regions = [part.strip() for part in meeting_match.group(1).split(",")]
             location = "on the frame" if meeting_match.group(2) == "True" else "not on the frame"
@@ -1305,6 +1292,8 @@ def participant_output_for_tool(env, tool, call_str, result, output_text=None):
         among_match = re.match(r"find\((.+),\s*object=\"edge\"\)", call_str)
         if among_match:
             parts = [p.strip() for p in among_match.group(1).split(",")]
+            if all(re.fullmatch(r"[vr]\d+", p) for p in parts):
+                return f"Found and labeled {emphasized} between vertices {natural_join(parts)}."
             region_text = natural_join(
                 "the Outside" if p == "Outside" else f"Region {p}" for p in parts)
             if no_result:

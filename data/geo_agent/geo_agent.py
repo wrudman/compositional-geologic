@@ -37,6 +37,7 @@ USAGE:
 """
 
 import base64
+import re
 import json
 from io import BytesIO
 
@@ -126,31 +127,27 @@ TOOLS = [
                 "    \"sharpest\", \"widest\"\n"
                 "THE FRAME (\"frame\")   -> a frame corner, chosen by `which`:\n"
                 "    \"all\", \"top_left\", \"top_right\", \"bottom_left\", \"bottom_right\"\n"
-                "TWO OR MORE REGIONS   -> the single point where they all meet\n"
+                "TWO OR MORE REGIONS   -> the unique vertex where exactly those labeled regions meet\n"
                 "                         (set on_frame=True if it lies on the frame).\n\n"
-                "With object=\"edge\": return one whole edge uniquely identified by the regions that "
-                "meets the supplied regions. Use the string \"Outside\" for the outside "
-                "of the frame. A returned edge can contain several collinear topology "
+                "With object=\"edge\": supply two named diagram vertices in objs to find their existing edge, or find a shared boundary. For two matching edges, use left/right or upper/lower when clearly separated. For a frame edge, supply one region and frame_side. "
+                "A returned edge can contain several collinear topology "
                 "segments but behaves as one question-level edge.\n\n"
                 "Examples:\n"
                 "    find(A, object=\"vertex\", which=\"rightmost\")\n"
                 "    find(\"frame\", object=\"vertex\", which=\"top_left\")\n"
                 "    find(E, C, object=\"vertex\", on_frame=True)\n"
                 "    find(A, B, object=\"edge\")\n"
-                "    find(A, \"Outside\", object=\"edge\")"
+                "    find(A, object=\"edge\", frame_side=\"top\")"
             ),
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "frame_side": {"type": "string", "enum": ["top", "bottom", "left", "right"],
-                                   "description": "For a frame edge, supply one region and Outside in objs and choose the frame side."},
-                    "endpoints": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2,
-                                  "description": "For an edge of one region, supply its two labeled endpoint vertices and that region in objs."},
+                    "frame_side": {"type": "string", "enum": ["top","bottom","left","right"], "description": "With one region, find its unique whole edge on this side of the frame."},
+                    "position": {"type": "string", "enum": ["left","right","upper","lower"], "description": "Choose by position when two edges match."},
                     "objs": {
                         "type": "array", "items": {"type": "string"},
-                        "description": "Region letters, e.g. ['A'] or ['A','D','E']. "
-                                       "Use ['frame'] for the diagram frame, or "
-                                       "'Outside' for the outside of the frame.",
+                        "description": "Region letters, or two named vertices such as ['v1','v2'] for an edge. "
+                                       "Use ['frame'] to find frame vertices.",
                     },
                     "object": {
                         "type": "string", "enum": ["vertex", "edge", "centroid"],
@@ -166,7 +163,7 @@ TOOLS = [
                     "on_frame": {
                         "type": "boolean",
                         "description": "For two or more regions: whether the meeting "
-                                       "point lies on the frame. Default false.",
+                                       "point lies on the frame. Omit to allow either location.",
                     },
                 },
                 "required": ["objs"],
@@ -480,25 +477,28 @@ def dispatch(env, name, args):
                 env.select_region(region)
             return env.run("centroid", {})
         if args.get("object") == "edge":
-            if "frame_side" in args or "endpoints" in args:
-                side = args.get("frame_side")
-                endpoints = args.get("endpoints")
-                regions = [r for r in objs if r != "Outside"]
-                if len(regions) != 1 or (side is not None and ("Outside" not in objs or endpoints is not None)):
-                    raise ValueError("Choose one region with two endpoints, or one region with Outside and a frame side.")
-                points = None if endpoints is None else [_vertex_by_name(env, label) for label in endpoints]
-                env.select_edge(env.qualified_edge(regions[0], side, points))
-                return env.run("find edge", {"letters": objs})
-            if len(objs) < 2:
-                raise ValueError("Finding an edge requires two or more regions.")
-            env.select_edge(env.edge_among(*objs))
-            return env.run("find edge", {"letters": objs})
+            unsupported = set(args) - {"object", "objs", "position", "frame_side"}
+            if unsupported:
+                raise ValueError("Unsupported Find Edge option: " + ", ".join(sorted(unsupported)))
+            if len(objs) < 2 and not args.get("frame_side"):
+                raise ValueError("Select regions sharing an edge, or one region and a frame_side.")
+            if any(re.fullmatch(r"[vcr]\d+", name) for name in objs):
+                if len(objs) != 2 or set(args) - {"object", "objs"}:
+                    raise ValueError("Select two endpoints without region filters.")
+                vertices = [_vertex_by_name(env, name) for name in objs]
+                segments = geo_env.T.find(*vertices, object="edge")
+                env.select_edge(geo_env.EdgeSel(segments, None, "edge between " + " and ".join(objs)))
+            else:
+                env.select_edge(env.edge_among(*objs, position=args.get("position"), frame_side=args.get("frame_side")))
+            return env.run("find edge", {"letters": objs, "position": args.get("position"), "frame_side": args.get("frame_side")})
         if objs == ["frame"]:
             env.select_frame()
             return env.run("vertex", {"which": args.get("which", "all")})
         for r in objs:
             env.select_region(r)
         if len(objs) >= 2:
+            if args.get("only") is False:
+                raise ValueError("Find Vertex requires exactly the selected labeled regions.")
             return env.run("vertex", {"on_frame": args.get("on_frame")})
         return env.run("vertex", {"which": args.get("which", "all")})
 
