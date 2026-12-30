@@ -1,13 +1,10 @@
 """Geometry-order regressions: answers must not depend on region names."""
-import contextlib
-import io
+import json
 import math
-import os
 from pathlib import Path
-import tempfile
 import unittest
 
-import BuildRandomMap
+from load_native_graph_Dec04 import load
 import FinalizeFaces
 import Graph
 import GraphCheck
@@ -71,19 +68,13 @@ class VertexBoundaryOrderTests(unittest.TestCase):
         self.assertEqual(cw,list(reversed(ccw)))
 
     def test_native_six_candidate_example_against_polygon_angle_oracle(self):
-        previous = Path.cwd()
-        with tempfile.TemporaryDirectory(prefix='native_boundary_order_test_') as temp:
-            os.chdir(temp)
-            try:
-                with contextlib.redirect_stdout(io.StringIO()):
-                    m = BuildRandomMap.BuildRandomMap(20,1,1,5108,structure_complexity='high')
-            finally:
-                os.chdir(previous)
-        f = next(f for f in m.faces if f.letter=='M')
-        start = next(v for v in f.vertices if Questions.identifyVertex(v,0)=='the vertex of M with the widest angle')
+        fixture = Path(__file__).parent / "fixtures" / "vertex_boundary_order_Dec12_000240.json"
+        m = load(json.loads(fixture.read_text()))
+        f = next(face for face in m.faces if face.letter == "A")
+        start = next(v for v in f.vertices if v.p.x == 1 and v.p.y == 0)
         ccw,_,groups = Questions.VertexOnlyBoundaryOrder(f,start,True)
         cw,_,_ = Questions.VertexOnlyBoundaryOrder(f,start,False)
-        self.assertEqual([g.letter for g in ccw],['I','E','F','O','D','N'])
+        self.assertEqual([g.letter for g in ccw],['G','E','C','B','F','H'])
         self.assertEqual(cw,list(reversed(ccw)))
         # Independent oracle: mid-angles of candidate polygon interior sectors,
         # measured from the ray to the previous target-boundary vertex.
@@ -102,7 +93,7 @@ class VertexBoundaryOrderTests(unittest.TestCase):
             arrival = angle(boundary[j-1])
             ranking.append(((walk.index(v),(midpoint-arrival)%(2*math.pi)),candidate))
         self.assertEqual([g for _,g in sorted(ranking,key=lambda x:x[0])],ccw)
-        self.assertEqual([x['regions'] for x in groups if len(x['regions'])>1],[['F','O'],['D','N']])
+        self.assertEqual([x['regions'] for x in groups if len(x['regions'])>1],[['G','E','C'],['B','F','H']])
 
 
 if __name__=='__main__':
