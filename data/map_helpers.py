@@ -1152,7 +1152,7 @@ def vertices(region):
     return region.trueVertices[1:]
 
 
-def described_edges(region):
+def described_edges(region, *, unique_only=True):
     """Return uniquely describable boundary edges and what each one meets.
 
     One geometric edge may contain several collinear half-edge segments after
@@ -1191,6 +1191,9 @@ def described_edges(region):
             "description_key": key,
         })
 
+    if not unique_only:
+        return groups
+
     # A referring expression must identify exactly one geometric edge.
     key_counts = {}
     for group in groups:
@@ -1228,6 +1231,8 @@ def edge_among(*regions):
     candidates = []
     seen_geometry = set()
     for owner in regions:
+        if owner == "Outside":
+            continue
         others = [region for region in regions if region is not owner]
         try:
             segments = edge_by_meeting(owner, *others)

@@ -375,6 +375,25 @@ class Env:
             raise ValueError(f"Regions {letter_a} and {letter_b} share no edge.")
         return EdgeSel(segs, None, f"edge between {letter_a} and {letter_b}")
 
+    def qualified_edge(self, region, side, points):
+        face = self.region(region)
+        matches = []
+        limits = {"top": ("y", self.maxY), "bottom": ("y", 0),
+                  "left": ("x", 0), "right": ("x", self.maxX)}
+        for group in map_helpers.described_edges(face, unique_only=False):
+            segments = group["segments"]
+            ends = (segments[0].tail, segments[-1].head)
+            if side is not None:
+                axis, limit = limits[side]
+                if not group["meets_outside"] or any(abs(getattr(v.p, axis) - limit) > 1e-9 for v in ends):
+                    continue
+            elif points is None or len(points) != 2 or set(ends) != set(points):
+                continue
+            matches.append(segments)
+        if len(matches) != 1:
+            raise ValueError("The description must identify one whole edge. Select its two endpoints.")
+        return EdgeSel(matches[0], face, f"edge of {region}")
+
     def edge_among(self, *letters):
         """Build the EdgeSel for the edge of the first region meeting the rest.
 

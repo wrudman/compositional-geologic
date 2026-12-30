@@ -142,6 +142,10 @@ TOOLS = [
             "parameters": {
                 "type": "object",
                 "properties": {
+                    "frame_side": {"type": "string", "enum": ["top", "bottom", "left", "right"],
+                                   "description": "For a frame edge, supply one region and Outside in objs and choose the frame side."},
+                    "endpoints": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2,
+                                  "description": "For an edge of one region, supply its two labeled endpoint vertices and that region in objs."},
                     "objs": {
                         "type": "array", "items": {"type": "string"},
                         "description": "Region letters, e.g. ['A'] or ['A','D','E']. "
@@ -476,6 +480,15 @@ def dispatch(env, name, args):
                 env.select_region(region)
             return env.run("centroid", {})
         if args.get("object") == "edge":
+            if "frame_side" in args or "endpoints" in args:
+                side = args.get("frame_side")
+                endpoints = args.get("endpoints")
+                regions = [r for r in objs if r != "Outside"]
+                if len(regions) != 1 or (side is not None and ("Outside" not in objs or endpoints is not None)):
+                    raise ValueError("Choose one region with two endpoints, or one region with Outside and a frame side.")
+                points = None if endpoints is None else [_vertex_by_name(env, label) for label in endpoints]
+                env.select_edge(env.qualified_edge(regions[0], side, points))
+                return env.run("find edge", {"letters": objs})
             if len(objs) < 2:
                 raise ValueError("Finding an edge requires two or more regions.")
             env.select_edge(env.edge_among(*objs))
