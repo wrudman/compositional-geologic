@@ -99,7 +99,6 @@ def vertex(*objs, which="all", on_frame=None, only=False):
 
     ONE REGION            -> a corner of it, chosen by `which`:
         "all", "leftmost", "rightmost", "topmost", "bottommost",
-        "bottom_left", "bottom_right", "top_left", "top_right",
         "sharpest", "widest"
     THE FRAME ("frame")   -> a frame corner, chosen by `which`:
         "all", "top_left", "top_right", "bottom_left", "bottom_right"
@@ -255,7 +254,7 @@ def intersect(line, target="faces"):
         return _engine.line_vertices(line, exclude_source_endpoints=bool(line.get("source_edge_endpoints")))
     if target == "faces":
         if isinstance(line, dict) and line.get("type") == "extend":
-            return list(_engine.regions_crossed(line))
+            return sorted(_engine.regions_crossed(line), key=lambda face: face.letter)
         return _engine.regions_in_order(line)
     if isinstance(target, dict) and "type" in target:
         return _engine.crosses(line, target)
@@ -572,10 +571,6 @@ _CORNER_MODES = {
     "bottommost": _engine.bottommost,
     "sharpest":   _engine.sharpest_corner,
     "widest":     _engine.widest_corner,
-    "bottom_left":  lambda region: _engine.diagonal_corner(region, "bottom_left"),
-    "bottom_right": lambda region: _engine.diagonal_corner(region, "bottom_right"),
-    "top_left":     lambda region: _engine.diagonal_corner(region, "top_left"),
-    "top_right":    lambda region: _engine.diagonal_corner(region, "top_right"),
 }
 
 
@@ -585,9 +580,21 @@ def _region_corner(region, which):
     if which not in _CORNER_MODES:
         raise ValueError(
             'region corner must be one of: "all", "leftmost", "rightmost", '
-            '"topmost", "bottommost", "bottom_left", "bottom_right", '
-            '"top_left", "top_right", "sharpest", "widest".')
-    return _CORNER_MODES[which](region)
+            '"topmost", "bottommost", '
+            '"sharpest", "widest".')
+    candidate = _CORNER_MODES[which](region)
+    if which in ("leftmost", "rightmost"):
+        value = lambda vertex: vertex.p.x
+    elif which in ("topmost", "bottommost"):
+        value = lambda vertex: vertex.p.y
+    else:
+        value = lambda vertex: _engine.angle_at(vertex, region)
+    extreme = value(candidate)
+    matches = sum(abs(value(vertex) - extreme) <= 1e-9
+                  for vertex in set(region.trueVertices))
+    if matches != 1:
+        raise ValueError(f"Region {region.letter} has {matches} matching {which} corners.")
+    return candidate
 
 
 def _frame_corner(which):

@@ -3615,6 +3615,11 @@ def length_targets():
             key = "edge/" + "/".join(map(str, sorted((a.num, b.num))))
             if key not in targets:
                 add(key, a.p, b.p, None, edge, edge.owner)
+    for name, edge in st.session_state.named_edges:
+        a, b = edgesel_endpoints(edge)
+        key = "edge/" + "/".join(map(str, sorted((a.num, b.num))))
+        if key not in targets:
+            add(key, a.p, b.p, f"Length of {name}", edge, edge.owner)
     return targets
 
 
@@ -3678,7 +3683,14 @@ def validate(tool, modes):
         if nF >= 1:
             return (modes.get("which") is not None, "Choose which frame corner to find.")
         if nR == 1:
-            return (modes.get("which") is not None, "Choose which corner to find.")
+            which = modes.get("which")
+            if which is None:
+                return False, "Choose which corner to find."
+            try:
+                T.find(s["regions"][0], object="vertex", which=which)
+            except ValueError as error:
+                return False, str(error)
+            return True, ""
         if nR >= 2:
             try:
                 vertex = T.find(*s["regions"], object="vertex",
@@ -3712,6 +3724,8 @@ def validate(tool, modes):
         return (True, "")
 
     if tool == "neighbors":
+        if any(getattr(v, "point_kind", None) == "centroid" for v in s["vertices"]):
+            return False, "Select a diagram vertex to find neighboring regions."
         boundary_pair = nR == 1 and nV == 1 and s["n"] == 2
         if modes.get("boundary_order") and not boundary_pair:
             return (False, "Select a region and a starting vertex on its boundary.")
@@ -4108,13 +4122,7 @@ def participant_output_for_tool(tool, call_str, result, output_text=None):
         if what == "incident_edge_count":
             return f"The number of edges incident to {args}: {emphasized}"
         if what == "area" and isinstance(result, dict) and "pieces" in result:
-            subscripts = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
-            rows = []
-            for i, piece in enumerate(result["pieces"], 1):
-                labels = ", ".join(name.translate(subscripts) for name in piece["boundary_lines"])
-                boundary = "side" if len(piece["boundary_lines"]) == 1 else "sides"
-                rows.append(f"Piece {i} ({boundary} on {labels}) has area **{piece['area']:.3f}**")
-            return "\n\n".join(rows)
+            return map_helpers.describe_cut_pieces(result)
         if what == "area" and isinstance(result,dict) and ('above' in result or 'left' in result):
             line_name=re.search(r'line=([^,)]+)',call_str).group(1)
             labels=('above','below') if 'above' in result else ('left','right')
@@ -4761,6 +4769,7 @@ def run_tool(tool, modes):
                                 seen.add(id(face))
                                 result.append(face)
                     names.append(edge_name(es) or "edge")
+                result.sort(key=lambda face: face.letter)
                 call = (f"neighbors([{', '.join(names)}])"
                         if len(names) > 1 else f"neighbors({names[0]})")
                 finish(tool, call, result)
@@ -4947,7 +4956,9 @@ def run_tool(tool, modes):
             if w == "length" and st.session_state.get("length_picks"):
                 rows = []
                 targets = length_targets()
-                for key, label in st.session_state.length_picks.items():
+                picks = st.session_state.length_picks
+                for key in sorted(picks, key=lambda key: not key.startswith("edge/")):
+                    label = picks[key]
                     a, b = targets[key][:2]
                     rows.append({"label": label, "value": Graph.vecDist(a, b),
                                  "endpoints": [[a.x, a.y], [b.x, b.y]]})
@@ -6619,8 +6630,13 @@ with col_ctrl:
                     ["all", "top_left", "top_right", "bottom_left", "bottom_right"],
                     horizontal=True, key="rad_vtx_frame")
             elif len(s["regions"]) >= 2:
-                on_frame = st.checkbox("The vertex is on the frame", key="chk_vtx_filter_frame")
-                modes["on_frame"] = True if on_frame else None
+                modes["on_frame"] = None
+                if st.checkbox("Is the vertex on the frame? (optional)", key="find_vertex_frame_filter"):
+                    location = st.radio(
+                        "Is the vertex on the frame?", ["Yes", "No"], index=None,
+                        horizontal=True, label_visibility="collapsed", key="find_vertex_frame_choice",
+                    )
+                    modes["on_frame"] = {"Yes": True, "No": False}.get(location)
             else:
                 vertex_options = [
                     "all", "leftmost", "rightmost", "topmost", "bottommost",
@@ -6766,8 +6782,25 @@ with col_ctrl:
                                      index=None, horizontal=True, key="rad_measure")
             if modes["what"] == "length":
                 picks = st.session_state.get("length_picks") or {}
-                if picks:
-                    st.caption(display_labels("Selected: " + ", ".join(picks.values())))
+                choices = {}
+                for name, edge in st.session_state.named_edges:
+                    a, b = edgesel_endpoints(edge)
+                    key = "edge/" + "/".join(map(str, sorted((a.num, b.num))))
+                    choices.setdefault(key, name)
+                choices.update(picks)
+                if choices:
+                    widget = "measure_length_selected_segments"
+                    st.session_state[widget] = list(picks)
+
+                    def update_length_selection():
+                        push_undo()
+                        st.session_state.length_picks = {
+                            key: choices[key] for key in st.session_state[widget]
+                        }
+
+                    st.multiselect("Segments to measure", list(choices),
+                                   format_func=lambda key: display_labels(choices[key]),
+                                   key=widget, on_change=update_length_selection)
             if modes["what"] == "distance":
                 objects = s["regions"] or s["vertices"]
                 if min(len(s["vertices"]), len(s["edges"])) == 1 and s["n"] == len(s["vertices"]) + len(s["edges"]):

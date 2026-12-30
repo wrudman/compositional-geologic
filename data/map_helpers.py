@@ -327,6 +327,21 @@ def _drawn_cut_pieces(region, lines):
     return pieces
 
 
+def _ordered_cut_pieces(pieces):
+    # Stable participant-facing numbering, independent of edge endpoint order.
+    return {"pieces": sorted(pieces, key=lambda p: (-round(p["area"], 12), p["boundary_lines"]))}
+
+
+def describe_cut_pieces(result):
+    subscripts = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+    rows = []
+    for i, piece in enumerate(result["pieces"], 1):
+        labels = ", ".join(name.translate(subscripts) for name in piece["boundary_lines"])
+        boundary = "side" if len(piece["boundary_lines"]) == 1 else "sides"
+        rows.append(f"Piece {i} ({boundary} on {labels}) has area **{piece['area']:.3f}**")
+    return "\n\n".join(rows)
+
+
 def partition_region_areas(region, lines):
     """Clip triangles, then rejoin adjacent fragments belonging to the same piece."""
     import math
@@ -335,8 +350,8 @@ def partition_region_areas(region, lines):
     if not getattr(region, "bounded", False) or len(lines) < 2:
         raise ValueError("Select one region and at least two full lines.")
     if any(_is_directional_cut(line) for line in lines.values()):
-        return {"pieces": [{"boundary_lines": [name for name in lines if name in p["labels"]],
-                            "area": p["area"]} for p in _drawn_cut_pieces(region, lines)]}
+        return _ordered_cut_pieces([{"boundary_lines": [name for name in lines if name in p["labels"]],
+                            "area": p["area"]} for p in _drawn_cut_pieces(region, lines)])
     cuts = []
     for label, line in lines.items():
         if line.get("type") != "extend":
@@ -403,7 +418,7 @@ def partition_region_areas(region, lines):
                            "area": math.fsum(poly_area(polygons[i]) for i in component)})
     if not math.isclose(sum(p["area"] for p in pieces), poly_area(boundary), abs_tol=1e-9):
         raise ValueError("Could not verify the total area of the pieces.")
-    return {"pieces": pieces}
+    return _ordered_cut_pieces(pieces)
 
 
 def crossed_edges(line):

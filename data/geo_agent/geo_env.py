@@ -774,6 +774,68 @@ class Env:
         self.clear_selection()
         return message
 
+    @staticmethod
+    def validate_measure_selection(args):
+        what = args["what"]
+        selection_keys = {"regions", "vertices", "edge", "edges", "angles", "line", "lines"}
+        selected = {key for key in selection_keys if args.get(key)}
+        for key in selected - {"edge", "line"}:
+            values = args[key]
+            if not isinstance(values, list):
+                raise ValueError(f"Expected a list for {key}.")
+            labels = [tuple(value) if isinstance(value, list) else value for value in values]
+            if len(labels) != len(set(labels)):
+                raise ValueError(f"Select each object in {key} only once.")
+
+        if "edge_distance" in args and not (
+            what == "distance" and "vertices" in selected and selected & {"edge", "edges"}
+        ):
+            raise ValueError("Choose an edge distance metric only for points and edges.")
+        if "region_distance" in args and not (what == "distance" and selected == {"regions"}):
+            raise ValueError("Choose a region distance metric only for a selection of regions.")
+        if "area_sides" in args and not (
+            what == "area" and ("line" in selected or len(args.get("lines", [])) == 1)
+        ):
+            raise ValueError("Choose area sides only when cutting with one line.")
+        regions = len(args.get("regions", []))
+        vertices = len(args.get("vertices", []))
+        if what == "distance":
+            valid = (
+                selected == {"vertices"} and vertices >= 2
+                or selected == {"regions"} and regions >= 2
+                or selected == {"regions", "vertices"} and vertices == 1
+                or selected == {"vertices", "edge"}
+                or selected == {"vertices", "edges"} and min(vertices, len(args["edges"])) == 1
+            )
+        elif what == "area":
+            if "line" in args or "lines" in args:
+                valid = (regions == 1 and selected in ({"regions", "line"}, {"regions", "lines"})
+                         and not ("line" in args and "lines" in args))
+            else:
+                valid = selected == {"regions"}
+        elif what in ("edge_count", "angle_count"):
+            valid = selected == {"regions"}
+        elif what == "convexity":
+            valid = selected == {"regions"} and regions == 1
+        elif what == "incident_edge_count":
+            valid = selected == {"vertices"} and vertices == 1
+        elif what == "angle":
+            valid = selected == {"angles"}
+        elif what == "regions":
+            valid = selected == {"regions"} and regions == 1 and str(args["regions"][0]).upper() == "FRAME"
+            if not valid:
+                raise ValueError("Select FRAME alone to count all regions in the diagram.")
+        elif what == "length":
+            valid = bool(selected) and selected <= {"edges", "lines"}
+        elif what == "partial_cycle":
+            valid = selected == {"regions", "vertices"} and regions == 1 and vertices == 2
+        elif what == "orientation":
+            valid = selected == {"regions"} and regions >= 3 or selected == {"vertices"} and vertices >= 3
+        else:
+            raise ValueError(f"Unsupported measurement: {what}.")
+        if not valid:
+            raise ValueError(f"The selected objects cannot be used together for {what}.")
+
     def _measured_values(self, mode, labels, values):
         if not values:
             raise ValueError("Select at least one measurement target.")
@@ -804,6 +866,8 @@ class Env:
         if s["edges"]:
             line['source_edge_endpoints'] = (va.p, vb.p)
             line["source_edge_label"] = self.code_name(s["edges"][0])
+            from extension_directions import question_extension_direction
+            line["question_extension_direction"] = question_extension_direction(va.p, vb.p, getattr(self, "question_text", ""), self.res_map)
         name = self.next_name("L")
         self.lines.append((name, line))
         self.annotations.append({"kind": "line", "line": line, "label": name})
@@ -889,6 +953,7 @@ class Env:
                                     seen.add(id(face))
                                     result.append(face)
                         names.append(self.edge_name(es) or "edge")
+                    result.sort(key=lambda face: face.letter)
                     call = (f"neighbors([{', '.join(names)}])"
                             if len(names) > 1 else f"neighbors({names[0]})")
                     return self._finish(tool, call, result)
@@ -954,13 +1019,24 @@ class Env:
                     result = T.intersect(line, "faces")
                     return self._finish(tool, f'intersect({lname}, "faces")',
                                         result, visualize=False)
-                tname, tline = modes["target"]
-                result = T.intersect(line, tline)
-                return self._finish(tool, f"intersect({lname}, {tname})",
-                                    result, visualize=False)
+                raise ValueError("Choose faces, vertices, or edges for one drawn line.")
 
             # ---- MERGE ----
             elif tool == "merge":
+                if "clear_union" in modes:
+                    name = modes["clear_union"]
+                    union = next((u for u in self.unions if u["name"] == name), None)
+                    if union is None:
+                        raise ValueError(f"No merged region named {name}.")
+                    self.unions.remove(union)
+                    self.union_consumed = [face for remaining in self.unions for face in remaining["pair"]]
+                    self.consumed_ids = {id(face) for face in self.union_consumed}
+                    self.annotations = [a for a in self.annotations if a.get("obj") is not union["face"]]
+                    self.face_label_cache.pop(id(union["face"]), None)
+                    self.clear_selection()
+                    sources = ", ".join(face.letter for face in union["pair"])
+                    return self._finish(tool, f"merge(clear_union={name!r})", name, visualize=False,
+                                        assign_prefix=None, message=f"Removed Region {name} and restored {sources}.")
                 selected = tuple(s["regions"])
                 fu, sources, existing = union_helpers.prepare_merge(selected, self.unions)
                 uname = existing["name"] if existing else self.next_name("U")
@@ -994,7 +1070,15 @@ class Env:
                     values = [T.edge_length(edge) for edge in s["edges"]]
                     names = [self.code_name(edge) for edge in s["edges"]]
                     for label, line in modes.get("lines", {}).items():
-                        if line["type"] != "segment":
+                        if "/" in label:
+                            direction = label.split("/", 1)[1]
+                            lengths = T.measure(line, what="extension")
+                            if direction not in ("left", "right", "up", "down") or lengths.get(direction, 0) <= 1e-9:
+                                raise ValueError("Select an added portion of the drawn extension.")
+                            values.append(lengths[direction])
+                            names.append(label)
+                            continue
+                        if line["type"] != "segment" or line.get("extension_part"):
                             raise ValueError("Choose a drawn segment or use extension for its added portion.")
                         values.append(T.measure(line, what="length"))
                         names.append(label)
@@ -1011,17 +1095,7 @@ class Env:
                     names = ", ".join(self.code_name(obj) for obj in (face, start, end))
                     call = f'measure({names}, what="partial_cycle", direction={direction!r}, output={output!r})'
                     return self._finish(tool, call, value, visualize=False)
-                if w == "extension" and modes.get("line"):
-                    lname,line=modes["line"]
-                    from extension_directions import question_extension_direction
-                    points=line.get("source_edge_endpoints")
-                    if points:
-                        line["question_extension_direction"]=question_extension_direction(*points,getattr(self,"question_text",""),self.res_map)
-                    value=T.measure(line,what="extension")
-                    message=self._finish(tool,f'measure({lname}, what="extension", source_edge="{line.get("source_edge_label","edge")}")',value,visualize=False)
-                    self.tool_calls[-1]["extension_lengths"]=value
-                    return message
-                elif w == "area" and modes.get("line"):
+                if w == "area" and modes.get("line"):
                     if s["n"]!=1 or len(s["regions"])!=1:
                         raise ValueError("Select one region and one full line.")
                     lname,line=modes["line"];region=s["regions"][0]
@@ -1135,12 +1209,14 @@ class Env:
                     val = T.measure(*points, what="orientation")
                     return self._finish(tool, call_str, val, visualize=False)
 
-                else:  # area, edge_count (alias: sides), frame_edge_count
+                elif w in ("area", "edge_count", "sides", "angle_count"):
                     reg = s["regions"][0]
                     val = T.measure(reg, what=w)
                     recorded = "edge_count" if w == "sides" else w
                     return self._finish(tool,
                                         f'measure({reg.letter}, what="{recorded}")', val)
+                else:
+                    raise ValueError(f"Unsupported measurement: {w}.")
 
             # ---- SORT ----
             elif tool == "sort":
@@ -1150,7 +1226,7 @@ class Env:
                     result = T.sort(angles, by="angle")
                     arg = ", ".join(self.angle_name(a) for a in angles)
                     return self._ranking_finish(f'sort([{arg}], by="angle")', result, "angle")
-                elif by in ("area", "edge_count", "center_left_right", "center_right_left", "center_top_bottom", "center_bottom_top"):
+                elif by in ("area", "edge_count", "center_left_right", "center_top_bottom"):
                     regs = list(s["regions"])
                     result = T.sort(regs, by=by)
                     arg = ", ".join(o.letter for o in regs)
@@ -1160,18 +1236,19 @@ class Env:
                     result = T.sort(edges, by="edge_length")
                     arg = ", ".join(self.code_name(e) for e in edges)
                     return self._ranking_finish(f'sort([{arg}], by="edge_length")', result, "edge_length")
-                elif by in ("left_right", "bottom_top", "top_bottom"):
+                elif by in ("left_right", "top_bottom"):
                     pts = list(s["vertices"])
                     result = T.sort(pts, by=by)
                     arg = ", ".join(self.code_name(o) for o in pts)
                     return self._ranking_finish(f'sort([{arg}], by="{by}")', result, by)
-                else:
+                elif by == "distance":
                     ref, rest = s["vertices"][0], s["vertices"][1:]
                     result = T.sort(rest, by="distance", reference=ref)
                     arg = ", ".join(self.code_name(o) for o in rest)
                     return self._ranking_finish(
                         f'sort([{arg}], by="distance", reference={self.code_name(ref)})',
                         result, "distance", ref)
+                raise ValueError(f"Unsupported sort order: {by}.")
 
             raise ValueError(f"Unknown tool {tool!r}. One of: {TOOLS}")
 
@@ -1179,6 +1256,8 @@ class Env:
             self.undo()
             message = (f"This tool could not complete this operation. "
                        f"Check your selection and settings, then try again.")
+            if tool == "measure" and modes.get("what") == "area" and (modes.get("line") or modes.get("lines")) and isinstance(ex, ValueError):
+                message = f"Measure: {ex}"
             if isinstance(ex, map_helpers.AmbiguousMeetingVertex):
                 message = str(ex)
             self.log.append(message)
@@ -1381,8 +1460,7 @@ def participant_output_for_tool(env, tool, call_str, result, output_text=None):
         if what == "incident_edge_count":
             return f"The number of edges incident to {args}, including frame edges: {emphasized}."
         if what == "area" and isinstance(result, dict) and "pieces" in result:
-            return " ".join(f"Piece {i} ({', '.join(piece['boundary_lines'])}): {piece['area']:.4f}."
-                            for i, piece in enumerate(result["pieces"], 1))
+            return map_helpers.describe_cut_pieces(result)
         if what == "area" and isinstance(result,dict) and ('above' in result or 'left' in result):
             line_name=re.search(r'line=([^,)]+)',call_str).group(1)
             labels=('above','below') if 'above' in result else ('left','right')
@@ -1393,8 +1471,6 @@ def participant_output_for_tool(env, tool, call_str, result, output_text=None):
             return f"Interior angles in region {args}: {emphasized}"
         if what in ("sides", "edge_count"):
             return f"The number of edges of Region {args}: {emphasized}."
-        if what == "frame_edge_count":
-            return f"The number of edges of Region {args} that lie on the frame: {emphasized}."
         if what == "regions":
             return f"The number of regions in the frame: {emphasized}."
         if what == "orientation":
@@ -1415,7 +1491,6 @@ def participant_output_for_tool(env, tool, call_str, result, output_text=None):
             "angle": "Angles from smallest to largest",
             "area": "Regions from smallest to largest by area",
             "left_right": "Vertices from left to right",
-            "bottom_top": "Vertices from bottom to top",
             "edge_length": "Edges from shortest to longest",
             "distance": "Vertices from nearest to farthest",
         }.get(by, "Sorted objects")

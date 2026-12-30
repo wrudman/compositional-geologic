@@ -438,6 +438,12 @@ def stream(V,table,need):
   if DECLARATION.search(result['question']):
    if any(frozenset(pair) not in locator_index for pair in target_edges(result)):return
    clarify_shared_edges(result,locator_graph)
+  from region_vertex_wording import REGION_CORNER, revise_item
+  if any(REGION_CORNER.search(result[field]) for field in ('question','display_question')):
+   try:
+    revise_item(result, {face.letter:face for face in V.fs}, V.m.bounds)
+   except ValueError:
+    return
   yield result
  def nslabel(s):return labels(sorted(f.letter for f in s))
  def pointsdecl(vs,start=1):
